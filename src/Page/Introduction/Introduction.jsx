@@ -1,185 +1,151 @@
-import React from "react";
-import { CiLinkedin } from "react-icons/ci";
-import { FaGithub } from "react-icons/fa";
-import { FaFacebookF } from "react-icons/fa";
-import { FaDownload } from "react-icons/fa";
-import { Cursor, useTypewriter } from "react-simple-typewriter";
-import { motion } from "framer-motion";
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { HiArrowRight, HiOutlineArrowDownTray } from 'react-icons/hi2';
+import { FaGithub, FaLinkedinIn, FaFacebookF } from 'react-icons/fa';
+import { PROFILE, SOCIALS } from '../../data/site';
+import { INDUSTRIES, STATS } from '../../data/stats';
+import CountUp from '../../Components/CountUp/CountUp';
 
-const About = () => {
+const SOCIAL_ICONS = { linkedin: FaLinkedinIn, github: FaGithub, facebook: FaFacebookF };
 
-    const [text] = useTypewriter({
-        words: [
-            "Backend Engineer | AI Integrations",
-            "PHP & Laravel Developer",
-            "Full Stack Web Developer",
-            "Technical Communicator & Instructor",
-        ],
-        loop: 0,
-        delaySpeed: 2000,
-    })
 
-    // Animation variants
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.2,
-                delayChildren: 0.1
-            }
-        }
-    };
+const FOCUS = [
+  { title: 'Business websites', text: 'Fast, credible and built to generate enquiries.' },
+  { title: 'AI-powered solutions', text: 'Assistants and smart features for real workflows.' },
+  { title: 'Workflow automation', text: 'Less manual work across your existing tools.' },
+];
 
-    const itemVariants = {
-        hidden: { opacity: 0, y: 20 },
-        visible: {
-            opacity: 1,
-            y: 0,
-            transition: { duration: 0.6, ease: "easeOut" }
-        }
-    };
-
-    const imageVariants = {
-        hidden: { opacity: 0, scale: 0.8 },
-        visible: {
-            opacity: 1,
-            scale: 1,
-            transition: { duration: 0.8, ease: "easeOut" }
-        }
-    };
-
-    return (
-        <section className="flex items-center px-4">
-            <motion.div 
-                className="w-full flex justify-between flex-col md:flex-row-reverse items-center gap-8 md:gap-12 lg:gap-16"
-                variants={containerVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
+const Introduction = () => (
+  <section id="home" aria-labelledby="hero-title" className="relative overflow-hidden pt-28 pb-20 md:pt-36 md:pb-28">
+    <div className="grid-backdrop pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
+    <div className="pointer-events-none absolute -top-40 right-[-10%] -z-10 h-[520px] w-[520px] rounded-full bg-accent/15 blur-3xl glow-drift" aria-hidden="true" />
+    <div className="container-x grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]">
+      <div className="min-w-0">
+        <p className="eyebrow hero-rise mb-6">{PROFILE.title}</p>
+        <h1 id="hero-title" className="heading-xl hero-rise text-base-content" style={{ '--d': '80ms' }}>
+          Helping businesses turn digital challenges into{' '}
+          <span className="relative text-primary sm:whitespace-nowrap">
+            growth opportunities
+            <svg
+              className="absolute -bottom-2 left-0 hidden h-3 w-full text-accent sm:block"
+              viewBox="0 0 300 12"
+              preserveAspectRatio="none"
+              aria-hidden="true"
             >
-                {/* Profile Image */}
-                <motion.div 
-                    className="relative"
-                    variants={imageVariants}
-                >
-                    <div className="absolute inset-0 bg-gradient-to-r from-primary to-secondary rounded-full blur-2xl opacity-20 animate-pulse"></div>
-                    <div className="relative lg:mr-50 w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 lg:w-80 lg:h-80 rounded-full overflow-hidden flex-shrink-0 shadow-2xl border-4 border-primary hover:border-secondary transition-all duration-300 hover:scale-105">
-                        <img
-                            src='/sohag.jpg'
-                            alt="Sohag Hosen"
-                            className="w-full h-full object-cover"
-                        />
-                    </div>
-                </motion.div>
+              <path d="M2 9 C 80 2, 220 2, 298 8" stroke="currentColor" strokeWidth="3" fill="none" strokeLinecap="round" />
+            </svg>
+          </span>
+          .
+        </h1>
+        <p className="lead hero-rise mt-7 max-w-2xl" style={{ '--d': '180ms' }}>
+          I help businesses build better digital experiences, automate operations, and develop intelligent technology
+          solutions that improve efficiency and customer engagement.
+        </p>
 
-                {/* Text Content */}
-                <motion.div 
-                    className="text-center md:text-left flex-1 space-y-4 md:space-y-6"
-                    variants={containerVariants}
-                >
-                    <motion.h2 
-                        className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold text-base-content"
-                        variants={itemVariants}
-                    >
-                        Hello, I'm
-                    </motion.h2>
-                    
-                    <motion.h2 
-                        className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-primary leading-tight"
-                        variants={itemVariants}
-                    >
-                        Sohag Hosen
-                    </motion.h2>
-                    
-                    <motion.h3 
-                        className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-base-content min-h-[3rem] sm:min-h-[4rem] md:min-h-[5rem]"
-                        variants={itemVariants}
-                    >
-                        <span>{text}</span>
-                        <span className="text-primary"> <Cursor /> </span>
-                    </motion.h3>
-                    
-                    <motion.p 
-                        className="text-base sm:text-lg md:text-xl lg:text-2xl text-base-content max-w-2xl mx-auto md:mx-0 leading-relaxed"
-                        variants={itemVariants}
-                    >
-                        Dynamic Full-Stack Web Developer with over 2+ years of experience specializing in the PHP & Laravel ecosystems. Adept at engineering secure, AI-driven applications by integrating OpenAI Assistant APIs, OCR data extraction, and automated subscription engines.
-                    </motion.p>
+        <div className="hero-rise mt-9 flex flex-col gap-3 sm:flex-row" style={{ '--d': '280ms' }}>
+          <Link to={{ pathname: '/', hash: '#contact' }} className="btn-brand !px-7 !py-3.5 text-base">
+            Discuss Your Project <HiArrowRight className="h-4 w-4" />
+          </Link>
+          <Link to={{ pathname: '/', hash: '#work' }} className="btn-ghost-brand !px-7 !py-3.5 text-base">
+            Explore My Work
+          </Link>
+        </div>
 
-                    {/* Social link  */}
-                    <motion.div 
-                        className="flex justify-center md:justify-start gap-3 sm:gap-4 pt-4"
-                        variants={itemVariants}
-                    >
-                        <motion.a
-                            href='https://www.linkedin.com/in/its-engineer-sohag/'
-                            target="_blank" 
-                            rel="noopener noreferrer"
-                            className="group relative w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 bg-base-100 border-2 border-base-content/10 
-                                hover:border-info/40 rounded-xl shadow-md hover:shadow-info/20
-                                flex items-center justify-center transition-all duration-300"
-                            whileHover={{ scale: 1.1, rotate: 5 }}
-                            whileTap={{ scale: 0.95 }}
-                        >
-                            <CiLinkedin className="text-3xl sm:text-4xl md:text-5xl text-base-content group-hover:text-info transition-colors z-10" />
-                            <div className="absolute inset-0 bg-info/10 opacity-0 group-hover:opacity-100 rounded-xl transition-opacity"></div>
-                        </motion.a>
-                        
-                        <motion.a
-                            href='https://github.com/engineersohag'
-                            target="_blank" 
-                            rel="noopener noreferrer"
-                            className="group relative w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 bg-base-100 border-2 border-base-content/10 
-                                hover:border-info/40 rounded-xl shadow-md hover:shadow-info/20
-                                flex items-center justify-center transition-all duration-300"
-                            whileHover={{ scale: 1.1, rotate: 5 }}
-                            whileTap={{ scale: 0.95 }}
-                        >
-                            <FaGithub className="text-3xl sm:text-4xl md:text-5xl text-base-content group-hover:text-info transition-colors z-10" />
-                            <div className="absolute inset-0 bg-info/10 opacity-0 group-hover:opacity-100 rounded-xl transition-opacity"></div>
-                        </motion.a>
-                        <motion.a
-                                href="https://www.facebook.com/programmer.sohaghosen"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="group relative w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 
-                                    bg-base-100 border-2 border-base-content/10 
-                                    hover:border-info/40 rounded-xl shadow-md hover:shadow-info/20
-                                    flex items-center justify-center transition-all duration-300"
-                                whileHover={{ scale: 1.1, rotate: 5 }}
-                                whileTap={{ scale: 0.95 }}
-                                >
-                                <FaFacebookF className="text-xl sm:text-2xl md:text-3xl 
-                                    text-base-content group-hover:text-info transition-colors z-10" />
+        <dl className="hero-rise mt-10 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-base-content/10 pt-7 sm:grid-cols-4" style={{ '--d': '380ms' }}>
+          {STATS.map((s) => (
+            <div key={s.label}>
+              <dt className="sr-only">{s.label}</dt>
+              <dd className="text-3xl font-extrabold tracking-tight text-base-content">
+                <CountUp value={s.value} suffix={s.suffix} />
+              </dd>
+              <dd className="mt-1 text-xs leading-snug text-base-content/60">{s.label}</dd>
+            </div>
+          ))}
+        </dl>
 
-                                <div className="absolute inset-0 bg-info/10 opacity-0 
-                                    group-hover:opacity-100 rounded-xl transition-opacity">
-                                </div>
-                            </motion.a>
-                        <motion.a
-                                href="/resume.pdf"
-                                rel="noopener noreferrer"
-                                download="Resume_of_Sohag_Hosen.pdf"
-                                className="group relative w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 
-                                    bg-base-100 border-2 border-base-content/10 
-                                    hover:border-info/40 rounded-xl shadow-md hover:shadow-info/20
-                                    flex items-center justify-center transition-all duration-300"
-                                whileHover={{ scale: 1.1, rotate: 5 }}
-                                whileTap={{ scale: 0.95 }}
-                                >
-                                <FaDownload className="text-xl sm:text-2xl md:text-3xl 
-                                    text-base-content group-hover:text-info transition-colors z-10" />
+        <div className="hero-rise mt-7" style={{ '--d': '460ms' }}>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-base-content/50">
+            Production platforms delivered across
+          </p>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {INDUSTRIES.map((i) => (
+              <li key={i} className="chip">
+                {i}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
 
-                                <div className="absolute inset-0 bg-info/10 opacity-0 
-                                    group-hover:opacity-100 rounded-xl transition-opacity">
-                                </div>
-                            </motion.a>
-                    </motion.div>
-                </motion.div>
-            </motion.div>
-        </section>
-    );
-};
+      <div className="hero-rise relative mx-auto w-full max-w-md lg:max-w-none" style={{ '--d': '200ms' }}>
+        {/* Floating capability labels (decorative) */}
+        <div className="float-slow absolute -left-6 top-16 z-10 hidden rounded-xl border border-base-content/10 bg-base-100/90 px-3.5 py-2.5 shadow-lg backdrop-blur md:block" aria-hidden="true">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-base-content/50">Build</p>
+          <p className="text-sm font-bold text-base-content">Laravel · React</p>
+        </div>
+        <div className="float-slow absolute -right-4 top-[42%] z-10 hidden rounded-xl border border-base-content/10 bg-base-100/90 px-3.5 py-2.5 shadow-lg backdrop-blur md:block" style={{ '--d': '1.6s' }} aria-hidden="true">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-base-content/50">Integrate</p>
+          <p className="text-sm font-bold text-base-content">AI &amp; automation</p>
+        </div>
+        <div className="card-surface relative overflow-hidden p-3 shadow-[0_30px_60px_-30px_rgba(11,18,32,0.35)]">
+          <div className="relative aspect-[4/4.3] overflow-hidden rounded-xl bg-base-200">
+            <picture>
+              <source srcSet={PROFILE.photo} type="image/webp" />
+              <img
+                src={PROFILE.photoFallback}
+                alt="Portrait of Sohag Hosen, Business Growth & Technology Consultant"
+                width="720"
+                height="720"
+                fetchPriority="high"
+                decoding="async"
+                className="h-full w-full object-cover object-top"
+              />
+            </picture>
+            <div className="absolute inset-x-3 bottom-3 rounded-xl border border-white/15 bg-[#0b1220]/80 p-4 text-white backdrop-blur-md">
+              <p className="text-base font-bold">{PROFILE.name}</p>
+              <p className="text-xs text-white/70">Full-stack engineer · AI &amp; automation · Dhaka, working remotely</p>
+            </div>
+          </div>
+          <ul className="grid gap-2 p-2 pt-4">
+            {FOCUS.map((f) => (
+              <li key={f.title} className="flex items-start gap-3 rounded-lg p-2">
+                <span className="mt-1.5 h-2 w-2 flex-none rounded-full bg-accent" aria-hidden="true" />
+                <span>
+                  <span className="block text-sm font-semibold text-base-content">{f.title}</span>
+                  <span className="block text-sm text-base-content/65">{f.text}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-export default About;
+        <div className="mt-5 flex items-center justify-center gap-2 lg:justify-start">
+          {SOCIALS.map((s) => {
+            const Icon = SOCIAL_ICONS[s.id];
+            return (
+              <a
+                key={s.id}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${PROFILE.name} on ${s.label}`}
+                className="grid h-10 w-10 place-items-center rounded-full border border-base-content/10 text-base-content/70 transition hover:border-base-content/30 hover:text-base-content"
+              >
+                <Icon className="h-4 w-4" />
+              </a>
+            );
+          })}
+          <a
+            href={PROFILE.resume}
+            download="Resume_of_Sohag_Hosen.pdf"
+            className="ml-1 inline-flex h-10 items-center gap-2 rounded-full border border-base-content/10 px-4 text-sm font-medium text-base-content/75 transition hover:border-base-content/30 hover:text-base-content"
+          >
+            <HiOutlineArrowDownTray className="h-4 w-4" /> Résumé
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+);
+
+export default Introduction;

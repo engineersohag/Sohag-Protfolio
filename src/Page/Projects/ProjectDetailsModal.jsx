@@ -1,9 +1,30 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { FaExternalLinkAlt, FaGithub, FaGooglePlay } from 'react-icons/fa';
-import { ImCancelCircle } from "react-icons/im";
-import { motion, AnimatePresence } from 'framer-motion';
+import { HiXMark } from 'react-icons/hi2';
+import ProjectImage from '../../Components/ProjectImage/ProjectImage';
 
+/**
+ * Details dialog for existing (real) projects. All text comes unchanged from
+ * /public/projects.json.
+ */
 const ProjectDetailsModal = ({ project, onClose }) => {
+    const closeRef = useRef(null);
+
+    useEffect(() => {
+        if (!project) return undefined;
+        const previouslyFocused = document.activeElement;
+        const { overflow } = document.body.style;
+        document.body.style.overflow = 'hidden';
+        closeRef.current?.focus();
+        const onKey = (e) => e.key === 'Escape' && onClose();
+        window.addEventListener('keydown', onKey);
+        return () => {
+            document.body.style.overflow = overflow;
+            window.removeEventListener('keydown', onKey);
+            previouslyFocused?.focus?.();
+        };
+    }, [project, onClose]);
+
     if (!project) return null;
 
     const {
@@ -11,219 +32,104 @@ const ProjectDetailsModal = ({ project, onClose }) => {
         "githubLink-server": githubServer,
     } = project;
 
-    const backdropVariants = {
-        hidden: { opacity: 0 },
-        visible: { opacity: 1 }
-    };
-
-    const modalVariants = {
-        hidden: { 
-            opacity: 0, 
-            scale: 0.8,
-            y: 50
-        },
-        visible: { 
-            opacity: 1, 
-            scale: 1,
-            y: 0,
-            transition: {
-                type: "spring",
-                duration: 0.5,
-                bounce: 0.3
-            }
-        },
-        exit: {
-            opacity: 0,
-            scale: 0.8,
-            y: 50,
-            transition: { duration: 0.3 }
-        }
-    };
-
     return (
-        <AnimatePresence>
-            <motion.div
-                variants={backdropVariants}
-                initial="hidden"
-                animate="visible"
-                exit="hidden"
-                className="fixed inset-0 backdrop-blur-sm bg-black/60 flex justify-center items-center z-50 px-4 py-6 mt-20"
-                onClick={onClose}
+        <div
+            className="fixed inset-0 z-[70] flex items-end justify-center bg-[#0b1220]/60 p-0 backdrop-blur-sm sm:items-center sm:p-6"
+            onClick={onClose}
+        >
+            <div
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="project-dialog-title"
+                className="relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-2xl border border-base-content/10 bg-base-100 shadow-2xl sm:rounded-2xl"
+                onClick={(e) => e.stopPropagation()}
             >
-                <motion.div
-                    variants={modalVariants}
-                    initial="hidden"
-                    animate="visible"
-                    exit="exit"
-                    className="relative bg-base-100 rounded-2xl shadow-2xl max-w-2xl w-full border border-base-content/10 "
-                    onClick={(e) => e.stopPropagation()}
-                    style={{ maxHeight: '90vh' }}
-                >
-                    {/* Decorative Blur */}
-                    <div className="absolute top-0 right-0 w-40 h-40 bg-primary/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
-                    
-                    {/* Header */}
-                    <div className='sticky top-0 z-20 bg-base-100/95 backdrop-blur-sm border-b border-base-content/10 px-6 py-4 flex justify-between items-start'>
-                        <h2 className="text-2xl md:text-3xl font-bold text-base-content pr-4">
+                <div className="flex items-start justify-between gap-4 border-b border-base-content/10 px-6 py-4">
+                    <div>
+                        <p className="text-xs font-semibold uppercase tracking-wider text-primary">Production project</p>
+                        <h2 id="project-dialog-title" className="mt-1 text-xl font-bold leading-snug text-base-content md:text-2xl">
                             {project.title}
                         </h2>
-                        <motion.button
-                            onClick={onClose}
-                            whileHover={{ scale: 1.1, rotate: 90 }}
-                            whileTap={{ scale: 0.9 }}
-                            className="flex-shrink-0"
-                        >
-                            <ImCancelCircle size={28} className='text-error hover:text-error/80 transition-colors' />
-                        </motion.button>
                     </div>
+                    <button
+                        ref={closeRef}
+                        type="button"
+                        onClick={onClose}
+                        className="grid h-10 w-10 flex-none place-items-center rounded-full text-base-content/70 hover:bg-base-200 hover:text-base-content"
+                        aria-label="Close project details"
+                    >
+                        <HiXMark className="h-6 w-6" />
+                    </button>
+                </div>
 
-                    {/* Scrollable Content */}
-                    <div className="overflow-y-auto" style={{ maxHeight: 'calc(90vh - 80px)' }}>
-                        <div className="p-6 space-y-6">
-                            {/* Project Image */}
-                            <motion.div 
-                                className="relative rounded-xl overflow-hidden shadow-lg group"
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: 0.2 }}
-                            >
-                                <img
-                                    src={project.image}
-                                    alt={project.title}
-                                    className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500"
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-base-100/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                            </motion.div>
+                <div className="overflow-y-auto">
+                    <div className="space-y-7 p-6">
+                        <div className="overflow-hidden rounded-xl border border-base-content/10 bg-base-200">
+                            <ProjectImage
+                                src={project.image}
+                                alt={`Screenshot of ${project.title}`}
+                                loading="eager"
+                                className="h-auto w-full object-cover"
+                            />
+                        </div>
 
-                            {/* Description */}
-                            <motion.div
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: 0.3 }}
-                            >
-                                <p className="text-base-content/80 leading-relaxed text-sm md:text-base">
-                                    {project.description}
-                                </p>
-                            </motion.div>
+                        <p className="text-sm leading-relaxed text-base-content/80 md:text-base">
+                            {project.description}
+                        </p>
 
-                            {/* Technologies */}
-                            <motion.div
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: 0.4 }}
-                                className="space-y-3"
-                            >
-                                <h3 className="text-lg font-semibold text-primary flex items-center gap-2">
-                                    <span className="w-1 h-5 bg-primary rounded-full"></span>
-                                    Technologies & Highlights
+                        <div>
+                            <h3 className="text-sm font-semibold uppercase tracking-wider text-base-content/55">
+                                Technologies & Highlights
+                            </h3>
+                            <ul className="mt-3 flex flex-wrap gap-2">
+                                {project.technologies?.map((tech, i) => (
+                                    <li key={i} className="chip">{tech}</li>
+                                ))}
+                            </ul>
+                        </div>
+
+                        {project.challenges && project.challenges.length > 0 && (
+                            <div>
+                                <h3 className="text-sm font-semibold uppercase tracking-wider text-base-content/55">
+                                    Key Highlights & Architecture
                                 </h3>
-                                <div className="flex flex-wrap gap-2">
-                                    {project.technologies?.map((tech, i) => (
-                                        <motion.span
-                                            key={i}
-                                            initial={{ opacity: 0, scale: 0.8 }}
-                                            animate={{ opacity: 1, scale: 1 }}
-                                            transition={{ delay: 0.5 + i * 0.05 }}
-                                            whileHover={{ scale: 1.05, y: -2 }}
-                                            className="bg-primary/10 border border-primary/30 text-base-content px-3 py-1.5 rounded-lg text-xs font-medium
-                                                hover:bg-primary/20 hover:border-primary/50 transition-all duration-200 cursor-default"
-                                        >
-                                            {tech}
-                                        </motion.span>
+                                <ul className="mt-3 space-y-2.5">
+                                    {project.challenges.map((challenge, index) => (
+                                        <li key={index} className="flex gap-3 text-sm leading-relaxed text-base-content/80 md:text-base">
+                                            <span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-primary" aria-hidden="true" />
+                                            <span>{challenge}</span>
+                                        </li>
                                     ))}
-                                </div>
-                            </motion.div>
+                                </ul>
+                            </div>
+                        )}
 
-                            {/* Challenges & Solutions */}
-                            {project.challenges && project.challenges.length > 0 && (
-                                <motion.div
-                                    initial={{ opacity: 0, y: 20 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: 0.6 }}
-                                    className="space-y-3"
-                                >
-                                    <h3 className="text-lg font-semibold text-primary flex items-center gap-2">
-                                        <span className="w-1 h-5 bg-primary rounded-full"></span>
-                                        Key Highlights & Architecture
-                                    </h3>
-                                    <ul className="space-y-2">
-                                        {project.challenges.map((challenge, index) => (
-                                            <motion.li
-                                                key={index}
-                                                initial={{ opacity: 0, x: -20 }}
-                                                animate={{ opacity: 1, x: 0 }}
-                                                transition={{ delay: 0.7 + index * 0.1 }}
-                                                className="flex gap-3 text-base-content/80 text-sm md:text-base"
-                                            >
-                                                <span className="text-primary mt-1 flex-shrink-0">•</span>
-                                                <span className="leading-relaxed">{challenge}</span>
-                                            </motion.li>
-                                        ))}
-                                    </ul>
-                                </motion.div>
+                        <div className="flex flex-wrap gap-3 border-t border-base-content/10 pt-5">
+                            {project.liveLink && project.liveLink !== '#' && (
+                                <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className="btn-brand">
+                                    <FaExternalLinkAlt className="h-3.5 w-3.5" /> Live Website
+                                </a>
                             )}
-
-                            {/* Action Buttons */}
-                            <motion.div 
-                                className="flex flex-wrap gap-3 pt-4"
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: 0.8 }}
-                            >
-                                {project.liveLink && project.liveLink !== '#' && (
-                                    <motion.a
-                                        href={project.liveLink}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="btn btn-sm md:btn-md btn-primary flex items-center gap-2"
-                                        whileHover={{ scale: 1.05 }}
-                                        whileTap={{ scale: 0.95 }}
-                                    >
-                                        <FaExternalLinkAlt /> Live Website
-                                    </motion.a>
-                                )}
-                                {project.appLink && (
-                                    <motion.a
-                                        href={project.appLink}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="btn btn-sm md:btn-md btn-outline btn-success flex items-center gap-2"
-                                        whileHover={{ scale: 1.05 }}
-                                        whileTap={{ scale: 0.95 }}
-                                    >
-                                        <FaGooglePlay /> Google Play
-                                    </motion.a>
-                                )}
-                                {githubClient && (
-                                    <motion.a
-                                        href={githubClient}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="btn btn-sm md:btn-md btn-outline btn-info flex items-center gap-2"
-                                        whileHover={{ scale: 1.05 }}
-                                        whileTap={{ scale: 0.95 }}
-                                    >
-                                        <FaGithub /> View Code
-                                    </motion.a>
-                                )}
-                                {githubServer && (
-                                    <motion.a
-                                        href={githubServer}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="btn btn-sm md:btn-md btn-outline btn-secondary flex items-center gap-2"
-                                        whileHover={{ scale: 1.05 }}
-                                        whileTap={{ scale: 0.95 }}
-                                    >
-                                        <FaGithub /> Server Code
-                                    </motion.a>
-                                )}
-                            </motion.div>
+                            {project.appLink && (
+                                <a href={project.appLink} target="_blank" rel="noopener noreferrer" className="btn-ghost-brand">
+                                    <FaGooglePlay className="h-3.5 w-3.5" /> Google Play
+                                </a>
+                            )}
+                            {githubClient && (
+                                <a href={githubClient} target="_blank" rel="noopener noreferrer" className="btn-ghost-brand">
+                                    <FaGithub /> View Code
+                                </a>
+                            )}
+                            {githubServer && (
+                                <a href={githubServer} target="_blank" rel="noopener noreferrer" className="btn-ghost-brand">
+                                    <FaGithub /> Server Code
+                                </a>
+                            )}
                         </div>
                     </div>
-                </motion.div>
-            </motion.div>
-        </AnimatePresence>
+                </div>
+            </div>
+        </div>
     );
 };
 

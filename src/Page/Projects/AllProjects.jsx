@@ -1,14 +1,15 @@
-import React, { Suspense } from "react";
-import Loading from "../../Components/Loading/Loading";
+import React from "react";
+import Projects from "./Projects";
+import usePageMeta from "../../hooks/usePageMeta";
 
-const Projects = React.lazy(() => import("./Projects"));
-
-const AllProjects = () => (
-  <div className="container mx-auto mt-28 mb-20 md:mt-28 lg:mt-30">
-    <Suspense fallback={<Loading />}>
-      <Projects showAllProjects />
-    </Suspense>
-  </div>
-);
+const AllProjects = () => {
+  usePageMeta({
+    title: "Projects & Case Studies",
+    description:
+      "Production platforms built by Sohag Hosen across FinTech, EdTech, sports, immigration services, media and e-commerce, plus concept solutions for real estate, healthcare, automation and AI.",
+    path: "/projects",
+  });
+  return <Projects showAllProjects />;
+};
 
 export default AllProjects;

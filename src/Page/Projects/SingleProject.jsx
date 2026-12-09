@@ -1,6 +1,6 @@
 import React from "react";
 import ProjectCard from "../../Components/Animation/Cards/ProjectCard";
-// eslint-disable-next-line no-unused-vars
+ 
 import { motion } from "framer-motion";
 
 const SingleProject = ({ project, onDetailsClick }) => {

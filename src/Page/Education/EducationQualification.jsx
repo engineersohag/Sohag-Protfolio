@@ -29,17 +29,6 @@ const EducationQualification = () => {
         }
     };
 
-    const headerVariants = {
-        hidden: { opacity: 0, y: -30 },
-        visible: {
-            opacity: 1,
-            y: 0,
-            transition: {
-                duration: 0.5,
-                ease: "easeOut"
-            }
-        }
-    };
 
     return (
         <div className='mx-2 md:mx-0'>

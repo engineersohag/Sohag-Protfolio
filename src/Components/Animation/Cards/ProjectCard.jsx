@@ -1,8 +1,13 @@
 import React from "react";
-import { motion } from "framer-motion";
-import { DetailsButton, LiveButton, GithubButton, PlayStoreButton } from "../../Buttons/ActionButtons";
+import { HiArrowUpRight } from "react-icons/hi2";
+import { FaGooglePlay, FaGithub } from "react-icons/fa";
+import ProjectImage from "../../ProjectImage/ProjectImage";
 
-const ProjectCard = ({ project, onDetailsClick, className = '' }) => {
+/**
+ * Card for real, existing portfolio projects. Renders project data exactly as
+ * provided in /public/projects.json.
+ */
+const ProjectCard = ({ project, onDetailsClick, className = "" }) => {
   const {
     title,
     description,
@@ -12,72 +17,82 @@ const ProjectCard = ({ project, onDetailsClick, className = '' }) => {
     appLink,
     "githubLink-client": githubClient,
   } = project;
+  const hasLive = liveLink && liveLink !== "#";
 
   return (
-    <div
-      className={`group relative overflow-hidden bg-base-100 shadow-lg rounded-xl hover:shadow-xl hover:shadow-primary/20 transition-all duration-300 flex flex-col min-h-[510px] h-full border border-base-content/10 hover:border-primary/40 ${className}`}
-    >
-      {/* Decorative Blur */}
-      <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-3xl 
-        group-hover:bg-primary/20 transition-all duration-500 -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
-      
-      {/* Image */}
-      <div className="relative w-full h-44 overflow-hidden bg-base-200">
-        <motion.img
+    <article className={`card-surface card-surface-hover group flex h-full flex-col overflow-hidden ${className}`}>
+      <button
+        type="button"
+        onClick={() => onDetailsClick(project)}
+        className="relative block aspect-[16/10] w-full overflow-hidden bg-base-200 text-left"
+        aria-label={`View details for ${title}`}
+      >
+        <ProjectImage
           src={image}
-          alt={title}
-          className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+          alt={`Screenshot of ${title}`}
+          className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-base-100/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-      </div>
+        <span className="absolute left-3 top-3 rounded-full bg-[#0b1220]/80 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur">
+          {hasLive || appLink ? "Live product" : "Production work"}
+        </span>
+      </button>
 
-      {/* Content */}
-      <div className="relative z-10 flex-1 p-5 flex flex-col justify-between">
-        <div>
-          <h3 className="text-xl font-semibold mb-2 text-base-content group-hover:text-primary transition-colors duration-300 line-clamp-1">
-            {title}
-          </h3>
-          <p className="text-sm text-base-content/70 mb-3 leading-relaxed line-clamp-3">
-            {description}
-          </p>
+      <div className="flex flex-1 flex-col p-5 md:p-6">
+        <h3 className="text-lg font-bold leading-snug text-base-content line-clamp-2">{title}</h3>
+        <p className="mt-2 text-sm leading-relaxed text-base-content/70 line-clamp-3">{description}</p>
 
-          {/* Technologies */}
-          <div className="flex flex-wrap gap-1 max-h-24 overflow-y-auto">
-            {technologies?.map((tech, techIndex) => (
-              <motion.span
-                key={techIndex}
-                initial={{ opacity: 0, scale: 0.8 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                transition={{ delay: techIndex * 0.04 }}
-                className="bg-primary/10 border border-primary/30 text-base-content px-2 py-1 rounded-lg text-xs font-medium
-                  hover:bg-primary/20 hover:border-primary/50 transition-all duration-200 whitespace-nowrap"
-              >
-                {tech}
-              </motion.span>
-            ))}
-          </div>
-        </div>
+        <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Technologies">
+          {technologies?.slice(0, 5).map((tech) => (
+            <li key={tech} className="chip !text-[11px]">
+              {tech}
+            </li>
+          ))}
+          {technologies?.length > 5 && (
+            <li className="chip !text-[11px]">+{technologies.length - 5} more</li>
+          )}
+        </ul>
 
-        {/* Action Buttons */}
-        <div className="flex flex-wrap gap-2 pt-3 mt-3 border-t border-base-content/10">
-          <DetailsButton onClick={() => onDetailsClick(project)} />
-          
-          {liveLink && liveLink !== '#' && (
-            <LiveButton href={liveLink}>Live Website</LiveButton>
+        <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-base-content/10 pt-4 mt-5">
+          <button
+            type="button"
+            onClick={() => onDetailsClick(project)}
+            className="text-sm font-semibold text-primary hover:underline"
+          >
+            View details
+          </button>
+          {hasLive && (
+            <a
+              href={liveLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-sm font-medium text-base-content/70 hover:text-base-content"
+            >
+              Live website <HiArrowUpRight className="h-3.5 w-3.5" />
+            </a>
           )}
           {appLink && (
-            <PlayStoreButton href={appLink}>Google Play</PlayStoreButton>
+            <a
+              href={appLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-base-content/70 hover:text-base-content"
+            >
+              <FaGooglePlay className="h-3.5 w-3.5" /> Google Play
+            </a>
           )}
-          {githubClient && <GithubButton href={githubClient} />}
+          {githubClient && (
+            <a
+              href={githubClient}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-base-content/70 hover:text-base-content"
+            >
+              <FaGithub className="h-3.5 w-3.5" /> GitHub
+            </a>
+          )}
         </div>
       </div>
-
-      {/* Hover Shine Effect */}
-      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-base-content/5 to-transparent 
-          translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
-      </div>
-    </div>
+    </article>
   );
 };
 

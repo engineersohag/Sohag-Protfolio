@@ -3,25 +3,125 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/png" href="/portfolio-logo.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sohag</title>
+  <title>Sohag Hosen — Business Growth & Technology Consultant</title>
+  <meta name="description"
+    content="Sohag Hosen helps businesses grow with high-converting websites, custom web applications, AI chatbots, WhatsApp automation and workflow automation. Available for international projects." />
+  <meta name="author" content="Sohag Hosen" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://sohag-dev.netlify.app/" />
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Sohag Hosen" />
+  <meta property="og:url" content="https://sohag-dev.netlify.app/" />
+  <meta property="og:title" content="Sohag Hosen — Business Growth & Technology Consultant" />
+  <meta property="og:description"
+    content="Websites, AI-powered applications and workflow automation that help businesses win more enquiries and run more efficiently." />
+  <meta property="og:image" content="https://sohag-dev.netlify.app/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Sohag Hosen logo and portrait: turning digital challenges into growth" />
+  <meta property="og:locale" content="en_GB" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sohag Hosen — Business Growth & Technology Consultant" />
+  <meta name="twitter:description"
+    content="Websites, AI-powered applications and workflow automation that help businesses grow." />
+  <meta name="twitter:image" content="https://sohag-dev.netlify.app/og-image.jpg" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+
+  <link rel="preload" as="image" href="/sohag.webp" type="image/webp" />
+
+  <!-- Apply the saved colour theme before first paint to avoid a flash -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t !== 'light' && t !== 'dark') t = 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) { }
+    })();
+  </script>
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://sohag-dev.netlify.app/#person",
+        "name": "Sohag Hosen",
+        "jobTitle": "Business Growth & Technology Consultant",
+        "email": "mailto:sohag.devmail@gmail.com",
+        "telephone": "+8801750965595",
+        "url": "https://sohag-dev.netlify.app/",
+        "image": "https://sohag-dev.netlify.app/sohag.jpg",
+        "address": { "@type": "PostalAddress", "addressLocality": "Dhaka", "addressCountry": "BD" },
+        "alumniOf": { "@type": "EducationalOrganization", "name": "Lakshmipur Polytechnic Institute" },
+        "hasCredential": { "@type": "EducationalOccupationalCredential", "name": "NSDA Level-3 Certificate, Web Design & Development" },
+        "knowsAbout": ["Web Development", "Laravel", "React", "AI Integration", "Workflow Automation", "WhatsApp Business Automation", "CRM Systems", "E-commerce"],
+        "sameAs": [
+          "https://www.linkedin.com/in/its-engineer-sohag/",
+          "https://github.com/engineersohag",
+          "https://www.facebook.com/programmer.sohaghosen"
+        ]
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://sohag-dev.netlify.app/#service",
+        "name": "Sohag Hosen — Business Websites, AI & Automation",
+        "url": "https://sohag-dev.netlify.app/",
+        "image": "https://sohag-dev.netlify.app/og-image.jpg",
+        "founder": { "@id": "https://sohag-dev.netlify.app/#person" },
+        "logo": "https://sohag-dev.netlify.app/brand/icon-512.png",
+        "email": "sohag.devmail@gmail.com",
+        "areaServed": "Worldwide",
+        "serviceType": [
+          "Business Website Development",
+          "Website Redesign & Optimization",
+          "Custom Web Application Development",
+          "AI-Powered Web Applications",
+          "AI Chatbots & Customer Support Automation",
+          "WhatsApp Business Automation",
+          "Business Workflow Automation",
+          "CRM & Lead Management Systems",
+          "E-commerce Development & Automation",
+          "API & Payment Gateway Integration",
+          "Website Maintenance & Technical Improvements"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://sohag-dev.netlify.app/#website",
+        "url": "https://sohag-dev.netlify.app/",
+        "name": "Sohag Hosen",
+        "inLanguage": "en"
+      }
+    ]
+  }
+  </script>
 </head>
 
 <body>
+  <noscript>
+    <p style="padding:24px;font-family:sans-serif">Sohag Hosen — Business Growth &amp; Technology Consultant. Please enable
+      JavaScript to view this website, or email sohag.devmail@gmail.com.</p>
+  </noscript>
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
-
-  <!-- EmailJs  -->
-  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
-  </script>
-  <script type="text/javascript">
-    (function () {
-      emailjs.init({
-        publicKey: "psaYyAoVgq5i8i5oV",
-      });
-    })();
-  </script>
 </body>
 
 </html>

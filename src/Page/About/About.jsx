@@ -1,47 +1,101 @@
-import React from "react";
+import React from 'react';
+import { HiOutlineArrowDownTray } from 'react-icons/hi2';
+import SectionHeader from '../../Components/SectionHeader/SectionHeader';
+import { Link } from 'react-router-dom';
+import { PROFILE } from '../../data/site';
+import { EXPERIENCE, EDUCATION } from '../../data/experience';
 
-const About = () => {
-  return (
-    <section>
-      <div className="mx-2 md:mx-0">
-        {/* Header Section with Decorative Elements */}
-        <div className="text-center mb-16 relative">
-          <h2 className="text-primary text-3xl md:text-4xl lg:text-5xl font-bold mb-4 mt-8 tracking-tight">
-            About Me
-          </h2>
-          <div className="inline-block">
-            <p className="text-xl md:text-2xl lg:text-3xl font-bold text-base-content leading-relaxed">
-              AI-Powered Full-Stack Software Engineer with over 2+ years of hands-on experience independently designing, developing, automating, and deploying production-ready digital solutions.
-            </p>
-            <div className="h-1 bg-gradient-to-r from-transparent via-primary to-transparent mt-4 rounded-full"></div>
-          </div>
+// Facts below are taken from the existing portfolio content and résumé.
+const FACTS = [
+  { label: 'Based in', value: 'Dhaka, Bangladesh, working with clients remotely' },
+  { label: 'Experience', value: '2+ years building production web applications' },
+  { label: 'Core stack', value: 'PHP, Laravel, CodeIgniter, React.js, JavaScript, TypeScript, MySQL, PostgreSQL' },
+  { label: 'AI & automation', value: 'OpenAI API, OCR, n8n, Make.com, GoHighLevel, webhooks' },
+  { label: 'Deployment', value: 'Docker, AWS, cPanel, Git & GitHub, CI/CD pipelines' },
+  { label: 'Education', value: `${EDUCATION.title}, ${EDUCATION.school} (${EDUCATION.period})` },
+  { label: 'Certification', value: 'NSDA Level-3, Web Design & Development (Government of Bangladesh)' },
+];
+
+const About = () => (
+  <section id="about" aria-labelledby="about-title" className="section">
+    <div className="container-x grid gap-12 lg:grid-cols-[1.2fr_0.8fr]">
+      <div>
+        <SectionHeader
+          id="about-title"
+          align="left"
+          eyebrow="About me"
+          title="An engineer who thinks in business outcomes"
+          className="!mb-8"
+        />
+        <div className="space-y-5 text-base leading-relaxed text-base-content/80 sm:text-[17px]">
+          <p>
+            I&apos;m Sohag Hosen, a full-stack software engineer with over two years of hands-on experience building
+            scalable web applications and digital products. My core expertise is the PHP and Laravel ecosystem, paired
+            with modern frontend development in React.js, secure REST APIs and relational databases.
+          </p>
+          <p>
+            I manage the complete lifecycle of a product, from requirements and UI implementation to backend
+            development, database design, AI integration, testing, deployment and ongoing maintenance. Whether I&apos;m
+            starting from an idea or an existing codebase, I take responsibility for getting it live and keeping it
+            healthy.
+          </p>
+          <p>
+            Beyond core development, I build business process automation with n8n, Make.com and GoHighLevel, combined
+            with OpenAI APIs and OCR, to remove repetitive work and streamline operations. I use modern AI coding tools
+            to work efficiently, while relying on solid engineering fundamentals, clean code and SOLID principles for
+            quality.
+          </p>
+          <p>
+            I&apos;ve contributed to production platforms in trading and FinTech, education, sports networking,
+            immigration services, media and e-commerce, both independently and as part of engineering teams. If you
+            have a business challenge that technology could solve, I&apos;d like to hear about it.
+          </p>
         </div>
-
-        {/* Main Content Paragraph Blocks */}
-        <div className="space-y-6 md:space-y-8">
-          <p className="text-base md:text-lg lg:text-xl text-base-content/85 leading-relaxed border-l-4 border-primary pl-6 py-2">
-            I am Sohag Hosen, a results-driven Full-Stack Software Engineer with over 2+ years of hands-on experience building scalable web applications and high-performance digital products. My core expertise centers on the backend ecosystem with PHP, Laravel, and CodeIgniter, paired with modern frontend engineering using React.js, JavaScript, and TypeScript, alongside extensive experience in MySQL, PostgreSQL, and secure RESTful APIs.
-          </p>
-
-          <p className="text-base md:text-lg lg:text-xl text-base-content/85 leading-relaxed border-l-4 border-primary pl-6 py-2">
-            What sets my development workflow apart is how effectively I leverage modern AI tools—including Cursor, Claude, ChatGPT, Gemini, Grok, and Codex—as a high-impact productivity multiplier. Rather than relying on AI as a substitute for fundamentals, I combine it with strong technical judgment, clean-code practices, and SOLID principles. This enables me to complete complex development tasks significantly faster and handle workloads that traditionally require multiple developers.
-          </p>
-
-          <p className="text-base md:text-lg lg:text-xl text-base-content/85 leading-relaxed border-l-4 border-primary pl-6 py-2">
-            I independently manage the complete lifecycle of a digital product from concept to production. Whether working from an initial idea or an existing codebase, I handle requirements analysis, UI/UX implementation, frontend and backend/API development, database architecture, AI integration, automation, testing, debugging, deployment, and ongoing system maintenance.
-          </p>
-
-          <p className="text-base md:text-lg lg:text-xl text-base-content/85 leading-relaxed border-l-4 border-primary pl-6 py-2">
-            Beyond core web development, I specialize in business process automation using platforms such as n8n, Make.com, and GoHighLevel, integrated with OpenAI APIs, OCR, and intelligent automation technologies. I design workflows that eliminate repetitive tasks, optimize business operations, and drive measurable efficiency.
-          </p>
-
-          <p className="text-base md:text-lg lg:text-xl text-base-content/85 leading-relaxed border-l-4 border-primary pl-6 py-2">
-            On the deployment and DevOps side, I have practical experience working with cPanel, Docker, AWS, Git, GitHub, CI/CD pipelines, server configuration, and production deployments. This allows me to take a project all the way to a live, production-ready application as a self-driven engineer who can design, develop, automate, deploy, and maintain complete digital solutions.
-          </p>
-        </div>
+        <a
+          href={PROFILE.resume}
+          download="Resume_of_Sohag_Hosen.pdf"
+          className="btn-ghost-brand mt-8"
+        >
+          <HiOutlineArrowDownTray className="h-4 w-4" /> Download résumé
+        </a>
       </div>
-    </section>
-  );
-};
+
+      <aside aria-label="At a glance" className="card-surface h-fit p-6 md:p-7 lg:sticky lg:top-28">
+        <h3 className="text-sm font-semibold uppercase tracking-wider text-base-content/55">At a glance</h3>
+        <dl className="mt-5 divide-y divide-base-content/10">
+          {FACTS.map((f) => (
+            <div key={f.label} className="grid gap-1 py-3.5 first:pt-0 last:pb-0">
+              <dt className="text-xs font-semibold text-primary">{f.label}</dt>
+              <dd className="text-sm leading-relaxed text-base-content/85">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </aside>
+    </div>
+
+    <div className="container-x mt-16">
+      <h3 className="text-sm font-semibold uppercase tracking-wider text-base-content/55">Experience</h3>
+      <ol className="mt-6 grid gap-4 md:grid-cols-2">
+        {EXPERIENCE.map((job) => (
+          <li key={job.company} className="card-surface relative p-5 md:p-6">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <p className="font-bold text-base-content">{job.role}</p>
+              <p className="text-xs font-semibold text-base-content/55">{job.period}</p>
+            </div>
+            <p className="mt-0.5 text-sm font-semibold text-primary">
+              {job.company} <span className="font-medium text-base-content/50">· {job.mode}</span>
+            </p>
+            <p className="mt-2.5 text-sm leading-relaxed text-base-content/75">{job.summary}</p>
+            {job.link && (
+              <Link to={job.link} className="mt-3 inline-block text-sm font-semibold text-primary hover:underline">
+                Read the case study
+              </Link>
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+);
 
 export default About;

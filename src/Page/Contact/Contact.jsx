@@ -1,174 +1,107 @@
-import { FaWhatsapp, FaLinkedin } from "react-icons/fa";
-import { MdEmail } from "react-icons/md";
-import { IoLocationOutline } from "react-icons/io5";
-import Email from "./Email";
-import { useEffect, useRef } from "react";
-import SectionHeader from "../../Components/SectionHeader/SectionHeader";
+import React from 'react';
+import { FaWhatsapp, FaLinkedinIn } from 'react-icons/fa';
+import { HiOutlineEnvelope, HiOutlineMapPin } from 'react-icons/hi2';
+import ContactForm from './ContactForm';
+import { CONTACT, PROFILE, SOCIALS } from '../../data/site';
+import { whatsappUrl } from '../../lib/whatsapp';
 
-const Contact = () => {
-    const cardRefs = useRef([]);
+const linkedin = SOCIALS.find((s) => s.id === 'linkedin');
 
-    useEffect(() => {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry, index) => {
-                if (entry.isIntersecting) {
-                    // Add delay for staggered effect
-                    setTimeout(() => {
-                        entry.target.classList.add("animate-fade-in-up");
-                    }, index * 150);
-                }
-            });
-        }, {
-            threshold: 0.1,
-            rootMargin: "0px 0px -50px 0px"
-        });
+const METHODS = [
+  { icon: HiOutlineEnvelope, label: 'Email', value: CONTACT.email, href: `mailto:${CONTACT.email}` },
+  { icon: FaWhatsapp, label: 'WhatsApp', value: CONTACT.whatsappDisplay, href: whatsappUrl(), external: true },
+  { icon: FaLinkedinIn, label: 'LinkedIn', value: PROFILE.name, href: linkedin.href, external: true },
+  { icon: HiOutlineMapPin, label: 'Location', value: `${PROFILE.location}. Available for remote work.` },
+];
 
-        // Observe all card elements
-        cardRefs.current.forEach((ref) => {
-            if (ref) {
-                observer.observe(ref);
-            }
-        });
+const NEXT_STEPS = [
+  'I read your enquiry carefully and review any links you share.',
+  'I reply by email with initial thoughts and any questions.',
+  'If it is a good fit, we schedule a call to discuss scope, timeline and budget.',
+];
 
-        return () => {
-            cardRefs.current.forEach((ref) => {
-                if (ref) {
-                    observer.unobserve(ref);
-                }
-            });
-        };
-    }, []);
+const Contact = () => (
+  <section id="contact" aria-labelledby="contact-title" className="section bg-base-200/60">
+    <div className="container-x grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
+      <div>
+        <p className="eyebrow mb-4">Contact</p>
+        <h2 id="contact-title" className="heading-lg text-base-content">
+          Let&apos;s discuss your project
+        </h2>
+        <p className="lead mt-4">
+          Tell me about your business and the challenge you want to solve. Whether it is a new website, an AI
+          assistant or automating a manual process, I will help you find a practical way forward.
+        </p>
 
-    const contactMethods = [
-        {
-            icon: FaLinkedin,
-            label: "LinkedIn",
-            value: "Sohag Hosen",
-            link: "https://www.linkedin.com/in/its-engineer-sohag/",
-            iconSize: 32
-        },
-        {
-            icon: FaWhatsapp,
-            label: "WhatsApp",
-            value: "+8801750965595",
-            link: "https://wa.me/8801750965595",
-            iconSize: 32
-        },
-        {
-            icon: MdEmail,
-            label: "Email",
-            value: "engineer.sohag.cse@gmail.com",
-            link: "https://mail.google.com/mail/?view=cm&fs=1&to=arfanratul46@gmail.com",
-            iconSize: 32
-        },
-        {
-            icon: IoLocationOutline,
-            label: "Location",
-            value: "Mirpur 10, Dhaka, Bangladesh",
-            link: null,
-            iconSize: 36
-        }
-    ];
+        <ul className="mt-8 space-y-3">
+          {METHODS.map((m) => {
+            const Icon = m.icon;
+            const content = (
+              <>
+                <span className="grid h-10 w-10 flex-none place-items-center rounded-xl bg-base-100 text-primary ring-1 ring-base-content/10">
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-xs font-semibold text-base-content/55">{m.label}</span>
+                  <span className="block break-words text-[15px] font-medium text-base-content">{m.value}</span>
+                </span>
+              </>
+            );
+            return (
+              <li key={m.label}>
+                {m.href ? (
+                  <a
+                    href={m.href}
+                    {...(m.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    className="flex items-center gap-4 rounded-xl p-2 -m-2 transition hover:bg-base-100"
+                  >
+                    {content}
+                  </a>
+                ) : (
+                  <div className="flex items-center gap-4 p-2 -m-2">{content}</div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
 
-    return (
-        <section className='mx-2 md:mx-0'>
-            {/* Add CSS for animations */}
-            <style>{`
-                @keyframes fadeInUp {
-                    from {
-                        opacity: 0;
-                        transform: translateY(30px);
-                    }
-                    to {
-                        opacity: 1;
-                        transform: translateY(0);
-                    }
-                }
-                .animate-fade-in-up {
-                    animation: fadeInUp 0.5s ease-out forwards;
-                }
-                .opacity-0 {
-                    opacity: 0;
-                }
-            `}</style>
+        <div className="mt-10 border-t border-base-content/10 pt-8">
+          <h3 className="text-sm font-semibold uppercase tracking-wider text-base-content/55">What happens next</h3>
+          <ol className="mt-4 space-y-3">
+            {NEXT_STEPS.map((s, i) => (
+              <li key={s} className="flex gap-3 text-sm leading-relaxed text-base-content/80">
+                <span className="grid h-6 w-6 flex-none place-items-center rounded-full bg-primary/10 text-xs font-bold text-primary">
+                  {i + 1}
+                </span>
+                {s}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
 
-            {/* Section Header */}
-            <SectionHeader
-                title="Reach Out To Me"
-                subtitle="Let's Connect & Build Together"
-            />
-
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-10 lg:gap-12">
-                {/* Contact Methods */}
-                <div className="flex flex-col gap-5 md:gap-6">
-                    {contactMethods.map((method, index) => {
-                        const Icon = method.icon;
-                        const content = (
-                            <div
-                                ref={(el) => (cardRefs.current[index] = el)}
-                                key={index}
-                                className="group relative overflow-hidden rounded-xl 
-                                    p-5 md:p-6 flex items-center gap-4 md:gap-5
-                                    bg-base-100 shadow-lg hover:shadow-xl hover:shadow-primary/20
-                                    border border-base-content/10 hover:border-primary/40
-                                    transition-all duration-300 opacity-0"
-                            >
-                                {/* Decorative Blur */}
-                                <div className="absolute top-0 right-0 w-20 h-20 bg-primary/10 rounded-full blur-2xl 
-                                    group-hover:bg-primary/20 transition-all duration-500 -translate-y-1/2 translate-x-1/2"></div>
-
-                                {/* Icon Container */}
-                                <div className="relative z-10 p-3 md:p-3.5 bg-primary/10 rounded-xl 
-                                    group-hover:bg-primary/20 transition-all duration-300
-                                    group-hover:scale-110 group-hover:rotate-6 flex-shrink-0">
-                                    <Icon
-                                        size={method.iconSize}
-                                        className="text-primary group-hover:text-primary transition-colors duration-300"
-                                    />
-                                </div>
-
-                                {/* Content */}
-                                <div className="relative z-10 flex-1 min-w-0">
-                                    <h3 className="text-xs md:text-sm font-semibold text-base-content/60 mb-1">
-                                        {method.label}
-                                    </h3>
-                                    <p className="text-sm md:text-base lg:text-lg font-medium text-base-content 
-                                        group-hover:text-primary transition-colors duration-300 break-words">
-                                        {method.value}
-                                    </p>
-                                </div>
-
-                                {/* Hover Shine Effect */}
-                                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-base-content/5 to-transparent 
-                                        translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
-                                </div>
-                            </div>
-                        );
-
-                        return method.link ? (
-                            <a
-                                key={index}
-                                href={method.link}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="block"
-                            >
-                                {content}
-                            </a>
-                        ) : (
-                            content
-                        );
-                    })}
-                </div>
-
-                {/* Contact Form */}
-                <div className="opacity-0 animate-fade-in-up">
-                    <Email />
-                </div>
-            </div>
-        </section>
-    );
-};
+      <div className="space-y-4">
+        <a
+          href={whatsappUrl()}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group flex items-center gap-4 rounded-2xl border border-[#25D366]/30 bg-[#25D366]/[0.07] p-4 transition hover:border-[#25D366]/60 md:p-5"
+        >
+          <span className="grid h-11 w-11 flex-none place-items-center rounded-full bg-[#25D366] text-white">
+            <FaWhatsapp className="h-6 w-6" aria-hidden="true" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold text-base-content">Prefer a quick chat?</span>
+            <span className="block text-sm text-base-content/70">Message me on WhatsApp at {CONTACT.whatsappDisplay}</span>
+          </span>
+          <span className="hidden text-sm font-semibold text-[#128C7E] transition-transform group-hover:translate-x-0.5 dark:text-[#25D366] sm:block">
+            Open chat →
+          </span>
+        </a>
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+);
 
 export default Contact;

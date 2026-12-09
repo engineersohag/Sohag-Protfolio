@@ -1,21 +1,220 @@
-@import url('https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400..800&display=swap');
-
 @import "tailwindcss";
 
 @plugin "daisyui" {
-  themes: light --default, dark;
+  themes: light --default, dark --prefersdark;
 }
 
+/* ---------------------------------------------------------------------------
+   Design tokens
+   Brand green (#16db65) is kept as the signature accent. A deeper green is
+   used for buttons/text on light backgrounds so contrast meets WCAG AA.
+--------------------------------------------------------------------------- */
 @plugin "daisyui/theme" {
   name: "light";
   default: true;
-  --color-primary: #16db65;
-  --color-secondary: #fdffff;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #f6f7f9;
+  --color-base-300: #e7eaf0;
+  --color-base-content: #0b1220;
+  --color-primary: #0c8f46;
+  --color-primary-content: #ffffff;
+  --color-secondary: #0b1220;
+  --color-secondary-content: #ffffff;
+  --color-accent: #16db65;
+  --color-accent-content: #04130a;
+  --color-neutral: #0b1220;
+  --color-neutral-content: #e6eaf2;
+  --color-info: #2563eb;
+  --color-success: #0c8f46;
+  --color-warning: #b45309;
+  --color-error: #c81e1e;
+  --color-error-content: #ffffff;
+  --radius-field: 0.6rem;
+  --radius-box: 1rem;
+  --radius-selector: 2rem;
 }
 
-.font-baloo-da {
-  font-family: "Baloo Da 2", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 400;
-  font-style: normal;
+@plugin "daisyui/theme" {
+  name: "dark";
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #0a0f1a;
+  --color-base-200: #0f1624;
+  --color-base-300: #1c2536;
+  --color-base-content: #e6eaf2;
+  --color-primary: #16db65;
+  --color-primary-content: #04130a;
+  --color-secondary: #e6eaf2;
+  --color-secondary-content: #0a0f1a;
+  --color-accent: #16db65;
+  --color-accent-content: #04130a;
+  --color-neutral: #111a2b;
+  --color-neutral-content: #e6eaf2;
+  --color-info: #60a5fa;
+  --color-success: #16db65;
+  --color-warning: #f59e0b;
+  --color-error: #f87171;
+  --color-error-content: #1a0505;
+  --radius-field: 0.6rem;
+  --radius-box: 1rem;
+  --radius-selector: 2rem;
+}
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply bg-base-100 text-base-content font-sans;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--color-accent) 35%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+}
+
+@layer components {
+  .section {
+    @apply py-20 md:py-28;
+  }
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply inline-block h-px w-6 bg-primary;
+  }
+  .heading-xl {
+    @apply text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl;
+  }
+  .heading-lg {
+    @apply text-3xl font-bold leading-tight tracking-tight sm:text-4xl;
+  }
+  .lead {
+    @apply text-base leading-relaxed text-base-content/70 sm:text-lg;
+  }
+  .card-surface {
+    @apply rounded-2xl border border-base-content/10 bg-base-100 transition-[border-color,box-shadow,transform] duration-300;
+  }
+  .card-surface-hover {
+    @apply hover:-translate-y-0.5 hover:border-base-content/20 hover:shadow-[0_18px_40px_-24px_rgba(11,18,32,0.35)];
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full border border-base-content/10 bg-base-200 px-2.5 py-1 text-xs font-medium text-base-content/75;
+  }
+  .btn-brand {
+    @apply relative isolate inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-content shadow-sm transition-[transform,box-shadow,filter] duration-300 hover:-translate-y-px hover:shadow-[0_12px_28px_-12px_var(--color-primary)] focus-visible:outline-offset-4 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  /* Soft light sweep on hover */
+  .btn-brand::after {
+    content: "";
+    @apply pointer-events-none absolute inset-y-0 -left-1/2 -z-10 w-1/2 -skew-x-12 bg-white/25 opacity-0;
+    transition: transform 0.7s ease, opacity 0.3s ease;
+  }
+  .btn-brand:hover::after {
+    opacity: 1;
+    transform: translateX(320%) skewX(-12deg);
+  }
+  .btn-ghost-brand {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-base-content/15 px-6 py-3 text-sm font-semibold text-base-content transition-[border-color,background-color,transform] duration-300 hover:-translate-y-px hover:border-base-content/40 hover:bg-base-200;
+  }
+  .btn-accent-solid {
+    @apply inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-content transition-[transform,filter] duration-300 hover:-translate-y-px hover:brightness-105;
+  }
+  /* Arrow icons nudge forward on hover */
+  :is(.btn-brand, .btn-ghost-brand, .btn-accent-solid) > svg:last-child {
+    transition: transform 0.3s ease;
+  }
+  :is(.btn-brand, .btn-ghost-brand, .btn-accent-solid):hover > svg:last-child {
+    transform: translateX(3px);
+  }
+  .skeleton-shimmer {
+    background: linear-gradient(90deg, var(--color-base-200) 25%, var(--color-base-300) 50%, var(--color-base-200) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s ease-in-out infinite;
+  }
+  /* Hero entrance: staggered rise; children set --d for delay */
+  .hero-rise {
+    opacity: 0;
+    animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: var(--d, 0ms);
+  }
+  .page-enter {
+    animation: page-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .float-slow {
+    animation: float 7s ease-in-out infinite;
+    animation-delay: var(--d, 0ms);
+  }
+  .glow-drift {
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+  .img-fade {
+    transition: opacity 0.5s ease;
+  }
+  .grid-backdrop {
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, var(--color-base-content) 6%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--color-base-content) 6%, transparent) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at 50% 0%, black 30%, transparent 75%);
+  }
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes page-in {
+  from { opacity: 0.001; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes drift {
+  from { transform: translate3d(-4%, -2%, 0) scale(1); }
+  to { transform: translate3d(5%, 4%, 0) scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise,
+  .page-enter {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

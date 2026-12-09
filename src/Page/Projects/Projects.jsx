@@ -1,88 +1,74 @@
-import React, { useEffect, useState } from 'react';
-import Loading from '../../Components/Loading/Loading';
-import SingleProject from './SingleProject';
-import ProjectDetailsModal from './ProjectDetailsModal';
+import React, { useCallback } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { HiArrowRight } from 'react-icons/hi2';
 import SectionHeader from '../../Components/SectionHeader/SectionHeader';
-// eslint-disable-next-line no-unused-vars
-import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import ProjectExplorer from './ProjectExplorer';
+import { FILTER_IDS } from '../../data/projectGroups';
 
+const validGroup = (g) => (g && FILTER_IDS.includes(g) ? g : 'all');
+const validStatus = (s) => (s === 'real' || s === 'concept' ? s : 'all');
+
+/**
+ * Work section (home) and the full /projects page. Real projects are loaded
+ * unchanged from /projects.json; concept projects are always labelled.
+ */
 const Projects = ({ showAllProjects = false }) => {
-    const [projects, setProjects] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [selectedProject, setSelectedProject] = useState(null);
-    const [modalOpen, setModalOpen] = useState(false);
+    const [params, setParams] = useSearchParams();
 
-    useEffect(() => {
-        fetch('/projects.json')
-            .then(res => res.json())
-            .then(data => {
-                setProjects(data)
-                setLoading(false)
-            })
-    }, [setLoading, setProjects])
+    const syncUrl = useCallback(
+        ({ group, status }) => {
+            const next = new URLSearchParams();
+            if (group !== 'all') next.set('category', group);
+            if (status !== 'all') next.set('status', status);
+            setParams(next, { replace: true });
+        },
+        [setParams],
+    );
 
-    if (loading) return <Loading />
-
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: { staggerChildren: 0.15 }
-        }
-    };
-    const displayedProjects = showAllProjects ? projects : projects.slice(0, 6);
+    if (showAllProjects) {
+        return (
+            <div className="container-x pt-32 pb-24">
+                <SectionHeader
+                    as="h1"
+                    eyebrow="Portfolio"
+                    title="Projects & case studies"
+                    subtitle="Production platforms I have built or contributed to, followed by clearly labelled concept solutions showing how I approach common business problems."
+                />
+                <ProjectExplorer
+                    initialGroup={validGroup(params.get('category'))}
+                    initialStatus={validStatus(params.get('status'))}
+                    onChange={syncUrl}
+                />
+            </div>
+        );
+    }
 
     return (
-        <div className='mx-2 md:mx-0'>
-            {/* Header Section */}
-            <SectionHeader 
-                title={showAllProjects ? "All Projects" : "Featured Projects"}
-                subtitle={showAllProjects ? "Explore My Work" : "Showcasing My Best Work"}
-            />
-
-            {showAllProjects && (
-                <div className="mb-8 text-center">
-                    <Link to="/" className="btn btn-outline btn-primary">
-                        Back to Portfolio
-                    </Link>
-                </div>
-            )}
-
-            <motion.div 
-                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
-                variants={containerVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.1 }}
-            >
-                {
-                    displayedProjects.map(project =>
-                        <SingleProject
-                            key={project.id}
-                            project={project}
-                            onDetailsClick={(proj) => {
-                                setSelectedProject(proj);
-                                setModalOpen(true);
-                            }}
-                        ></SingleProject>
-                    )
-                }
-            </motion.div>
-            {!showAllProjects && (
-                <div className="mt-10 text-center">
-                    <Link to="/projects" className="btn btn-primary">
-                        View All Projects
-                    </Link>
-                </div>
-            )}
-            {modalOpen && (
-                <ProjectDetailsModal
-                    project={selectedProject}
-                    onClose={() => setModalOpen(false)}
+        <section id="work" aria-labelledby="work-title" className="section">
+            <div className="container-x">
+                <SectionHeader
+                    id="work-title"
+                    eyebrow="Selected work"
+                    title="Real platforms and practical solution designs"
+                    subtitle="Production projects for live businesses, alongside clearly labelled concept solutions for the industries and problems I focus on."
                 />
-            )}
-        </div>
+                <ProjectExplorer
+                    compact
+                    pageSize={6}
+                    allowMore={false}
+                    footer={({ total, group, loading }) => (
+                        <div className="mt-10 text-center">
+                            <Link
+                                to={group === 'all' ? '/projects' : `/projects?category=${group}`}
+                                className="btn-ghost-brand"
+                            >
+                                {loading ? 'View all projects' : `View all ${total} projects`} <HiArrowRight className="h-4 w-4" />
+                            </Link>
+                        </div>
+                    )}
+                />
+            </div>
+        </section>
     );
 };
 

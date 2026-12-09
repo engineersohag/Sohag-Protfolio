@@ -1,54 +1,42 @@
 import React, { Suspense } from 'react';
-import About from '../About/About';
-import Contact from '../Contact/Contact';
 import Introduction from '../Introduction/Introduction';
-import Loading from '../../Components/Loading/Loading';
+import Challenges from '../Challenges/Challenges';
+import Services from '../Services/Services';
+import Contact from '../Contact/Contact';
+import usePageMeta from '../../hooks/usePageMeta';
 
+// Below-the-fold sections are split into separate chunks.
 const Projects = React.lazy(() => import('../Projects/Projects'));
-const Skills = React.lazy(() => import('../Skills/Skills'));
-const Services = React.lazy(() => import('../Services/Services'));
+const Process = React.lazy(() => import('../Process/Process'));
+const WhyMe = React.lazy(() => import('../WhyMe/WhyMe'));
+const About = React.lazy(() => import('../About/About'));
 const Acheivement = React.lazy(() => import('../Acheivement/Acheivement'));
+const Skills = React.lazy(() => import('../Skills/Skills'));
 
+const SectionFallback = () => <div className="min-h-[50vh]" aria-hidden="true" />;
 
 const Home = () => {
+    usePageMeta({
+        description:
+            'Sohag Hosen helps businesses grow with high-converting websites, custom web applications, AI chatbots, WhatsApp automation and workflow automation. Available for international projects.',
+        path: '/',
+    });
+
     return (
-        <div className='container mx-auto mt-28 md:mt-28 lg:mt-30 '>
-            <section name="home" className='mb-8 py-8'>
-                <Introduction></Introduction>
-            </section>
-
-            <section name="about" className='mb-8 py-8'>
-                <About></About>
-            </section>
-
-            <section name="skills" className='mb-8 py-8'>
-                <Suspense fallback={<Loading />}>
-                    <Skills></Skills>
-                </Suspense>
-            </section>
-
-            <section name="achievements" className='mb-8 py-8'>
-                <Suspense fallback={<Loading />}>
-                    <Acheivement></Acheivement>
-                </Suspense>
-            </section>
-
-            <section name="projects" className='mb-8 py-8'>
-                <Suspense fallback={<Loading />}>
-                    <Projects></Projects>
-                </Suspense>
-            </section>
-
-            <section name="services" className='mb-8 py-8'>
-                <Suspense fallback={<Loading />}>
-                    <Services />
-                </Suspense>
-            </section>
-
-            <section name="contact" className='mb-8 py-8'>
-                <Contact></Contact>
-            </section>
-        </div>
+        <>
+            <Introduction />
+            <Challenges />
+            <Services />
+            <Suspense fallback={<SectionFallback />}>
+                <Projects />
+                <Process />
+                <WhyMe />
+                <About />
+                <Acheivement />
+                <Skills />
+            </Suspense>
+            <Contact />
+        </>
     );
 };
 

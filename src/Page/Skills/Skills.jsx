@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+ 
 import { motion, AnimatePresence } from 'framer-motion';
 import SectionHeader from '../../Components/SectionHeader/SectionHeader';
 import SkillCard from '../../Components/Animation/Cards/SkillCard';
@@ -203,11 +204,14 @@ const Skills = () => {
     : skillCategories.filter(cat => cat.id === activeTab);
 
   return (
-    <div className='mx-2 md:mx-0'>
+    <section id="skills" aria-labelledby="skills-title" className="section bg-base-200/60">
+    <div className='container-x'>
       {/* Header Section */}
       <SectionHeader
-        title="My Technical Skills"
-        subtitle="Technologies & Tools I Work With"
+        id="skills-title"
+        eyebrow="Technology stack"
+        title="Technologies & tools I work with"
+        subtitle="A practical, proven toolkit for building, automating and deploying business software."
       />
 
       {/* Category Filter Tabs */}
@@ -233,7 +237,7 @@ const Skills = () => {
       </div>
 
       {/* Categorized Skills Section */}
-      <section className='mb-16 space-y-12'>
+      <div className='space-y-12'>
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
@@ -291,8 +295,9 @@ const Skills = () => {
             })}
           </motion.div>
         </AnimatePresence>
-      </section>
+      </div>
     </div>
+    </section>
   );
 };
 

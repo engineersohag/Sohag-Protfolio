@@ -1,7 +1,7 @@
 import React from 'react';
 import { FaExternalLinkAlt, FaGithub, FaGooglePlay } from "react-icons/fa";
 import { FcViewDetails } from "react-icons/fc";
-// eslint-disable-next-line no-unused-vars
+ 
 import { motion } from "framer-motion";
 
 export const DetailsButton = ({ onClick, className = '', ...props }) => {

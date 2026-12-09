@@ -188,7 +188,7 @@
 - **Contact Methods:**
   - **LinkedIn:** Sohag Hosen | https://www.linkedin.com/in/its-engineer-sohag/
   - **WhatsApp:** +8801750965595 | https://wa.me/8801750965595
-  - **Email:** engineer.sohag.cse@gmail.com | https://mail.google.com/mail/?view=cm&fs=1&to=arfanratul46@gmail.com
+  - **Email:** sohag.devmail@gmail.com | mailto:sohag.devmail@gmail.com
   - **Location:** Mirpur 10, Dhaka, Bangladesh
 
 - **Contact Form Fields:**
@@ -200,7 +200,7 @@
 - **Footer Content:**
   - Name: "Sohag Hosen"
   - Tagline: "Let's build something amazing"
-  - Email: engineer.sohag.cse@gmail.com
+  - Email: sohag.devmail@gmail.com
   - Social Links:
     - GitHub: https://github.com/engineersohag
     - LinkedIn: https://www.linkedin.com/in/its-engineer-sohag/
