@@ -1,0 +1,27 @@
+# sohagops.com
+# /            SohagOps landing (SPA)
+# /bd/         Founder portfolio (SPA), including deep links
+# Legacy portfolio URLs that used to live at the domain root 301 to /bd.
+
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# Founder portfolio moved from the site root to /bd.
+RewriteRule ^(projects|concepts)(/.*)?$ /bd/$1$2 [R=301,L,QSA]
+RewriteRule ^(sohag\.(?:webp|jpg)|og-image\.jpg|resume\.pdf|projects\.json|skill\.json|portfolio-logo\.png)$ /bd/$1 [R=301,L]
+RewriteRule ^(project|brand)/(.+)$ /bd/$1/$2 [R=301,L]
+
+# Real files and directories (landing assets, /bd/assets, images, JSON).
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Portfolio client routes: /bd/projects/slug still shows the portfolio app.
+RewriteRule ^bd/ bd/index.html [L]
+
+# Landing client routes.
+RewriteRule ^ index.html [L]
+</IfModule>

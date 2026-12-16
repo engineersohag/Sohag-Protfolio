@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@source "./**/*.{js,jsx}";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-navy: #142b4a;
+  --color-action: #2563eb;
+  --color-action-dark: #1d4ed8;
+  --color-signal: #16a36a;
+  --color-paper: #f8fafc;
+  --color-muted: #3e516b;
+  --color-line: #d9e2ec;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    margin: 0;
+    background: var(--color-paper);
+    color: var(--color-navy);
+    font-family: var(--font-sans);
+    font-weight: 400;
+  }
+  ::selection {
+    background: #2563eb;
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .kicker {
+    @apply text-xs font-semibold uppercase tracking-[0.16em] text-action;
+  }
+  .section-title {
+    @apply text-3xl font-semibold tracking-tight text-navy sm:text-4xl;
+  }
+  .lead {
+    @apply text-lg leading-relaxed text-muted;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-action px-5 py-3 text-sm font-medium text-white transition hover:bg-action-dark;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-5 py-3 text-sm font-medium text-white transition hover:bg-white/10;
+  }
+  .btn-secondary-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-navy/15 bg-white px-5 py-3 text-sm font-medium text-navy transition hover:border-navy/30;
+  }
+  .field {
+    @apply mt-2 w-full rounded-xl border border-line bg-white px-4 py-3 text-base text-navy transition placeholder:text-muted/70 focus:border-action focus:outline-none focus:ring-4 focus:ring-action/15;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-white;
+  }
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgb(248 250 252 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(248 250 252 / 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 70% 40%, #000 20%, transparent 72%);
+}
+
+.status-dot {
+  box-shadow: 0 0 0 0 rgb(22 163 106 / 0.7);
+  animation: pulse-dot 2.4s ease-out infinite;
+}
+
+@keyframes pulse-dot {
+  70% {
+    box-shadow: 0 0 0 8px rgb(22 163 106 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(22 163 106 / 0);
+  }
+}

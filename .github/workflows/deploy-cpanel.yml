@@ -21,19 +21,13 @@ jobs:
           cache: npm
 
       - run: npm ci
-      - run: npm run build
 
-      - name: Add .htaccess for SPA routing
-        run: |
-          cat > dist/.htaccess <<'HTA'
-          <IfModule mod_rewrite.c>
-          RewriteEngine On
-          RewriteCond %{REQUEST_FILENAME} -f [OR]
-          RewriteCond %{REQUEST_FILENAME} -d
-          RewriteRule ^ - [L]
-          RewriteRule ^ index.html [L]
-          </IfModule>
-          HTA
+      - name: Build SohagOps landing and founder portfolio (/bd)
+        run: npm run build
+        env:
+          # Leave unset until https://api.sohagops.com is live. An empty value
+          # keeps the landing page on its bundled content and mailto fallback.
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
 
       - name: Upload to cPanel over SSH (rsync)
         env:

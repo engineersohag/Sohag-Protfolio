@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sohag-dev.netlify.app/sitemap.xml
+Sitemap: https://sohagops.com/bd/sitemap.xml

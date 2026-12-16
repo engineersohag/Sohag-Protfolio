@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { HiArrowRight, HiOutlineArrowDownTray } from 'react-icons/hi2';
 import { FaGithub, FaLinkedinIn, FaFacebookF } from 'react-icons/fa';
 import { PROFILE, SOCIALS } from '../../data/site';
+import { publicUrl } from '../../lib/publicUrl';
 import { INDUSTRIES, STATS } from '../../data/stats';
 import CountUp from '../../Components/CountUp/CountUp';
 
@@ -90,9 +91,9 @@ const Introduction = () => (
         <div className="card-surface relative overflow-hidden p-3 shadow-[0_30px_60px_-30px_rgba(11,18,32,0.35)]">
           <div className="relative aspect-[4/4.3] overflow-hidden rounded-xl bg-base-200">
             <picture>
-              <source srcSet={PROFILE.photo} type="image/webp" />
+              <source srcSet={publicUrl(PROFILE.photo)} type="image/webp" />
               <img
-                src={PROFILE.photoFallback}
+                src={publicUrl(PROFILE.photoFallback)}
                 alt="Portrait of Sohag Hosen, Business Growth & Technology Consultant"
                 width="720"
                 height="720"
@@ -136,7 +137,7 @@ const Introduction = () => (
             );
           })}
           <a
-            href={PROFILE.resume}
+            href={publicUrl(PROFILE.resume)}
             download="Resume_of_Sohag_Hosen.pdf"
             className="ml-1 inline-flex h-10 items-center gap-2 rounded-full border border-base-content/10 px-4 text-sm font-medium text-base-content/75 transition hover:border-base-content/30 hover:text-base-content"
           >

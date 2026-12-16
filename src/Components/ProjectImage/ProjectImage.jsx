@@ -1,9 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { optimizedSrc } from '../../lib/images';
+import { publicUrl } from '../../lib/publicUrl';
 
 /** <picture> with a WebP source when available, fading in once loaded. */
 const ProjectImage = ({ src, alt, className = '', loading = 'lazy' }) => {
-  const webp = optimizedSrc(src);
+  const resolved = publicUrl(src);
+  const webpPath = optimizedSrc(src);
+  const webp = webpPath ? publicUrl(webpPath) : null;
   const ref = useRef(null);
   const [loaded, setLoaded] = useState(false);
 
@@ -16,7 +19,7 @@ const ProjectImage = ({ src, alt, className = '', loading = 'lazy' }) => {
       {webp && <source srcSet={webp} type="image/webp" />}
       <img
         ref={ref}
-        src={src}
+        src={resolved}
         alt={alt}
         loading={loading}
         decoding="async"

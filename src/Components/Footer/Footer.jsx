@@ -3,6 +3,7 @@ import { FaGithub, FaLinkedinIn, FaFacebookF } from 'react-icons/fa';
 import { CONTACT, NAV_LINKS, PROFILE, SOCIALS } from '../../data/site';
 import BrandLogo from '../Brand/BrandLogo';
 import { whatsappUrl } from '../../lib/whatsapp';
+import { publicUrl } from '../../lib/publicUrl';
 
 const SOCIAL_ICONS = { linkedin: FaLinkedinIn, github: FaGithub, facebook: FaFacebookF };
 
@@ -73,7 +74,7 @@ const Footer = () => (
             </a>
           </li>
           <li>
-            <a href={PROFILE.resume} download="Resume_of_Sohag_Hosen.pdf" className="text-base-content/65 hover:text-base-content">
+            <a href={publicUrl(PROFILE.resume)} download="Resume_of_Sohag_Hosen.pdf" className="text-base-content/65 hover:text-base-content">
               Download résumé (PDF)
             </a>
           </li>

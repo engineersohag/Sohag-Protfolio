@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://sohag-dev.netlify.app';
+export const SITE_URL = 'https://sohagops.com/bd';
 
 export const PROFILE = {
   name: 'Sohag Hosen',
