@@ -33,7 +33,7 @@ const ProjectCard = ({ project, onDetailsClick, className = "" }) => {
           className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
         />
         <span className="absolute left-3 top-3 rounded-full bg-[#0b1220]/80 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur">
-          {hasLive || appLink ? "Live product" : "Production work"}
+          {hasLive || appLink ? "লাইভ প্রোডাক্ট" : "প্রোডাকশন কাজ"}
         </span>
       </button>
 

@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { loadBd } from '../../lib/siteApi';
  
 import { motion, AnimatePresence } from 'framer-motion';
 import SectionHeader from '../../Components/SectionHeader/SectionHeader';
@@ -66,10 +67,10 @@ import {
 const skillCategories = [
   {
     id: 'frontend',
-    name: 'Frontend Development',
-    shortName: 'Frontend',
+    name: 'ফ্রন্টএন্ড ডেভেলপমেন্ট',
+    shortName: 'ফ্রন্টএন্ড',
     icon: FaLaptopCode,
-    description: 'Modern, reactive user interfaces and responsive web architectures.',
+    description: 'আধুনিক, প্রতিক্রিয়াশীল ইন্টারফেস ও রেসপন্সিভ ওয়েব আর্কিটেকচার।',
     skills: [
       { id: 'fe-1', title: 'HTML5', tag: 'Markup', icon: <FaHtml5 className="text-2xl sm:text-3xl" /> },
       { id: 'fe-2', title: 'CSS3', tag: 'Styling', icon: <FaCss3Alt className="text-2xl sm:text-3xl" /> },
@@ -84,10 +85,10 @@ const skillCategories = [
   },
   {
     id: 'backend',
-    name: 'Backend Development',
-    shortName: 'Backend',
+    name: 'ব্যাকএন্ড ডেভেলপমেন্ট',
+    shortName: 'ব্যাকএন্ড',
     icon: FaServer,
-    description: 'Scalable server-side architectures, RESTful APIs, and secure authentication.',
+    description: 'স্কেলেবল সার্ভার আর্কিটেকচার, REST API ও নিরাপদ অথেন্টিকেশন।',
     skills: [
       { id: 'be-1', title: 'PHP', tag: 'Core Language', icon: <SiPhp className="text-2xl sm:text-3xl" /> },
       { id: 'be-2', title: 'Laravel', tag: 'PHP Framework', icon: <SiLaravel className="text-2xl sm:text-3xl" /> },
@@ -100,10 +101,10 @@ const skillCategories = [
   },
   {
     id: 'database',
-    name: 'Database Architecture',
-    shortName: 'Database',
+    name: 'ডাটাবেস আর্কিটেকচার',
+    shortName: 'ডাটাবেস',
     icon: FaDatabase,
-    description: 'Relational database schema modeling, indexing, and high-performance querying.',
+    description: 'রিলেশনাল স্কিমা, ইনডেক্সিং ও দ্রুত কোয়েরি।',
     skills: [
       { id: 'db-1', title: 'MySQL', tag: 'Relational DB', icon: <SiMysql className="text-2xl sm:text-3xl" /> },
       { id: 'db-2', title: 'PostgreSQL', tag: 'Advanced RDBMS', icon: <SiPostgresql className="text-2xl sm:text-3xl" /> },
@@ -113,10 +114,10 @@ const skillCategories = [
   },
   {
     id: 'ai',
-    name: 'AI & AI-Powered Development',
-    shortName: 'AI & Tools',
+    name: 'AI ও AI-চালিত ডেভেলপমেন্ট',
+    shortName: 'AI ও টুল',
     icon: FaBrain,
-    description: 'Leveraging cutting-edge AI models, coding engines, and automated feature integrations.',
+    description: 'AI মডেল, কোডিং টুল ও অটোমেটেড ফিচার ইন্টিগ্রেশন।',
     skills: [
       { id: 'ai-1', title: 'ChatGPT', tag: 'AI Tool', icon: <SiOpenai className="text-2xl sm:text-3xl" /> },
       { id: 'ai-2', title: 'Gemini', tag: 'AI Tool', icon: <SiGooglegemini className="text-2xl sm:text-3xl" /> },
@@ -133,10 +134,10 @@ const skillCategories = [
   },
   {
     id: 'automation',
-    name: 'Automation & Workflows',
-    shortName: 'Automation',
+    name: 'অটোমেশন ও ওয়ার্কফ্লো',
+    shortName: 'অটোমেশন',
     icon: TbAutomation,
-    description: 'Intelligent business process automation, visual pipelines, and webhook event routing.',
+    description: 'বিজনেস প্রসেস অটোমেশন, ভিজ্যুয়াল পাইপলাইন ও webhook রাউটিং।',
     skills: [
       { id: 'auto-1', title: 'n8n', tag: 'Workflow Platform', icon: <SiN8N className="text-2xl sm:text-3xl" /> },
       { id: 'auto-2', title: 'Make.com', tag: 'Visual Automation', icon: <SiMake className="text-2xl sm:text-3xl" /> },
@@ -150,10 +151,10 @@ const skillCategories = [
   },
   {
     id: 'devops',
-    name: 'DevOps & Deployment',
-    shortName: 'DevOps & Cloud',
+    name: 'DevOps ও ডিপ্লয়মেন্ট',
+    shortName: 'DevOps ও ক্লাউড',
     icon: FaCloud,
-    description: 'Production containerization, cloud hosting, CI/CD pipelines, and server configuration.',
+    description: 'কন্টেইনার, ক্লাউড হোস্টিং, CI/CD ও সার্ভার কনফিগারেশন।',
     skills: [
       { id: 'dev-1', title: 'Docker', tag: 'Containerization', icon: <SiDocker className="text-2xl sm:text-3xl" /> },
       { id: 'dev-2', title: 'AWS', tag: 'Cloud Platform', icon: <FaAws className="text-2xl sm:text-3xl" /> },
@@ -168,10 +169,45 @@ const skillCategories = [
   }
 ];
 
-const totalSkillsCount = skillCategories.reduce((acc, cat) => acc + cat.skills.length, 0);
-
 const Skills = () => {
   const [activeTab, setActiveTab] = useState('all');
+  const [categories, setCategories] = useState(skillCategories);
+
+  useEffect(() => {
+    let cancel = false;
+    loadBd('/api/skills').then((rows) => {
+      if (cancel || !Array.isArray(rows) || !rows.length) return;
+      const next = rows.map((row, index) => {
+        const id = String(row.slug || row.id || `skill-${index}`);
+        const existing = skillCategories.find((cat) => cat.id === id);
+        const Icon = existing?.icon || FaLayerGroup;
+        const skills = Array.isArray(row.skills) && row.skills.length
+          ? row.skills
+              .map((skill, i) => ({
+                id: skill.slug || skill.id || `${id}-${i}`,
+                title: skill.title || skill.name || '',
+                tag: skill.tag || skill.summary || '',
+                icon: existing?.skills?.[i]?.icon || <Icon className="text-2xl sm:text-3xl" />,
+              }))
+              .filter((skill) => skill.title)
+          : existing?.skills || [];
+        return {
+          id,
+          name: row.name || row.title || existing?.name || '',
+          shortName: row.short_name || row.shortName || row.name || existing?.shortName || '',
+          icon: Icon,
+          description: row.summary || row.description || existing?.description || '',
+          skills,
+        };
+      }).filter((cat) => cat.name && cat.skills.length);
+      if (next.length) setCategories(next);
+    });
+    return () => {
+      cancel = true;
+    };
+  }, []);
+
+  const totalSkillsCount = categories.reduce((acc, cat) => acc + cat.skills.length, 0);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -191,8 +227,8 @@ const Skills = () => {
   };
 
   const tabs = [
-    { id: 'all', label: `All Skills (${totalSkillsCount})`, icon: FaLayerGroup },
-    ...skillCategories.map(cat => ({
+    { id: 'all', label: `সব দক্ষতা (${totalSkillsCount})`, icon: FaLayerGroup },
+    ...categories.map(cat => ({
       id: cat.id,
       label: `${cat.shortName} (${cat.skills.length})`,
       icon: cat.icon
@@ -200,8 +236,8 @@ const Skills = () => {
   ];
 
   const displayedCategories = activeTab === 'all'
-    ? skillCategories
-    : skillCategories.filter(cat => cat.id === activeTab);
+    ? categories
+    : categories.filter(cat => cat.id === activeTab);
 
   return (
     <section id="skills" aria-labelledby="skills-title" className="section bg-base-200/60">
@@ -209,9 +245,9 @@ const Skills = () => {
       {/* Header Section */}
       <SectionHeader
         id="skills-title"
-        eyebrow="Technology stack"
-        title="Technologies & tools I work with"
-        subtitle="A practical, proven toolkit for building, automating and deploying business software."
+        eyebrow="টেকনোলজি স্ট্যাক"
+        title="যে প্রযুক্তি ও টুল নিয়ে কাজ করি"
+        subtitle="বিজনেস সফটওয়্যার তৈরি, অটোমেশন ও ডিপ্লয়ের জন্য একটি ব্যবহারিক টুলকিট।"
       />
 
       {/* Category Filter Tabs */}

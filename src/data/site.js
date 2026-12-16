@@ -2,9 +2,9 @@ export const SITE_URL = 'https://sohagops.com/bd';
 
 export const PROFILE = {
   name: 'Sohag Hosen',
-  title: 'Business Growth & Technology Consultant',
-  positioning: 'Helping Businesses Grow Through Smart Digital Solutions.',
-  location: 'Mirpur 10, Dhaka, Bangladesh',
+  title: 'বিজনেস গ্রোথ ও টেকনোলজি কনসালট্যান্ট',
+  positioning: 'স্মার্ট ডিজিটাল সমাধান দিয়ে ব্যবসার প্রবৃদ্ধি।',
+  location: 'মিরপুর ১০, ঢাকা, বাংলাদেশ',
   photo: '/sohag.webp',
   photoFallback: '/sohag.jpg',
   resume: '/resume.pdf',
@@ -15,7 +15,7 @@ export const CONTACT = {
   whatsappDisplay: '+880 1750-965595',
   whatsappNumber: '8801750965595',
   whatsappLink: 'https://wa.me/8801750965595',
-  whatsappMessage: 'Hello Sohag, I visited your portfolio and would like to discuss a project.',
+  whatsappMessage: 'হ্যালো সোহাগ, আমি আপনার পোর্টফোলিও দেখেছি এবং একটি প্রজেক্ট নিয়ে কথা বলতে চাই।',
 };
 
 export const SOCIALS = [
@@ -26,9 +26,9 @@ export const SOCIALS = [
 
 /** Primary navigation: ids must match section ids on the home page. */
 export const NAV_LINKS = [
-  { id: 'services', label: 'Services' },
-  { id: 'work', label: 'Work' },
-  { id: 'process', label: 'Process' },
-  { id: 'about', label: 'About' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'services', label: 'সেবা' },
+  { id: 'work', label: 'কাজ' },
+  { id: 'process', label: 'প্রক্রিয়া' },
+  { id: 'about', label: 'পরিচিতি' },
+  { id: 'contact', label: 'যোগাযোগ' },
 ];

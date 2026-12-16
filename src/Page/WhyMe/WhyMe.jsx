@@ -14,38 +14,38 @@ import Reveal from '../../Components/Reveal/Reveal';
 const STRENGTHS = [
   {
     icon: HiOutlineCodeBracketSquare,
-    title: 'Full-stack development experience',
-    text: 'Frontend, backend, databases, integrations and deployment, so one person can own the whole solution.',
+    title: 'ফুল-স্ট্যাক অভিজ্ঞতা',
+    text: 'ফ্রন্টএন্ড, ব্যাকএন্ড, ডাটাবেস, ইন্টিগ্রেশন ও ডিপ্লয়মেন্ট—পুরো সমাধান একজনের দায়িত্বে।',
   },
   {
     icon: HiOutlineLightBulb,
-    title: 'Business-focused problem solving',
-    text: 'I start with the outcome you need, then recommend the simplest technology that achieves it.',
+    title: 'ব্যবসা-কেন্দ্রিক সমস্যা সমাধান',
+    text: 'আগে যে ফল দরকার, তারপর সেটি পাওয়ার সবচেয়ে সহজ প্রযুক্তি।',
   },
   {
     icon: HiOutlineBolt,
-    title: 'Modern web technologies',
-    text: 'Laravel, React, AI APIs and automation platforms, chosen for reliability rather than hype.',
+    title: 'আধুনিক ওয়েব প্রযুক্তি',
+    text: 'Laravel, React, AI API ও অটোমেশন প্ল্যাটফর্ম—হাইপ নয়, নির্ভরযোগ্যতার জন্য।',
   },
   {
     icon: HiOutlineShieldCheck,
-    title: 'Clean, maintainable code',
-    text: 'Readable, documented and structured to be easy to extend, whether by me or your future team.',
+    title: 'পরিষ্কার, রক্ষণাবেক্ষণযোগ্য কোড',
+    text: 'পড়ার মতো, ডকুমেন্টেড এবং বাড়ানো সহজ—আমি বা ভবিষ্যৎ টিম, যে-ই হোক।',
   },
   {
     icon: HiOutlineChatBubbleOvalLeftEllipsis,
-    title: 'Direct communication',
-    text: 'You work with me directly, with no account managers in between, plus regular, plain-English updates.',
+    title: 'সরাসরি যোগাযোগ',
+    text: 'মাঝে অ্যাকাউন্ট ম্যানেজার নেই। নিয়মিত, সহজ ভাষায় আপডেট।',
   },
   {
     icon: HiOutlineCalendarDays,
-    title: 'Reliable delivery',
-    text: 'Agreed milestones, transparent progress and honest conversations if priorities need to change.',
+    title: 'নির্ভরযোগ্য ডেলিভারি',
+    text: 'ঠিক করা মাইলস্টোন, স্বচ্ছ অগ্রগতি, এবং অগ্রাধিকার বদলালে সৎ কথা।',
   },
   {
     icon: HiOutlineLifebuoy,
-    title: 'Long-term technical support',
-    text: 'Help after launch with maintenance, improvements and new features as your business evolves.',
+    title: 'দীর্ঘমেয়াদি টেকনিক্যাল সাপোর্ট',
+    text: 'লঞ্চের পর মেইনটেন্যান্স, উন্নতি ও নতুন ফিচার, ব্যবসা বদলালেও।',
   },
 ];
 
@@ -57,9 +57,9 @@ const WhyMe = () => (
           id="why-title"
           align="left"
           className="!mb-0"
-          eyebrow="Why work with me"
-          title="A technical partner who cares about the business result"
-          subtitle="You get end-to-end ownership of your project from someone who understands the code and the commercial reasons behind it."
+          eyebrow="কেন আমার সঙ্গে"
+          title="যিনি ব্যবসার ফলাফল নিয়ে ভাবেন, এমন টেকনিক্যাল পার্টনার"
+          subtitle="কোড এবং তার পেছনের বাণিজ্যিক কারণ—দুটোই বোঝেন এমন কারো কাছ থেকে প্রজেক্টের পুরো দায়িত্ব।"
         />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">

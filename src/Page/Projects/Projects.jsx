@@ -30,9 +30,9 @@ const Projects = ({ showAllProjects = false }) => {
             <div className="container-x pt-32 pb-24">
                 <SectionHeader
                     as="h1"
-                    eyebrow="Portfolio"
-                    title="Projects & case studies"
-                    subtitle="Production platforms I have built or contributed to, followed by clearly labelled concept solutions showing how I approach common business problems."
+                    eyebrow="পোর্টফোলিও"
+                    title="প্রজেক্ট ও কেস স্টাডি"
+                    subtitle="যে প্রোডাকশন প্ল্যাটফর্ম তৈরি বা অবদান রেখেছি, তারপর স্পষ্ট চিহ্নিত কনসেপ্ট সমাধান—সাধারণ ব্যবসায়িক সমস্যায় আমার পদ্ধতি।"
                 />
                 <ProjectExplorer
                     initialGroup={validGroup(params.get('category'))}
@@ -48,9 +48,9 @@ const Projects = ({ showAllProjects = false }) => {
             <div className="container-x">
                 <SectionHeader
                     id="work-title"
-                    eyebrow="Selected work"
-                    title="Real platforms and practical solution designs"
-                    subtitle="Production projects for live businesses, alongside clearly labelled concept solutions for the industries and problems I focus on."
+                    eyebrow="নির্বাচিত কাজ"
+                    title="বাস্তব প্ল্যাটফর্ম ও ব্যবহারিক সমাধান"
+                    subtitle="লাইভ ব্যবসার প্রোডাকশন প্রজেক্ট, এবং যে খাত ও সমস্যায় আমি কাজ করি সেগুলোর স্পষ্ট চিহ্নিত কনসেপ্ট সমাধান।"
                 />
                 <ProjectExplorer
                     compact
@@ -62,7 +62,7 @@ const Projects = ({ showAllProjects = false }) => {
                                 to={group === 'all' ? '/projects' : `/projects?category=${group}`}
                                 className="btn-ghost-brand"
                             >
-                                {loading ? 'View all projects' : `View all ${total} projects`} <HiArrowRight className="h-4 w-4" />
+                                {loading ? 'সব প্রজেক্ট' : `সব ${total}টি প্রজেক্ট`} <HiArrowRight className="h-4 w-4" />
                             </Link>
                         </div>
                     )}

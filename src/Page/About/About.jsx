@@ -8,13 +8,13 @@ import { EXPERIENCE, EDUCATION } from '../../data/experience';
 
 // Facts below are taken from the existing portfolio content and résumé.
 const FACTS = [
-  { label: 'Based in', value: 'Dhaka, Bangladesh, working with clients remotely' },
-  { label: 'Experience', value: '2+ years building production web applications' },
-  { label: 'Core stack', value: 'PHP, Laravel, CodeIgniter, React.js, JavaScript, TypeScript, MySQL, PostgreSQL' },
-  { label: 'AI & automation', value: 'OpenAI API, OCR, n8n, Make.com, GoHighLevel, webhooks' },
-  { label: 'Deployment', value: 'Docker, AWS, cPanel, Git & GitHub, CI/CD pipelines' },
-  { label: 'Education', value: `${EDUCATION.title}, ${EDUCATION.school} (${EDUCATION.period})` },
-  { label: 'Certification', value: 'NSDA Level-3, Web Design & Development (Government of Bangladesh)' },
+  { label: 'থাকেন', value: 'ঢাকা, বাংলাদেশ; ক্লায়েন্টের সঙ্গে রিমোট' },
+  { label: 'অভিজ্ঞতা', value: '২+ বছর প্রোডাকশন ওয়েব অ্যাপ্লিকেশন' },
+  { label: 'মূল স্ট্যাক', value: 'PHP, Laravel, CodeIgniter, React.js, JavaScript, TypeScript, MySQL, PostgreSQL' },
+  { label: 'AI ও অটোমেশন', value: 'OpenAI API, OCR, n8n, Make.com, GoHighLevel, webhook' },
+  { label: 'ডিপ্লয়মেন্ট', value: 'Docker, AWS, cPanel, Git ও GitHub, CI/CD' },
+  { label: 'শিক্ষা', value: `${EDUCATION.title}, ${EDUCATION.school} (${EDUCATION.period})` },
+  { label: 'সনদ', value: 'NSDA লেভেল-৩, ওয়েব ডিজাইন ও ডেভেলপমেন্ট (বাংলাদেশ সরকার)' },
 ];
 
 const About = () => (
@@ -24,32 +24,22 @@ const About = () => (
         <SectionHeader
           id="about-title"
           align="left"
-          eyebrow="About me"
-          title="An engineer who thinks in business outcomes"
+          eyebrow="আমার সম্পর্কে"
+          title="যিনি ব্যবসার ফল দিয়ে ভাবেন, এমন ইঞ্জিনিয়ার"
           className="!mb-8"
         />
         <div className="space-y-5 text-base leading-relaxed text-base-content/80 sm:text-[17px]">
           <p>
-            I&apos;m Sohag Hosen, a full-stack software engineer with over two years of hands-on experience building
-            scalable web applications and digital products. My core expertise is the PHP and Laravel ecosystem, paired
-            with modern frontend development in React.js, secure REST APIs and relational databases.
+            আমি সোহাগ হোসেন, ফুল-স্ট্যাক সফটওয়্যার ইঞ্জিনিয়ার। দুই বছরের বেশি সময় ধরে স্কেলেবল ওয়েব অ্যাপ্লিকেশন ও ডিজিটাল প্রোডাক্ট তৈরি করছি। মূল দক্ষতা PHP ও Laravel, সাথে React.js, নিরাপদ REST API ও রিলেশনাল ডাটাবেস।
           </p>
           <p>
-            I manage the complete lifecycle of a product, from requirements and UI implementation to backend
-            development, database design, AI integration, testing, deployment and ongoing maintenance. Whether I&apos;m
-            starting from an idea or an existing codebase, I take responsibility for getting it live and keeping it
-            healthy.
+            একটি প্রোডাক্টের পুরো জীবনচক্র দেখি—রিকোয়ারমেন্ট ও UI থেকে ব্যাকএন্ড, ডাটাবেস, AI ইন্টিগ্রেশন, টেস্টিং, ডিপ্লয়মেন্ট ও মেইনটেন্যান্স। আইডিয়া থেকে শুরু হোক বা বিদ্যমান কোডবেস থেকে, লাইভ করা এবং সুস্থ রাখা আমার দায়িত্ব।
           </p>
           <p>
-            Beyond core development, I build business process automation with n8n, Make.com and GoHighLevel, combined
-            with OpenAI APIs and OCR, to remove repetitive work and streamline operations. I use modern AI coding tools
-            to work efficiently, while relying on solid engineering fundamentals, clean code and SOLID principles for
-            quality.
+            মূল ডেভেলপমেন্টের বাইরে n8n, Make.com ও GoHighLevel দিয়ে বিজনেস প্রসেস অটোমেশন করি, OpenAI API ও OCR সহ, যাতে বারবার করা কাজ কমে। AI কোডিং টুল ব্যবহার করি, কিন্তু মান রাখি ইঞ্জিনিয়ারিং বেসিক, পরিষ্কার কোড ও SOLID নীতিতে।
           </p>
           <p>
-            I&apos;ve contributed to production platforms in trading and FinTech, education, sports networking,
-            immigration services, media and e-commerce, both independently and as part of engineering teams. If you
-            have a business challenge that technology could solve, I&apos;d like to hear about it.
+            ট্রেডিং ও FinTech, শিক্ষা, স্পোর্টস নেটওয়ার্ক, ইমিগ্রেশন, মিডিয়া ও ই-কমার্সের প্রোডাকশন প্ল্যাটফর্মে কাজ করেছি—একা এবং ইঞ্জিনিয়ারিং টিমের অংশ হিসেবে। প্রযুক্তি দিয়ে সমাধান হয় এমন ব্যবসায়িক চ্যালেঞ্জ থাকলে জানাতে পারেন।
           </p>
         </div>
         <a
@@ -57,12 +47,12 @@ const About = () => (
           download="Resume_of_Sohag_Hosen.pdf"
           className="btn-ghost-brand mt-8"
         >
-          <HiOutlineArrowDownTray className="h-4 w-4" /> Download résumé
+          <HiOutlineArrowDownTray className="h-4 w-4" /> রেজ্যুমে ডাউনলোড
         </a>
       </div>
 
       <aside aria-label="At a glance" className="card-surface h-fit p-6 md:p-7 lg:sticky lg:top-28">
-        <h3 className="text-sm font-semibold uppercase tracking-wider text-base-content/55">At a glance</h3>
+        <h3 className="text-sm font-semibold uppercase tracking-wider text-base-content/55">এক নজরে</h3>
         <dl className="mt-5 divide-y divide-base-content/10">
           {FACTS.map((f) => (
             <div key={f.label} className="grid gap-1 py-3.5 first:pt-0 last:pb-0">
@@ -75,7 +65,7 @@ const About = () => (
     </div>
 
     <div className="container-x mt-16">
-      <h3 className="text-sm font-semibold uppercase tracking-wider text-base-content/55">Experience</h3>
+      <h3 className="text-sm font-semibold uppercase tracking-wider text-base-content/55">অভিজ্ঞতা</h3>
       <ol className="mt-6 grid gap-4 md:grid-cols-2">
         {EXPERIENCE.map((job) => (
           <li key={job.company} className="card-surface relative p-5 md:p-6">
@@ -89,7 +79,7 @@ const About = () => (
             <p className="mt-2.5 text-sm leading-relaxed text-base-content/75">{job.summary}</p>
             {job.link && (
               <Link to={job.link} className="mt-3 inline-block text-sm font-semibold text-primary hover:underline">
-                Read the case study
+                কেস স্টাডি পড়ুন
               </Link>
             )}
           </li>

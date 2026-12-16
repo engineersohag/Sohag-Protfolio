@@ -78,6 +78,7 @@ const Contact = ({ services }) => {
       service: values.service,
       message: values.message.trim(),
       fax_number: '',
+      site: 'main',
     };
 
     setStatus('submitting');

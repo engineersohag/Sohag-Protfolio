@@ -62,7 +62,7 @@ const Navbar = () => {
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-md focus:bg-base-100 focus:px-3 focus:py-2"
       >
-        Skip to content
+        মূল অংশে যান
       </a>
       <nav className="container-x flex h-16 items-center justify-between md:h-18" aria-label="Main">
         <Link to="/" className="flex items-center" aria-label={`${PROFILE.name}, home`}>
@@ -84,7 +84,7 @@ const Navbar = () => {
             type="button"
             onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
             className="grid h-10 w-10 place-items-center rounded-full text-base-content/70 transition hover:bg-base-200 hover:text-base-content"
-            aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
+            aria-label={theme === 'light' ? 'ডার্ক থিম' : 'লাইট থিম'}
           >
             {theme === 'light' ? <HiOutlineMoon className="h-5 w-5" /> : <HiOutlineSun className="h-5 w-5" />}
           </button>
@@ -92,14 +92,14 @@ const Navbar = () => {
             to={{ pathname: '/', hash: '#contact' }}
             className="btn-brand hidden !px-5 !py-2.5 sm:inline-flex"
           >
-            Discuss Your Project
+            প্রজেক্ট নিয়ে কথা বলুন
           </Link>
           <button
             type="button"
             className="grid h-10 w-10 place-items-center rounded-full text-base-content transition hover:bg-base-200 lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
-            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-label={open ? 'মেনু বন্ধ করুন' : 'মেনু খুলুন'}
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <HiXMark className="h-6 w-6" /> : <HiBars3 className="h-6 w-6" />}
@@ -127,7 +127,7 @@ const Navbar = () => {
                 className="btn-brand w-full"
                 onClick={() => setOpen(false)}
               >
-                Discuss Your Project
+                প্রজেক্ট নিয়ে কথা বলুন
               </Link>
             </li>
           </ul>

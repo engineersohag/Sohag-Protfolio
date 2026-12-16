@@ -40,7 +40,7 @@ const BrandLogo = ({ compactTagline = false, className = '' }) => (
           compactTagline ? 'hidden sm:block' : ''
         }`}
       >
-        Business Growth &amp; Technology
+        বিজনেস গ্রোথ ও টেকনোলজি
       </span>
     </span>
   </span>

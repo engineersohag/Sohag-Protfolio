@@ -4,39 +4,39 @@
  */
 export const EXPERIENCE = [
   {
-    role: 'Backend Web Developer (PHP & Laravel)',
+    role: 'ব্যাকএন্ড ওয়েব ডেভেলপার (PHP ও Laravel)',
     company: 'Dhaka Software',
-    mode: 'On-site',
+    mode: 'অন-সাইট',
     period: 'Feb 2026 – Present',
-    summary: 'Production client applications in Laravel, OpenAI Assistant API integrations and cron-based automation, leading backend workflows as Team Lead.',
+    summary: 'Laravel-এ প্রোডাকশন ক্লায়েন্ট অ্যাপ্লিকেশন, OpenAI Assistant API ইন্টিগ্রেশন ও cron-ভিত্তিক অটোমেশন। ব্যাকএন্ড ওয়ার্কফ্লোতে টিম লিড।',
   },
   {
-    role: 'Backend Web Developer & Team Lead',
+    role: 'ব্যাকএন্ড ওয়েব ডেভেলপার ও টিম লিড',
     company: 'Ragory Ltd.',
-    mode: 'On-site',
+    mode: 'অন-সাইট',
     period: 'Aug 2025 – Jan 2026',
-    summary: 'Architecture, database design and delivery for 5+ active production websites; OpenAI and OCR automations; server operations and deployments.',
+    summary: '৫টির বেশি সক্রিয় প্রোডাকশন ওয়েবসাইটের আর্কিটেকচার, ডাটাবেস ডিজাইন ও ডেলিভারি; OpenAI ও OCR অটোমেশন; সার্ভার অপারেশন ও ডিপ্লয়মেন্ট।',
   },
   {
-    role: 'Full-Stack Web Developer',
+    role: 'ফুল-স্ট্যাক ওয়েব ডেভেলপার',
     company: 'Expart IT Solution',
-    mode: 'Remote, alongside on-site roles',
+    mode: 'রিমোট, অন-সাইট কাজের পাশাপাশি',
     period: 'Jun 2025 – Jun 2026',
-    summary: 'Figma-to-code interfaces with Tailwind CSS and Bootstrap, Laravel backend logic, and RESTful APIs for web and mobile clients.',
+    summary: 'Tailwind CSS ও Bootstrap দিয়ে Figma-থেকে-কোড ইন্টারফেস, Laravel ব্যাকএন্ড এবং ওয়েব ও মোবাইল ক্লায়েন্টের জন্য REST API।',
   },
   {
-    role: 'Web Developer & Instructor',
+    role: 'ওয়েব ডেভেলপার ও ইনস্ট্রাক্টর',
     company: 'Hi-Tech IT Institute',
-    mode: 'On-site',
+    mode: 'অন-সাইট',
     period: 'Mar 2024 – May 2025',
-    summary: 'Built the institute’s internal software with Laravel and mentored 50+ students in full-stack web development.',
+    summary: 'Laravel দিয়ে ইনস্টিটিউটের ইন্টারনাল সফটওয়্যার এবং ৫০+ শিক্ষার্থীকে ফুল-স্ট্যাক ওয়েব ডেভেলপমেন্ট পড়ানো।',
     link: '/projects/hi-tech-it-institute',
   },
 ];
 
 export const EDUCATION = {
-  title: 'Diploma in Engineering, Computer Science & Technology',
+  title: 'ডিপ্লোমা ইন ইঞ্জিনিয়ারিং, কম্পিউটার সায়েন্স ও টেকনোলজি',
   school: 'Lakshmipur Polytechnic Institute',
   period: '2022 – 2025',
-  detail: 'CGPA 3.62 / 4.00',
+  detail: 'CGPA ৩.৬২ / ৪.০০',
 };

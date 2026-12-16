@@ -46,7 +46,7 @@ const ProjectDetailsModal = ({ project, onClose }) => {
             >
                 <div className="flex items-start justify-between gap-4 border-b border-base-content/10 px-6 py-4">
                     <div>
-                        <p className="text-xs font-semibold uppercase tracking-wider text-primary">Production project</p>
+                        <p className="text-xs font-semibold uppercase tracking-wider text-primary">প্রোডাকশন প্রজেক্ট</p>
                         <h2 id="project-dialog-title" className="mt-1 text-xl font-bold leading-snug text-base-content md:text-2xl">
                             {project.title}
                         </h2>
@@ -79,7 +79,7 @@ const ProjectDetailsModal = ({ project, onClose }) => {
 
                         <div>
                             <h3 className="text-sm font-semibold uppercase tracking-wider text-base-content/55">
-                                Technologies & Highlights
+                                প্রযুক্তি ও হাইলাইট
                             </h3>
                             <ul className="mt-3 flex flex-wrap gap-2">
                                 {project.technologies?.map((tech, i) => (
@@ -91,7 +91,7 @@ const ProjectDetailsModal = ({ project, onClose }) => {
                         {project.challenges && project.challenges.length > 0 && (
                             <div>
                                 <h3 className="text-sm font-semibold uppercase tracking-wider text-base-content/55">
-                                    Key Highlights & Architecture
+                                    মূল হাইলাইট ও আর্কিটেকচার
                                 </h3>
                                 <ul className="mt-3 space-y-2.5">
                                     {project.challenges.map((challenge, index) => (
@@ -107,7 +107,7 @@ const ProjectDetailsModal = ({ project, onClose }) => {
                         <div className="flex flex-wrap gap-3 border-t border-base-content/10 pt-5">
                             {project.liveLink && project.liveLink !== '#' && (
                                 <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className="btn-brand">
-                                    <FaExternalLinkAlt className="h-3.5 w-3.5" /> Live Website
+                                    <FaExternalLinkAlt className="h-3.5 w-3.5" /> লাইভ ওয়েবসাইট
                                 </a>
                             )}
                             {project.appLink && (
@@ -117,12 +117,12 @@ const ProjectDetailsModal = ({ project, onClose }) => {
                             )}
                             {githubClient && (
                                 <a href={githubClient} target="_blank" rel="noopener noreferrer" className="btn-ghost-brand">
-                                    <FaGithub /> View Code
+                                    <FaGithub /> কোড দেখুন
                                 </a>
                             )}
                             {githubServer && (
                                 <a href={githubServer} target="_blank" rel="noopener noreferrer" className="btn-ghost-brand">
-                                    <FaGithub /> Server Code
+                                    <FaGithub /> সার্ভার কোড
                                 </a>
                             )}
                         </div>

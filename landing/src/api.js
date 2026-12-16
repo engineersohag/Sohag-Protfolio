@@ -21,11 +21,15 @@ const timeoutSignal = (ms) => {
   return controller.signal;
 };
 
+const withSite = (path, site = 'main') => (
+  path.includes('site=') ? path : `${path}${path.includes('?') ? '&' : '?'}site=${site}`
+);
+
 export async function loadCollection(path, fallback, normalize) {
   const base = apiBase();
   if (!base) return fallback;
   try {
-    const response = await fetch(`${base}${path}`, {
+    const response = await fetch(`${base}${withSite(path, 'main')}`, {
       headers: { Accept: 'application/json' },
       signal: timeoutSignal(8000),
     });
@@ -54,7 +58,7 @@ export async function submitContact(payload) {
         Accept: 'application/json',
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify(payload),
+      body: JSON.stringify({ site: 'main', ...payload }),
       signal: timeoutSignal(12000),
     });
     let body = null;

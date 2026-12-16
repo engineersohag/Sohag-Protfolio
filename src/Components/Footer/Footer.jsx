@@ -15,8 +15,7 @@ const Footer = () => (
           <BrandLogo />
         </Link>
         <p className="mt-4 max-w-sm text-sm leading-relaxed text-base-content/65">
-          {PROFILE.title}. {PROFILE.positioning} Based in Dhaka, Bangladesh and available for remote projects
-          internationally.
+          {PROFILE.title}। {PROFILE.positioning} ঢাকা, বাংলাদেশ থেকে রিমোট আন্তর্জাতিক প্রজেক্টে কাজ করেন।
         </p>
         <div className="mt-5 flex gap-2">
           {SOCIALS.map((s) => {
@@ -38,7 +37,7 @@ const Footer = () => (
       </div>
 
       <div>
-        <h2 className="text-sm font-semibold text-base-content">Explore</h2>
+        <h2 className="text-sm font-semibold text-base-content">ঘুরে দেখুন</h2>
         <ul className="mt-4 space-y-2.5 text-sm">
           {NAV_LINKS.map((l) => (
             <li key={l.id}>
@@ -49,14 +48,14 @@ const Footer = () => (
           ))}
           <li>
             <Link to="/projects" className="text-base-content/65 hover:text-base-content">
-              All projects
+              সব প্রজেক্ট
             </Link>
           </li>
         </ul>
       </div>
 
       <div>
-        <h2 className="text-sm font-semibold text-base-content">Get in touch</h2>
+        <h2 className="text-sm font-semibold text-base-content">যোগাযোগ</h2>
         <ul className="mt-4 space-y-2.5 text-sm">
           <li>
             <a href={`mailto:${CONTACT.email}`} className="break-all text-base-content/65 hover:text-base-content">
@@ -75,7 +74,7 @@ const Footer = () => (
           </li>
           <li>
             <a href={publicUrl(PROFILE.resume)} download="Resume_of_Sohag_Hosen.pdf" className="text-base-content/65 hover:text-base-content">
-              Download résumé (PDF)
+              রেজ্যুমে ডাউনলোড (PDF)
             </a>
           </li>
         </ul>
@@ -83,8 +82,8 @@ const Footer = () => (
     </div>
     <div className="border-t border-base-content/10">
       <div className="container-x flex flex-col items-center justify-between gap-2 py-6 text-xs text-base-content/55 sm:flex-row">
-        <p>© {new Date().getFullYear()} {PROFILE.name}. All rights reserved.</p>
-        <p>Concept projects are clearly labelled and are not client engagements.</p>
+        <p>© {new Date().getFullYear()} {PROFILE.name}। সর্বস্বত্ব সংরক্ষিত।</p>
+        <p>কনসেপ্ট প্রজেক্ট স্পষ্টভাবে চিহ্নিত এবং এগুলো ক্লায়েন্ট কাজ নয়।</p>
       </div>
     </div>
   </footer>
