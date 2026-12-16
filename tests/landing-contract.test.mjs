@@ -90,3 +90,12 @@ test('Apache rules keep /bd on the portfolio app and move old portfolio URLs', (
   assert.match(htaccess, /\[R=301,L,QSA\]/);
   assert.match(htaccess, /RewriteRule \^ index\.html \[L\]/);
 });
+
+test('Netlify redirects send /bd deep links to the portfolio app, not the landing page', () => {
+  const toml = readFileSync(new URL('../netlify.toml', import.meta.url), 'utf8');
+  const portfolio = toml.indexOf('from = "/bd/*"');
+  const landing = toml.lastIndexOf('from = "/*"');
+  assert.ok(portfolio > 0 && landing > portfolio, '/bd/* must be listed before the landing catch-all');
+  assert.match(toml, /to = "\/bd\/index\.html"/);
+  assert.match(toml, /from = "\/projects\/\*"/);
+});
