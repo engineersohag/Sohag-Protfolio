@@ -6,13 +6,15 @@ import CaseStudyCard from './CaseStudyCard';
 import Reveal from '../../Components/Reveal/Reveal';
 import { PROJECT_FILTERS } from '../../data/projectGroups';
 import { CONCEPT_DISCLAIMER } from '../../data/conceptProjects';
-import { buildProjectIndex, filterProjects } from './projectIndex';
+import { buildProjectIndex, filterProjects, indexFromApi } from './projectIndex';
 import { publicUrl } from '../../lib/publicUrl';
+import { localizeProductionProject } from '../../data/productionCopy';
+import { loadBd } from '../../lib/siteApi';
 
 const STATUS = [
-  { id: 'all', label: 'All' },
-  { id: 'real', label: 'Real projects' },
-  { id: 'concept', label: 'Concepts' },
+  { id: 'all', label: 'সব' },
+  { id: 'real', label: 'বাস্তব প্রজেক্ট' },
+  { id: 'concept', label: 'কনসেপ্ট' },
 ];
 
 const CardSkeleton = () => (
@@ -47,6 +49,7 @@ const Chip = ({ active, onClick, children, count }) => (
  */
 const ProjectExplorer = ({ pageSize = 9, initialGroup = 'all', initialStatus = 'all', onChange, compact = false, allowMore = true, footer }) => {
   const [json, setJson] = useState([]);
+  const [apiIndex, setApiIndex] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [group, setGroup] = useState(initialGroup);
@@ -56,14 +59,22 @@ const ProjectExplorer = ({ pageSize = 9, initialGroup = 'all', initialStatus = '
 
   useEffect(() => {
     let cancelled = false;
-    fetch(publicUrl('/projects.json'))
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json();
-      })
-      .then((data) => !cancelled && setJson(Array.isArray(data) ? data : []))
-      .catch(() => !cancelled && setError(true))
-      .finally(() => !cancelled && setLoading(false));
+    loadBd('/api/projects').then((apiRows) => {
+      if (cancelled) return;
+      if (Array.isArray(apiRows) && apiRows.length) {
+        setApiIndex(indexFromApi(apiRows));
+        setLoading(false);
+        return;
+      }
+      fetch(publicUrl('/projects.json'))
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json();
+        })
+        .then((data) => !cancelled && setJson(Array.isArray(data) ? data.map(localizeProductionProject) : []))
+        .catch(() => !cancelled && setError(true))
+        .finally(() => !cancelled && setLoading(false));
+    });
     return () => {
       cancelled = true;
     };
@@ -72,7 +83,7 @@ const ProjectExplorer = ({ pageSize = 9, initialGroup = 'all', initialStatus = '
   useEffect(() => setGroup(initialGroup), [initialGroup]);
   useEffect(() => setStatus(initialStatus), [initialStatus]);
 
-  const index = useMemo(() => buildProjectIndex(json), [json]);
+  const index = useMemo(() => apiIndex || buildProjectIndex(json), [apiIndex, json]);
   const filtered = useMemo(() => filterProjects(index, { group, status }), [index, group, status]);
   const counts = useMemo(
     () => Object.fromEntries(PROJECT_FILTERS.map((f) => [f.id, filterProjects(index, { group: f.id, status }).length])),
@@ -128,19 +139,19 @@ const ProjectExplorer = ({ pageSize = 9, initialGroup = 'all', initialStatus = '
       </div>
 
       <p className="sr-only" aria-live="polite">
-        {loading ? 'Loading projects' : `${filtered.length} projects shown`}
+        {loading ? 'প্রজেক্ট লোড হচ্ছে' : `${filtered.length}টি প্রজেক্ট`}
       </p>
 
       {hasConcepts && (
         <p className="mt-6 rounded-xl border border-warning/25 bg-warning/[0.06] p-4 text-sm leading-relaxed text-base-content/75">
-          <strong className="font-semibold text-base-content">About concept projects: </strong>
+          <strong className="font-semibold text-base-content">কনসেপ্ট প্রজেক্ট সম্পর্কে: </strong>
           {CONCEPT_DISCLAIMER}
         </p>
       )}
 
       {error && (
         <p className="card-surface mt-6 p-6 text-sm text-base-content/70" role="alert">
-          Some projects could not be loaded right now. Please refresh the page.
+          কিছু প্রজেক্ট এখন লোড হয়নি। পেজটি রিফ্রেশ করুন।
         </p>
       )}
 
@@ -157,14 +168,14 @@ const ProjectExplorer = ({ pageSize = 9, initialGroup = 'all', initialStatus = '
       </div>
 
       {!loading && filtered.length === 0 && (
-        <p className="card-surface mt-6 p-8 text-center text-sm text-base-content/65">No projects match this filter yet.</p>
+        <p className="card-surface mt-6 p-8 text-center text-sm text-base-content/65">এই ফিল্টারে কোনো প্রজেক্ট নেই।</p>
       )}
 
       {allowMore && !loading && filtered.length > visible && (
         <div className="mt-10 text-center">
           <button type="button" className="btn-ghost-brand" onClick={() => setVisible((v) => v + pageSize)}>
-            Show more projects
-            <span className="text-base-content/50">({filtered.length - visible} more)</span>
+            আরও প্রজেক্ট
+            <span className="text-base-content/50">(আর {filtered.length - visible}টি)</span>
           </button>
         </div>
       )}

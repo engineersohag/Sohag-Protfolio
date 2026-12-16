@@ -91,6 +91,16 @@ test('Apache rules keep /bd on the portfolio app and move old portfolio URLs', (
   assert.match(htaccess, /RewriteRule \^ index\.html \[L\]/);
 });
 
+test('landing requests site=main and the portfolio requests site=bd', () => {
+  const landing = readFileSync(new URL('../landing/src/api.js', import.meta.url), 'utf8');
+  const portfolio = readFileSync(new URL('../src/lib/siteApi.js', import.meta.url), 'utf8');
+  const app = readFileSync(new URL('../landing/src/App.jsx', import.meta.url), 'utf8');
+  assert.match(landing, /withSite\(path, 'main'\)/);
+  assert.match(landing, /site: 'main'/);
+  assert.match(app, /site=main/);
+  assert.match(portfolio, /site', 'bd'/);
+});
+
 test('Netlify redirects send /bd deep links to the portfolio app, not the landing page', () => {
   const toml = readFileSync(new URL('../netlify.toml', import.meta.url), 'utf8');
   const portfolio = toml.indexOf('from = "/bd/*"');

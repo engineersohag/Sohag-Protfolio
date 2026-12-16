@@ -39,7 +39,7 @@ const WhatsAppButton = () => {
       href={whatsappUrl()}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat on WhatsApp (opens in a new tab)"
+      aria-label="WhatsApp-এ চ্যাট (নতুন ট্যাবে খুলবে)"
       className={`group fixed bottom-5 right-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_10px_30px_-8px_rgba(37,211,102,0.65)] transition-[transform,opacity,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-8px_rgba(37,211,102,0.8)] focus-visible:outline-offset-4 sm:bottom-6 sm:right-6 ${
         hidden ? 'pointer-events-none translate-y-4 opacity-0' : 'opacity-100'
       }`}
@@ -50,7 +50,7 @@ const WhatsAppButton = () => {
         role="tooltip"
         className="pointer-events-none absolute right-full mr-3 hidden whitespace-nowrap rounded-lg bg-[#0b1220] px-3 py-1.5 text-xs font-semibold text-white opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 sm:block"
       >
-        Chat on WhatsApp
+        WhatsApp-এ চ্যাট
       </span>
     </a>
   );

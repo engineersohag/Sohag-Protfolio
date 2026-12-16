@@ -10,10 +10,38 @@ import {
 import { CONTACT } from '../../data/site';
 import { whatsappUrl } from '../../lib/whatsapp';
 import { PREFILL_EVENT, consumeContactPrefill } from '../../lib/contactPrefill';
+import { postBdContact } from '../../lib/siteApi';
+
+const TYPE_LABELS = {
+  'Business Website Development': 'বিজনেস ওয়েবসাইট ডেভেলপমেন্ট',
+  'Website Redesign & Optimization': 'ওয়েবসাইট রিডিজাইন ও অপটিমাইজেশন',
+  'Custom Web Application': 'কাস্টম ওয়েব অ্যাপ্লিকেশন',
+  'AI-Powered Web Application': 'AI-চালিত ওয়েব অ্যাপ্লিকেশন',
+  'AI Chatbot & Support Automation': 'AI চ্যাটবট ও সাপোর্ট অটোমেশন',
+  'WhatsApp Business Automation': 'WhatsApp বিজনেস অটোমেশন',
+  'Business Workflow Automation': 'বিজনেস ওয়ার্কফ্লো অটোমেশন',
+  'CRM & Lead Management System': 'CRM ও লিড ম্যানেজমেন্ট',
+  'E-commerce Development': 'ই-কমার্স ডেভেলপমেন্ট',
+  'FinTech / Trading Platform': 'FinTech / ট্রেডিং প্ল্যাটফর্ম',
+  'Social / Community Platform': 'সোশ্যাল / কমিউনিটি প্ল্যাটফর্ম',
+  'Education Management System': 'এডুকেশন ম্যানেজমেন্ট সিস্টেম',
+  'API & Payment Integration': 'API ও পেমেন্ট ইন্টিগ্রেশন',
+  'Website Maintenance & Support': 'ওয়েবসাইট মেইনটেন্যান্স ও সাপোর্ট',
+  'Other / Not sure yet': 'অন্যান্য / এখনো নিশ্চিত নই',
+};
+
+const BUDGET_LABELS = {
+  'Under $1,000': '$1,000-এর নিচে',
+  '$1,000 – $3,000': '$1,000 – $3,000',
+  '$3,000 – $7,500': '$3,000 – $7,500',
+  '$7,500 – $15,000': '$7,500 – $15,000',
+  '$15,000+': '$15,000+',
+  'Not sure yet': 'এখনো নিশ্চিত নই',
+};
 
 const EMPTY = { name: '', email: '', company: '', projectType: '', budget: '', message: '' };
 const SUCCESS_MESSAGE =
-  "Thank you for reaching out! Your message has been received. I'll review your enquiry and get back to you as soon as possible.";
+  'ধন্যবাদ। আপনার বার্তা পেয়েছি। জিজ্ঞাসা দেখে যত দ্রুত সম্ভব উত্তর দেব।';
 
 const inputBase =
   'w-full rounded-xl border bg-base-100 px-4 py-3 text-[15px] text-base-content placeholder:text-base-content/40 transition focus:outline-none focus:ring-4';
@@ -29,7 +57,7 @@ const Field = ({ id, label, optional, error, hint, children }) => (
         {label}
         {!optional && <span className="text-error" aria-hidden="true"> *</span>}
       </span>
-      {optional && <span className="text-xs font-normal text-base-content/50">Optional</span>}
+      {optional && <span className="text-xs font-normal text-base-content/50">ঐচ্ছিক</span>}
     </label>
     {children}
     {error ? (
@@ -116,21 +144,39 @@ const ContactForm = () => {
     setStatus('submitting');
     setServerMessage('');
 
+    const payload = {
+      ...normalizeContact(values),
+      website: honeypot.current?.value || '',
+      startedAt: startedAt.current,
+      site: 'bd',
+    };
+
+    const openMail = () => {
+      const subject = encodeURIComponent(`পোর্টফোলিও থেকে বার্তা: ${payload.name || 'সোহাগ'}`);
+      const body = encodeURIComponent(
+        [`নাম: ${payload.name}`, `ইমেইল: ${payload.email}`, `প্রতিষ্ঠান: ${payload.company || '—'}`, `প্রজেক্ট: ${payload.projectType || '—'}`, `বাজেট: ${payload.budget || '—'}`, '', payload.message].join('\n'),
+      );
+      window.location.href = `mailto:${CONTACT.email}?subject=${subject}&body=${body}`;
+    };
+
     try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          ...normalizeContact(values),
-          website: honeypot.current?.value || '',
-          startedAt: startedAt.current,
-        }),
-      });
+      let res;
       let data = {};
-      try {
-        data = await res.json();
-      } catch {
-        /* non-JSON response */
+      const remote = await postBdContact(payload);
+      if (remote) {
+        res = remote.response;
+        data = remote.body || {};
+      } else {
+        res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        try {
+          data = await res.json();
+        } catch {
+          data = {};
+        }
       }
 
       if (res.ok && data.ok) {
@@ -143,16 +189,19 @@ const ContactForm = () => {
         return;
       }
 
-      if (data.fieldErrors) setErrors(data.fieldErrors);
+      if (data.fieldErrors || data.errors) setErrors(data.fieldErrors || data.errors);
+      if (!remote || res.status === 404 || res.status >= 500) openMail();
       setServerMessage(
         data.error ||
+          data.message ||
           (res.status === 404
-            ? 'The contact service is not available in this environment.'
-            : 'Sorry, something went wrong while sending your message.'),
+            ? 'যোগাযোগ সেবা এখন নেই। ইমেইল অ্যাপ খুললে সেখান থেকে পাঠান।'
+            : 'বার্তা পাঠানো যায়নি। ইমেইল বা WhatsApp ব্যবহার করুন।'),
       );
       setStatus('error');
     } catch {
-      setServerMessage('Your message could not be sent. Please check your internet connection and try again.');
+      openMail();
+      setServerMessage('বার্তা পাঠানো যায়নি। ইমেইল অ্যাপ খোলা হয়েছে, না খুললে নিচের ঠিকানা ব্যবহার করুন।');
       setStatus('error');
     } finally {
       inFlight.current = false;
@@ -168,15 +217,15 @@ const ContactForm = () => {
         className="card-surface flex flex-col items-start gap-4 p-8 outline-none md:p-10"
       >
         <HiCheckCircle className="h-12 w-12 text-primary" aria-hidden="true" />
-        <h3 className="text-2xl font-bold text-base-content">Message received</h3>
+        <h3 className="text-2xl font-bold text-base-content">বার্তা পৌঁছেছে</h3>
         <p className="leading-relaxed text-base-content/75">{SUCCESS_MESSAGE}</p>
         {mock && (
           <p className="rounded-lg border border-warning/30 bg-warning/10 px-3 py-2 text-sm text-base-content/80">
-            Test mode is enabled: the email was generated and validated but not actually sent.
+            টেস্ট মোড চালু: ইমেইল তৈরি ও যাচাই হয়েছে, কিন্তু পাঠানো হয়নি।
           </p>
         )}
         <button type="button" className="btn-ghost-brand mt-2" onClick={() => setStatus('idle')}>
-          Send another message
+          আরেকটি বার্তা পাঠান
         </button>
       </div>
     );
@@ -194,7 +243,7 @@ const ContactForm = () => {
       aria-describedby="form-required-note"
     >
       <p id="form-required-note" className="text-sm text-base-content/60">
-        Fields marked <span className="text-error">*</span> are required.
+        <span className="text-error">*</span> চিহ্নিত ঘর অবশ্যই পূরণ করতে হবে।
       </p>
 
       {status === 'error' && (
@@ -208,11 +257,11 @@ const ContactForm = () => {
           <div>
             <p className="font-medium">{serverMessage}</p>
             <p className="mt-1 text-base-content/70">
-              You can also email me directly at{' '}
+              সরাসরি ইমেইল করতে পারেন{' '}
               <a className="font-semibold underline" href={`mailto:${CONTACT.email}`}>
                 {CONTACT.email}
               </a>{' '}
-              or message me on{' '}
+              অথবা মেসেজ করুন{' '}
               <a className="font-semibold underline" href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
                 WhatsApp
               </a>
@@ -223,7 +272,7 @@ const ContactForm = () => {
       )}
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field id="name" label="Your name" error={errors.name}>
+        <Field id="name" label="আপনার নাম" error={errors.name}>
           <input
             id="name"
             name="name"
@@ -237,10 +286,10 @@ const ContactForm = () => {
             aria-describedby={describedBy('name')}
             aria-required="true"
             className={`${inputBase} ${inputState(errors.name)}`}
-            placeholder="Jane Smith"
+            placeholder="আপনার নাম"
           />
         </Field>
-        <Field id="email" label="Email address" error={errors.email}>
+        <Field id="email" label="ইমেইল" error={errors.email}>
           <input
             id="email"
             name="email"
@@ -260,7 +309,7 @@ const ContactForm = () => {
         </Field>
       </div>
 
-      <Field id="company" label="Company / business name" optional error={errors.company}>
+      <Field id="company" label="প্রতিষ্ঠানের নাম" optional error={errors.company}>
         <input
           id="company"
           name="company"
@@ -273,12 +322,12 @@ const ContactForm = () => {
           aria-invalid={Boolean(errors.company)}
           aria-describedby={describedBy('company')}
           className={`${inputBase} ${inputState(errors.company)}`}
-          placeholder="Your company"
+          placeholder="প্রতিষ্ঠানের নাম"
         />
       </Field>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field id="projectType" label="Project type" error={errors.projectType}>
+        <Field id="projectType" label="প্রজেক্টের ধরন" error={errors.projectType}>
           <select
             id="projectType"
             name="projectType"
@@ -294,15 +343,15 @@ const ContactForm = () => {
                 "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%2364748b'%3E%3Cpath d='M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4z'/%3E%3C/svg%3E\")",
             }}
           >
-            <option value="">Select a project type</option>
+            <option value="">প্রজেক্টের ধরন বেছে নিন</option>
             {PROJECT_TYPES.map((t) => (
               <option key={t} value={t}>
-                {t}
+                {TYPE_LABELS[t] || t}
               </option>
             ))}
           </select>
         </Field>
-        <Field id="budget" label="Estimated budget" optional error={errors.budget}>
+        <Field id="budget" label="আনুমানিক বাজেট" optional error={errors.budget}>
           <select
             id="budget"
             name="budget"
@@ -317,10 +366,10 @@ const ContactForm = () => {
                 "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%2364748b'%3E%3Cpath d='M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4z'/%3E%3C/svg%3E\")",
             }}
           >
-            <option value="">Prefer not to say</option>
+            <option value="">বলতে না চাইলে খালি রাখুন</option>
             {BUDGET_RANGES.map((b) => (
               <option key={b} value={b}>
-                {b}
+                {BUDGET_LABELS[b] || b}
               </option>
             ))}
           </select>
@@ -329,9 +378,9 @@ const ContactForm = () => {
 
       <Field
         id="message"
-        label="Project details"
+        label="প্রজেক্টের বিবরণ"
         error={errors.message}
-        hint={`What would you like to achieve? Include goals, timeline and any current tools. ${values.message.length}/${LIMITS.messageMax}`}
+        hint={`কী অর্জন করতে চান? লক্ষ্য, সময় ও বর্তমান টুল লিখুন। ${values.message.length}/${LIMITS.messageMax}`}
       >
         <textarea
           id="message"
@@ -345,7 +394,7 @@ const ContactForm = () => {
           aria-describedby={describedBy('message', true)}
           aria-required="true"
           className={`${inputBase} ${inputState(errors.message)} resize-y`}
-          placeholder="Tell me about your business, the challenge you're facing and what a successful result would look like."
+          placeholder="ব্যবসা, যে চ্যালেঞ্জ আছে এবং সফল ফল কেমন হবে—তা লিখুন।"
         />
       </Field>
 
@@ -357,17 +406,17 @@ const ContactForm = () => {
 
       <div className="flex flex-col gap-4 pt-1 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs leading-relaxed text-base-content/55 sm:max-w-xs">
-          Your details are used only to respond to your enquiry and are never shared.
+          আপনার তথ্য শুধু এই জিজ্ঞাসার উত্তর দিতে ব্যবহৃত হয়, অন্য কারো সঙ্গে শেয়ার হয় না।
         </p>
         <button type="submit" className="btn-brand !px-7 !py-3.5" disabled={submitting} aria-busy={submitting}>
           {submitting ? (
             <>
               <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-r-transparent" aria-hidden="true" />
-              Sending…
+              পাঠানো হচ্ছে…
             </>
           ) : (
             <>
-              Send enquiry <HiArrowRight className="h-4 w-4" />
+              জিজ্ঞাসা পাঠান <HiArrowRight className="h-4 w-4" />
             </>
           )}
         </button>

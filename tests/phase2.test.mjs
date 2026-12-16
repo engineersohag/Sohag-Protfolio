@@ -46,7 +46,7 @@ test('WhatsApp link uses the correct number and prefilled message', async () => 
   const { whatsappUrl } = await import('../src/lib/whatsapp.js');
   const url = new URL(whatsappUrl());
   assert.equal(url.origin + url.pathname, 'https://wa.me/8801750965595');
-  assert.equal(url.searchParams.get('text'), 'Hello Sohag, I visited your portfolio and would like to discuss a project.');
+  assert.equal(url.searchParams.get('text'), 'হ্যালো সোহাগ, আমি আপনার পোর্টফোলিও দেখেছি এবং একটি প্রজেক্ট নিয়ে কথা বলতে চাই।');
 });
 
 test('18 new concepts cover trading, social and automation as requested', () => {
@@ -69,7 +69,7 @@ test('every project maps to valid filter groups and every filter has projects', 
   }
   for (const groups of Object.values(REAL_PROJECT_GROUPS)) for (const g of groups) assert.ok(FILTER_IDS.includes(g));
   const labels = PROJECT_FILTERS.map((f) => f.label);
-  assert.deepEqual(labels, ['All Projects', 'Web Applications', 'FinTech & Trading', 'AI & Automation', 'Social Platforms', 'E-commerce', 'Education']);
+  assert.deepEqual(labels, ['সব প্রজেক্ট', 'ওয়েব অ্যাপ্লিকেশন', 'FinTech ও ট্রেডিং', 'AI ও অটোমেশন', 'সোশ্যাল প্ল্যাটফর্ম', 'ই-কমার্স', 'শিক্ষা']);
   for (const id of FILTER_IDS) {
     const n = all.filter((p) => p.groups.includes(id)).length + Object.values(REAL_PROJECT_GROUPS).filter((g) => g.includes(id)).length;
     assert.ok(n > 0, `${id} has projects`);
@@ -89,9 +89,9 @@ test('Hi-Tech IT Institute is a real project with live, platform and planned fea
 test('hero statistics match real portfolio data', () => {
   const json = JSON.parse(read('public/projects.json'));
   const byLabel = Object.fromEntries(STATS.map((s) => [s.label, s.value]));
-  assert.equal(byLabel['Real projects & platforms in this portfolio'], json.length + REAL_PROJECTS.length);
-  assert.equal(byLabel['Concept solutions documented'], CONCEPT_PROJECTS.length);
-  assert.equal(byLabel['Industries delivered for'], INDUSTRIES.length);
+  assert.equal(byLabel['এই পোর্টফোলিওর বাস্তব প্রজেক্ট ও প্ল্যাটফর্ম'], json.length + REAL_PROJECTS.length);
+  assert.equal(byLabel['ডকুমেন্টেড কনসেপ্ট সমাধান'], CONCEPT_PROJECTS.length);
+  assert.equal(byLabel['যেসব ইন্ডাস্ট্রিতে কাজ'], INDUSTRIES.length);
 });
 
 test('sitemap lists every case study and concept page', () => {

@@ -13,7 +13,7 @@ const CaseStudyCard = ({ project }) => (
         className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
       />
       <span className="absolute left-3 top-3 rounded-full bg-[#0b1220]/80 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur">
-        Real project · Live
+        বাস্তব প্রজেক্ট · লাইভ
       </span>
     </div>
     <div className="flex flex-1 flex-col p-5 md:p-6">
@@ -27,7 +27,7 @@ const CaseStudyCard = ({ project }) => (
       <p className="mt-2 text-sm leading-relaxed text-base-content/65">{project.tagline}</p>
       <div className="mt-auto flex items-center justify-between gap-3 pt-5">
         <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-[gap] group-hover:gap-2.5">
-          Read case study <HiArrowRight className="h-4 w-4" aria-hidden="true" />
+          কেস স্টাডি <HiArrowRight className="h-4 w-4" aria-hidden="true" />
         </span>
         <a
           href={project.url}
@@ -35,7 +35,7 @@ const CaseStudyCard = ({ project }) => (
           rel="noopener noreferrer"
           className="relative z-10 inline-flex items-center gap-1 text-sm font-medium text-base-content/70 hover:text-base-content"
         >
-          Live website <HiArrowUpRight className="h-3.5 w-3.5" />
+          লাইভ সাইট <HiArrowUpRight className="h-3.5 w-3.5" />
         </a>
       </div>
     </div>

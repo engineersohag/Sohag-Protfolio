@@ -72,27 +72,27 @@ export const validateContact = (data) => {
   const errors = {};
   const { name, email, company, projectType, budget, message } = data;
 
-  if (!name) errors.name = 'Please enter your name.';
-  else if (name.length < LIMITS.nameMin) errors.name = 'Your name looks too short.';
-  else if (name.length > LIMITS.nameMax) errors.name = `Please keep your name under ${LIMITS.nameMax} characters.`;
+  if (!name) errors.name = 'আপনার নাম লিখুন।';
+  else if (name.length < LIMITS.nameMin) errors.name = 'নামটি খুব ছোট মনে হচ্ছে।';
+  else if (name.length > LIMITS.nameMax) errors.name = `নাম ${LIMITS.nameMax} অক্ষরের মধ্যে রাখুন।`;
 
-  if (!email) errors.email = 'Please enter your email address.';
+  if (!email) errors.email = 'ইমেইল ঠিকানা লিখুন।';
   else if (email.length > LIMITS.emailMax || !EMAIL_PATTERN.test(email))
-    errors.email = 'Please enter a valid email address, e.g. name@company.com.';
+    errors.email = 'সঠিক ইমেইল লিখুন, যেমন name@company.com।';
 
   if (company.length > LIMITS.companyMax)
-    errors.company = `Please keep the company name under ${LIMITS.companyMax} characters.`;
+    errors.company = `প্রতিষ্ঠানের নাম ${LIMITS.companyMax} অক্ষরের মধ্যে রাখুন।`;
 
-  if (!projectType) errors.projectType = 'Please choose the type of project.';
-  else if (!PROJECT_TYPES.includes(projectType)) errors.projectType = 'Please choose a project type from the list.';
+  if (!projectType) errors.projectType = 'প্রজেক্টের ধরন বেছে নিন।';
+  else if (!PROJECT_TYPES.includes(projectType)) errors.projectType = 'তালিকা থেকে প্রজেক্টের ধরন বেছে নিন।';
 
-  if (budget && !BUDGET_RANGES.includes(budget)) errors.budget = 'Please choose a budget range from the list.';
+  if (budget && !BUDGET_RANGES.includes(budget)) errors.budget = 'তালিকা থেকে বাজেটের সীমা বেছে নিন।';
 
-  if (!message) errors.message = 'Please tell me a little about your project.';
+  if (!message) errors.message = 'প্রজেক্ট সম্পর্কে একটু লিখুন।';
   else if (message.length < LIMITS.messageMin)
-    errors.message = `Please add a bit more detail (at least ${LIMITS.messageMin} characters).`;
+    errors.message = `আরেকটু বিস্তারিত লিখুন (কমপক্ষে ${LIMITS.messageMin} অক্ষর)।`;
   else if (message.length > LIMITS.messageMax)
-    errors.message = `Please keep your message under ${LIMITS.messageMax} characters.`;
+    errors.message = `বার্তা ${LIMITS.messageMax} অক্ষরের মধ্যে রাখুন।`;
 
   return errors;
 };

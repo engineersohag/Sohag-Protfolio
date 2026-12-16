@@ -5,6 +5,7 @@ import ConceptVisual from '../../Components/ConceptVisual/ConceptVisual';
 import ConceptBadge from './ConceptBadge';
 import ConceptProjectCard from './ConceptProjectCard';
 import { CONCEPT_PROJECTS, CONCEPT_DISCLAIMER, getConceptBySlug } from '../../data/conceptProjects';
+import { useBdProject } from '../../hooks/useBdProject';
 import { requestContactPrefill } from '../../lib/contactPrefill';
 import usePageMeta from '../../hooks/usePageMeta';
 import Error from '../Error/Error';
@@ -18,21 +19,21 @@ const Block = ({ title, children }) => (
 
 const ConceptProjectPage = () => {
   const { slug } = useParams();
-  const project = getConceptBySlug(slug);
+  const project = useBdProject(slug, getConceptBySlug);
 
   usePageMeta(
     project
       ? {
-          title: `${project.name}: ${project.title} (Concept)`,
-          description: `${project.tagline} A concept solution by Sohag Hosen covering the business problem, proposed solution, key features and technology.`,
+          title: `${project.name}: ${project.title} (কনসেপ্ট)`,
+          description: `${project.tagline} সোহাগ হোসেনের কনসেপ্ট সমাধান: ব্যবসায়িক সমস্যা, প্রস্তাবিত সমাধান, মূল ফিচার ও প্রযুক্তি।`,
           path: `/concepts/${project.slug}`,
         }
-      : { title: 'Project not found', path: `/concepts/${slug}`, noindex: true },
+      : { title: 'প্রজেক্ট পাওয়া যায়নি', path: `/concepts/${slug}`, noindex: true },
   );
 
   if (!project) return <Error />;
 
-  const index = CONCEPT_PROJECTS.indexOf(project);
+  const index = Math.max(0, CONCEPT_PROJECTS.findIndex((item) => item.slug === project.slug));
   const prev = CONCEPT_PROJECTS[(index - 1 + CONCEPT_PROJECTS.length) % CONCEPT_PROJECTS.length];
   const next = CONCEPT_PROJECTS[(index + 1) % CONCEPT_PROJECTS.length];
   const related = CONCEPT_PROJECTS.filter(
@@ -44,11 +45,11 @@ const ConceptProjectPage = () => {
       <nav aria-label="Breadcrumb" className="text-sm text-base-content/60">
         <ol className="flex flex-wrap items-center gap-1.5">
           <li>
-            <Link to="/" className="hover:text-base-content">Home</Link>
+            <Link to="/" className="hover:text-base-content">হোম</Link>
           </li>
           <li aria-hidden="true">/</li>
           <li>
-            <Link to="/projects" className="hover:text-base-content">Projects</Link>
+            <Link to="/projects" className="hover:text-base-content">প্রজেক্ট</Link>
           </li>
           <li aria-hidden="true">/</li>
           <li aria-current="page" className="text-base-content">{project.name}</li>
@@ -75,13 +76,13 @@ const ConceptProjectPage = () => {
       </header>
 
       <div className="mt-14 grid gap-5 lg:grid-cols-2">
-        <Block title="Business problem">
+        <Block title="ব্যবসায়িক সমস্যা">
           <p className="leading-relaxed text-base-content/80">{project.problem}</p>
         </Block>
-        <Block title="Proposed solution">
+        <Block title="প্রস্তাবিত সমাধান">
           <p className="leading-relaxed text-base-content/80">{project.solution}</p>
         </Block>
-        <Block title="Key features">
+        <Block title="মূল ফিচার">
           <ul className="space-y-2.5">
             {project.features.map((f) => (
               <li key={f} className="flex gap-2.5 text-[15px] leading-relaxed text-base-content/85">
@@ -92,7 +93,7 @@ const ConceptProjectPage = () => {
           </ul>
         </Block>
         <div className="grid gap-5">
-          <Block title="Expected business value">
+          <Block title="প্রত্যাশিত ব্যবসায়িক মূল্য">
             <ul className="space-y-2.5">
               {project.value.map((v) => (
                 <li key={v} className="flex gap-2.5 text-[15px] leading-relaxed text-base-content/85">
@@ -102,10 +103,10 @@ const ConceptProjectPage = () => {
               ))}
             </ul>
             <p className="mt-4 text-xs text-base-content/55">
-              Qualitative benefits this design aims for. No performance figures are claimed for concept work.
+              এই ডিজাইন যে গুণগত সুবিধা চায়। কনসেপ্ট কাজে কোনো পারফরম্যান্স সংখ্যা দাবি করা হয় না।
             </p>
           </Block>
-          <Block title="Technologies">
+          <Block title="প্রযুক্তি">
             <ul className="flex flex-wrap gap-2">
               {project.tech.map((t) => (
                 <li key={t} className="chip">{t}</li>
@@ -118,12 +119,12 @@ const ConceptProjectPage = () => {
       {(project.ux || project.architecture) && (
         <div className="mt-5 grid gap-5 lg:grid-cols-2">
           {project.ux && (
-            <Block title="User experience">
+            <Block title="ব্যবহারকারীর অভিজ্ঞতা">
               <p className="leading-relaxed text-base-content/80">{project.ux}</p>
             </Block>
           )}
           {project.architecture && (
-            <Block title="Architecture overview">
+            <Block title="আর্কিটেকচার">
               <ol className="space-y-2.5">
                 {project.architecture.map((layer, i) => (
                   <li key={layer} className="flex gap-3 text-[15px] leading-relaxed text-base-content/85">
@@ -145,7 +146,7 @@ const ConceptProjectPage = () => {
           <span>
             {project.experienceNote}{' '}
             <Link to="/projects?category=fintech&status=real" className="font-semibold text-primary hover:underline">
-              View real FinTech work
+              বাস্তব FinTech কাজ দেখুন
             </Link>
           </span>
         </p>
@@ -153,10 +154,9 @@ const ConceptProjectPage = () => {
 
       <section className="mt-14 flex flex-col items-start justify-between gap-6 rounded-2xl bg-secondary p-8 text-secondary-content md:flex-row md:items-center md:p-10">
         <div>
-          <h2 className="text-2xl font-bold">Need something similar for your business?</h2>
+          <h2 className="text-2xl font-bold">আপনার ব্যবসার জন্যও কি একই রকম কিছু দরকার?</h2>
           <p className="mt-2 max-w-xl text-sm leading-relaxed opacity-75">
-            Every business is different. Let&apos;s talk about your goals and shape a solution that fits your process,
-            budget and timeline.
+            প্রতিটি ব্যবসা আলাদা। লক্ষ্য নিয়ে কথা বলি এবং আপনার প্রক্রিয়া, বাজেট ও সময়ের সঙ্গে মিলিয়ে সমাধান সাজাই।
           </p>
         </div>
         <Link
@@ -164,13 +164,13 @@ const ConceptProjectPage = () => {
           onClick={() => requestContactPrefill(project.relatedService)}
           className="btn-accent-solid flex-none"
         >
-          Discuss Your Project <HiArrowRight className="h-4 w-4" />
+          প্রজেক্ট নিয়ে কথা বলুন <HiArrowRight className="h-4 w-4" />
         </Link>
       </section>
 
       {related.length > 0 && (
         <section aria-labelledby="related-title" className="mt-14">
-          <h2 id="related-title" className="text-xl font-bold text-base-content">Related concept projects</h2>
+          <h2 id="related-title" className="text-xl font-bold text-base-content">সম্পর্কিত কনসেপ্ট প্রজেক্ট</h2>
           <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((r) => (
               <ConceptProjectCard key={r.slug} project={r} />
@@ -182,14 +182,14 @@ const ConceptProjectPage = () => {
       <nav aria-label="More concept projects" className="mt-10 grid gap-4 sm:grid-cols-2">
         <Link to={`/concepts/${prev.slug}`} className="card-surface card-surface-hover p-5">
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-base-content/55">
-            <HiArrowLeft className="h-3.5 w-3.5" /> Previous concept
+            <HiArrowLeft className="h-3.5 w-3.5" /> আগের কনসেপ্ট
           </span>
           <span className="mt-1 block font-semibold text-base-content">{prev.name}</span>
           <span className="block text-sm text-base-content/65">{prev.title}</span>
         </Link>
         <Link to={`/concepts/${next.slug}`} className="card-surface card-surface-hover p-5 sm:text-right">
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-base-content/55">
-            Next concept <HiArrowRight className="h-3.5 w-3.5" />
+            পরের কনসেপ্ট <HiArrowRight className="h-3.5 w-3.5" />
           </span>
           <span className="mt-1 block font-semibold text-base-content">{next.name}</span>
           <span className="block text-sm text-base-content/65">{next.title}</span>

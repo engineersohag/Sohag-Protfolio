@@ -18,7 +18,7 @@ const SectionFallback = () => <div className="min-h-[50vh]" aria-hidden="true" /
 const Home = () => {
     usePageMeta({
         description:
-            'Sohag Hosen helps businesses grow with high-converting websites, custom web applications, AI chatbots, WhatsApp automation and workflow automation. Available for international projects.',
+            'সোহাগ হোসেন ব্যবসাকে বাড়তে সাহায্য করেন—ওয়েবসাইট, কাস্টম ওয়েব অ্যাপ্লিকেশন, AI চ্যাটবট, WhatsApp অটোমেশন ও ওয়ার্কফ্লো অটোমেশন। আন্তর্জাতিক প্রজেক্টে কাজ করেন।',
         path: '/',
     });
 

@@ -11,9 +11,9 @@ const SOCIAL_ICONS = { linkedin: FaLinkedinIn, github: FaGithub, facebook: FaFac
 
 
 const FOCUS = [
-  { title: 'Business websites', text: 'Fast, credible and built to generate enquiries.' },
-  { title: 'AI-powered solutions', text: 'Assistants and smart features for real workflows.' },
-  { title: 'Workflow automation', text: 'Less manual work across your existing tools.' },
+  { title: 'বিজনেস ওয়েবসাইট', text: 'দ্রুত, বিশ্বাসযোগ্য এবং জিজ্ঞাসা আনার জন্য তৈরি।' },
+  { title: 'AI সমাধান', text: 'আসল ওয়ার্কফ্লোর জন্য অ্যাসিস্ট্যান্ট ও স্মার্ট ফিচার।' },
+  { title: 'ওয়ার্কফ্লো অটোমেশন', text: 'বিদ্যমান টুলে কম হাতের কাজ।' },
 ];
 
 const Introduction = () => (
@@ -24,9 +24,9 @@ const Introduction = () => (
       <div className="min-w-0">
         <p className="eyebrow hero-rise mb-6">{PROFILE.title}</p>
         <h1 id="hero-title" className="heading-xl hero-rise text-base-content" style={{ '--d': '80ms' }}>
-          Helping businesses turn digital challenges into{' '}
+          ডিজিটাল চ্যালেঞ্জকে{' '}
           <span className="relative text-primary sm:whitespace-nowrap">
-            growth opportunities
+            প্রবৃদ্ধির সুযোগে
             <svg
               className="absolute -bottom-2 left-0 hidden h-3 w-full text-accent sm:block"
               viewBox="0 0 300 12"
@@ -39,16 +39,15 @@ const Introduction = () => (
           .
         </h1>
         <p className="lead hero-rise mt-7 max-w-2xl" style={{ '--d': '180ms' }}>
-          I help businesses build better digital experiences, automate operations, and develop intelligent technology
-          solutions that improve efficiency and customer engagement.
+          আমি ব্যবসাকে ভালো ডিজিটাল অভিজ্ঞতা, অপারেশন অটোমেশন এবং এমন প্রযুক্তি সমাধান দিতে সাহায্য করি, যা দক্ষতা ও গ্রাহক সম্পৃক্ততা বাড়ায়।
         </p>
 
         <div className="hero-rise mt-9 flex flex-col gap-3 sm:flex-row" style={{ '--d': '280ms' }}>
           <Link to={{ pathname: '/', hash: '#contact' }} className="btn-brand !px-7 !py-3.5 text-base">
-            Discuss Your Project <HiArrowRight className="h-4 w-4" />
+            প্রজেক্ট নিয়ে কথা বলুন <HiArrowRight className="h-4 w-4" />
           </Link>
           <Link to={{ pathname: '/', hash: '#work' }} className="btn-ghost-brand !px-7 !py-3.5 text-base">
-            Explore My Work
+            কাজ দেখুন
           </Link>
         </div>
 
@@ -66,7 +65,7 @@ const Introduction = () => (
 
         <div className="hero-rise mt-7" style={{ '--d': '460ms' }}>
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-base-content/50">
-            Production platforms delivered across
+            যেসব খাতে প্রোডাকশন প্ল্যাটফর্ম
           </p>
           <ul className="mt-3 flex flex-wrap gap-2">
             {INDUSTRIES.map((i) => (
@@ -81,12 +80,12 @@ const Introduction = () => (
       <div className="hero-rise relative mx-auto w-full max-w-md lg:max-w-none" style={{ '--d': '200ms' }}>
         {/* Floating capability labels (decorative) */}
         <div className="float-slow absolute -left-6 top-16 z-10 hidden rounded-xl border border-base-content/10 bg-base-100/90 px-3.5 py-2.5 shadow-lg backdrop-blur md:block" aria-hidden="true">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-base-content/50">Build</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-base-content/50">তৈরি</p>
           <p className="text-sm font-bold text-base-content">Laravel · React</p>
         </div>
         <div className="float-slow absolute -right-4 top-[42%] z-10 hidden rounded-xl border border-base-content/10 bg-base-100/90 px-3.5 py-2.5 shadow-lg backdrop-blur md:block" style={{ '--d': '1.6s' }} aria-hidden="true">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-base-content/50">Integrate</p>
-          <p className="text-sm font-bold text-base-content">AI &amp; automation</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-base-content/50">ইন্টিগ্রেশন</p>
+          <p className="text-sm font-bold text-base-content">AI ও অটোমেশন</p>
         </div>
         <div className="card-surface relative overflow-hidden p-3 shadow-[0_30px_60px_-30px_rgba(11,18,32,0.35)]">
           <div className="relative aspect-[4/4.3] overflow-hidden rounded-xl bg-base-200">
@@ -104,7 +103,7 @@ const Introduction = () => (
             </picture>
             <div className="absolute inset-x-3 bottom-3 rounded-xl border border-white/15 bg-[#0b1220]/80 p-4 text-white backdrop-blur-md">
               <p className="text-base font-bold">{PROFILE.name}</p>
-              <p className="text-xs text-white/70">Full-stack engineer · AI &amp; automation · Dhaka, working remotely</p>
+              <p className="text-xs text-white/70">ফুল-স্ট্যাক ইঞ্জিনিয়ার · AI ও অটোমেশন · ঢাকা, রিমোট</p>
             </div>
           </div>
           <ul className="grid gap-2 p-2 pt-4">
@@ -141,7 +140,7 @@ const Introduction = () => (
             download="Resume_of_Sohag_Hosen.pdf"
             className="ml-1 inline-flex h-10 items-center gap-2 rounded-full border border-base-content/10 px-4 text-sm font-medium text-base-content/75 transition hover:border-base-content/30 hover:text-base-content"
           >
-            <HiOutlineArrowDownTray className="h-4 w-4" /> Résumé
+            <HiOutlineArrowDownTray className="h-4 w-4" /> রেজ্যুমে
           </a>
         </div>
       </div>

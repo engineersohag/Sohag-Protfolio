@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { SITE_URL } from '../data/site';
 
-const DEFAULT_TITLE = 'Sohag Hosen — Business Growth & Technology Consultant';
+const DEFAULT_TITLE = 'সোহাগ হোসেন — বিজনেস গ্রোথ ও টেকনোলজি কনসালট্যান্ট';
 
 const setMeta = (selector, attr, value) => {
   const el = document.head.querySelector(selector);

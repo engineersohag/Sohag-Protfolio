@@ -3,13 +3,13 @@
  * here by id so the JSON file itself stays untouched.
  */
 export const PROJECT_FILTERS = [
-  { id: 'all', label: 'All Projects' },
-  { id: 'web', label: 'Web Applications' },
-  { id: 'fintech', label: 'FinTech & Trading' },
-  { id: 'ai', label: 'AI & Automation' },
-  { id: 'social', label: 'Social Platforms' },
-  { id: 'ecommerce', label: 'E-commerce' },
-  { id: 'education', label: 'Education' },
+  { id: 'all', label: 'সব প্রজেক্ট' },
+  { id: 'web', label: 'ওয়েব অ্যাপ্লিকেশন' },
+  { id: 'fintech', label: 'FinTech ও ট্রেডিং' },
+  { id: 'ai', label: 'AI ও অটোমেশন' },
+  { id: 'social', label: 'সোশ্যাল প্ল্যাটফর্ম' },
+  { id: 'ecommerce', label: 'ই-কমার্স' },
+  { id: 'education', label: 'শিক্ষা' },
 ];
 
 export const FILTER_IDS = PROJECT_FILTERS.map((f) => f.id).filter((id) => id !== 'all');
