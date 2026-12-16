@@ -7,6 +7,7 @@ import Reveal from '../../Components/Reveal/Reveal';
 import { PROJECT_FILTERS } from '../../data/projectGroups';
 import { CONCEPT_DISCLAIMER } from '../../data/conceptProjects';
 import { buildProjectIndex, filterProjects } from './projectIndex';
+import { publicUrl } from '../../lib/publicUrl';
 
 const STATUS = [
   { id: 'all', label: 'All' },
@@ -55,7 +56,7 @@ const ProjectExplorer = ({ pageSize = 9, initialGroup = 'all', initialStatus = '
 
   useEffect(() => {
     let cancelled = false;
-    fetch('/projects.json')
+    fetch(publicUrl('/projects.json'))
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();

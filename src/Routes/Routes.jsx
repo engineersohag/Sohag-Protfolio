@@ -9,6 +9,9 @@ const AllProjects = React.lazy(() => import('../Page/Projects/AllProjects'));
 const ConceptProjectPage = React.lazy(() => import('../Page/Projects/ConceptProjectPage'));
 const CaseStudyPage = React.lazy(() => import('../Page/Projects/CaseStudyPage'));
 
+// Vite sets BASE_URL to "/" in dev and "/bd/" in the production portfolio build.
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
+
 export const router = createBrowserRouter([
     {
         path: "/",
@@ -36,4 +39,4 @@ export const router = createBrowserRouter([
             }
         ]
     },
-]);
+], { basename });

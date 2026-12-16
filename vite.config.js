@@ -42,7 +42,10 @@ const contactApiDevServer = (mode) => ({
 })
 
 // https://vite.dev/config/
+// Production deploys the founder portfolio under /bd/. Local `npm run dev`
+// leaves PORTFOLIO_BASE unset so the app still serves from /.
 export default defineConfig(({ mode }) => ({
+  base: process.env.PORTFOLIO_BASE || '/',
   plugins: [react(), tailwindcss(), contactApiDevServer(mode)],
   build: {
     rollupOptions: {

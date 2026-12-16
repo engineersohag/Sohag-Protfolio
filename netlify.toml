@@ -7,8 +7,78 @@
   directory = "netlify/functions"
   node_bundler = "esbuild"
 
-# Single-page app: serve index.html for client-side routes such as /projects.
-# /api/* is handled by the function's own `config.path`, which takes precedence.
+# Keep these in the same order as deploy/root.htaccess.
+# Netlify serves a real file before applying a redirect, so /bd/assets/*
+# and /bd/index.html are not rewritten. /api/contact is the function path
+# and takes precedence over these rules.
+
+[[redirects]]
+  from = "/projects"
+  to = "/bd/projects"
+  status = 301
+
+[[redirects]]
+  from = "/projects/*"
+  to = "/bd/projects/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/concepts/*"
+  to = "/bd/concepts/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/sohag.webp"
+  to = "/bd/sohag.webp"
+  status = 301
+
+[[redirects]]
+  from = "/sohag.jpg"
+  to = "/bd/sohag.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/og-image.jpg"
+  to = "/bd/og-image.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/resume.pdf"
+  to = "/bd/resume.pdf"
+  status = 301
+
+[[redirects]]
+  from = "/projects.json"
+  to = "/bd/projects.json"
+  status = 301
+
+[[redirects]]
+  from = "/skill.json"
+  to = "/bd/skill.json"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio-logo.png"
+  to = "/bd/portfolio-logo.png"
+  status = 301
+
+[[redirects]]
+  from = "/project/*"
+  to = "/bd/project/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/brand/*"
+  to = "/bd/brand/:splat"
+  status = 301
+
+# Portfolio client routes, including refresh on /bd/projects/:slug.
+[[redirects]]
+  from = "/bd/*"
+  to = "/bd/index.html"
+  status = 200
+
+# Landing client routes.
 [[redirects]]
   from = "/*"
   to = "/index.html"
@@ -24,5 +94,10 @@
 
 [[headers]]
   for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/bd/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"

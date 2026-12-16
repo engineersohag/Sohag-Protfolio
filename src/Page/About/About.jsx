@@ -3,6 +3,7 @@ import { HiOutlineArrowDownTray } from 'react-icons/hi2';
 import SectionHeader from '../../Components/SectionHeader/SectionHeader';
 import { Link } from 'react-router-dom';
 import { PROFILE } from '../../data/site';
+import { publicUrl } from '../../lib/publicUrl';
 import { EXPERIENCE, EDUCATION } from '../../data/experience';
 
 // Facts below are taken from the existing portfolio content and résumé.
@@ -52,7 +53,7 @@ const About = () => (
           </p>
         </div>
         <a
-          href={PROFILE.resume}
+          href={publicUrl(PROFILE.resume)}
           download="Resume_of_Sohag_Hosen.pdf"
           className="btn-ghost-brand mt-8"
         >

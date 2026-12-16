@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* The SohagOps landing page is a separate build. Keep its classes out of this bundle. */
+@source not "../landing";
+
 @plugin "daisyui" {
   themes: light --default, dark --prefersdark;
 }

@@ -12,8 +12,10 @@
 
 ## 🌐 Live Demo
 
-👉 **Portfolio Website:**  
-**https://sohag-dev.netlify.app/**
+- **SohagOps** (business site): **https://sohagops.com/**
+- **Founder portfolio**: **https://sohagops.com/bd/**
+
+Pushing to `main` builds both and deploys them to the cPanel docroot. See `docs/API_CONTRACT.md` for the future Laravel API.
 
 ---
 
@@ -269,10 +271,12 @@ Made with ❤️ by **Sohag Hosen**
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173 (includes the /api/contact function)
-npm test         # contact function + portfolio data tests
+npm run dev          # founder portfolio at http://localhost:5173
+npm run dev:landing  # SohagOps landing at http://localhost:5174
+npm test
 npm run lint
-npm run build    # regenerates public/sitemap.xml, then builds to dist/
+npm run build        # landing → dist/, portfolio → dist/bd/, Apache rules → dist/.htaccess
+npm run preview:site # serves both the way cPanel will, at http://127.0.0.1:4173
 ```
 
 ## Project structure (key parts)
