@@ -1,224 +1,207 @@
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
-import { BRAND, PROCESS, SERVICES, TOOL_GROUPS } from '../content';
-import { CountUp, NodeField } from './Fx';
+import { useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { BRAND } from '../content';
 
-const INNER = ['HubSpot', 'ClickUp', 'Zapier', 'Google'];
-const OUTER = ['GoHighLevel', 'Make', 'n8n', 'Asana', 'Zoom', 'Stripe'];
+const STACK = ['HubSpot', 'ClickUp', 'Zapier', 'Make', 'n8n', 'Sheets'];
+const OUTCOMES = [
+  { label: 'Lead handoff', icon: 'M5 12h14M13 6l6 6-6 6' },
+  { label: 'Reporting', icon: 'M4 19h16M7 16V9M12 16V5M17 16v-4' },
+  { label: 'Onboarding', icon: 'M12 4v16M4 12h16' },
+  { label: 'Monitoring', icon: 'M3 12h4l2-5 4 10 2-5h6' },
+];
 
-const TOOL_COUNT = TOOL_GROUPS.reduce((sum, group) => sum + group.tools.length, 0);
+/** Paths drawn in a 1000 x 280 box that stretches with the stage. */
+const PATHS = [
+  'M262 140 C300 140 305 60 352 60',
+  'M262 140 L352 140',
+  'M262 140 C300 140 305 220 352 220',
+  'M388 60 C440 60 430 140 468 140',
+  'M388 140 L468 140',
+  'M388 220 C440 220 430 140 468 140',
+  'M592 140 L700 140',
+];
 
-const Orbit = ({ tools, radius, duration, reverse = false, tone = 'blue' }) => (
-  <div
-    className={`orbit ${reverse ? 'orbit-reverse' : ''}`}
-    style={{ width: radius * 2, height: radius * 2, marginLeft: -radius, marginTop: -radius, '--dur': `${duration}s` }}
-  >
-    {tools.map((tool, i) => {
-      const angle = (360 / tools.length) * i;
-      return (
-        <div key={tool} className="orbit-slot" style={{ transform: `rotateZ(${angle}deg) translateX(${radius}px)` }}>
-          <div style={{ transform: `rotateZ(${-angle}deg)` }}>
-            <div className="orbit-counter">
-              <div className="orbit-face">
-                <span className={`orbit-chip ${tone === 'green' ? 'orbit-chip-green' : ''}`}>{tool}</span>
-              </div>
-            </div>
+const NODES = [
+  { y: 60, icon: 'M8 9l-3 3 3 3M16 9l3 3-3 3M13.5 6l-3 12' },
+  { y: 140, icon: 'M4 6h16v12H4zM4 10h16M9 14h6' },
+  { y: 220, icon: 'M12 3l7 4v6c0 4-3 7-7 8-4-1-7-4-7-8V7z' },
+];
+
+const Icon = ({ d, className = 'h-4 w-4' }) => (
+  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d={d} />
+  </svg>
+);
+
+const FlowStage = () => (
+  <div className="flow-stage relative mx-auto w-full max-w-5xl" aria-label="How SohagOps connects an agency's tools" role="img">
+    <svg viewBox="0 0 1000 280" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 hidden h-full w-full md:block" aria-hidden="true">
+      {PATHS.map((d, i) => (
+        <g key={d}>
+          <path d={d} className="wire" vectorEffect="non-scaling-stroke" />
+          <path d={d} className="wire-beam" vectorEffect="non-scaling-stroke" style={{ animationDelay: `${i * 0.35}s` }} />
+        </g>
+      ))}
+    </svg>
+
+    <div className="relative flex flex-col items-center gap-6 md:block md:h-[280px]">
+      <div className="glass-card w-full max-w-[300px] p-4 md:absolute md:left-0 md:top-1/2 md:w-[26%] md:-translate-y-1/2">
+        <p className="text-sm font-semibold text-white">Your current stack</p>
+        <ul className="mt-3 grid grid-cols-3 gap-2">
+          {STACK.map((tool) => (
+            <li key={tool} className="grid h-14 place-items-center rounded-xl bg-white/[0.06] px-1 text-center text-[11px] font-medium text-white/80 ring-1 ring-white/10">
+              {tool}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {NODES.map((node) => (
+        <span key={node.y} className="flow-node hidden md:grid" style={{ left: '37%', top: `${(node.y / 280) * 100}%` }}>
+          <Icon d={node.icon} />
+        </span>
+      ))}
+
+      <div className="flow-core md:absolute md:left-[53%] md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2">
+        <span className="grid h-6 w-6 place-items-center rounded-md bg-action text-[11px] font-extrabold italic text-white">S</span>
+        SohagOps
+      </div>
+
+      {[64.5, 68].map((left) => (
+        <span key={left} className="flow-dot hidden md:block" style={{ left: `${left}%`, top: '50%' }} />
+      ))}
+
+      <div className="glass-card w-full max-w-[320px] p-4 md:absolute md:right-0 md:top-1/2 md:w-[30%] md:-translate-y-1/2">
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+          <ul className="space-y-4">
+            {OUTCOMES.slice(0, 2).map((o) => (
+              <li key={o.label} className="flex flex-col items-center gap-1.5 text-center text-[11px] text-white/75">
+                <span className="grid h-9 w-9 place-items-center rounded-full bg-white/[0.06] text-white ring-1 ring-white/10">
+                  <Icon d={o.icon} />
+                </span>
+                {o.label}
+              </li>
+            ))}
+          </ul>
+          <div className="flex flex-col items-center gap-2 text-center">
+            <span className="grid h-14 w-14 place-items-center rounded-2xl bg-action text-white ring-4 ring-action/25">
+              <Icon d="M5 12l5 5L20 7" className="h-6 w-6" />
+            </span>
+            <span className="text-xs font-semibold leading-tight text-white">
+              Ops
+              <br />
+              ready
+            </span>
           </div>
+          <ul className="space-y-4">
+            {OUTCOMES.slice(2).map((o) => (
+              <li key={o.label} className="flex flex-col items-center gap-1.5 text-center text-[11px] text-white/75">
+                <span className="grid h-9 w-9 place-items-center rounded-full bg-white/[0.06] text-white ring-1 ring-white/10">
+                  <Icon d={o.icon} />
+                </span>
+                {o.label}
+              </li>
+            ))}
+          </ul>
         </div>
-      );
-    })}
+      </div>
+    </div>
   </div>
 );
 
-const SystemScene = () => {
-  const reduce = useReducedMotion();
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const rotateX = useSpring(useTransform(my, [-1, 1], [8, -8]), { stiffness: 60, damping: 18 });
-  const rotateY = useSpring(useTransform(mx, [-1, 1], [-12, 12]), { stiffness: 60, damping: 18 });
-
-  const onMove = (event) => {
-    if (reduce) return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    mx.set(((event.clientX - rect.left) / rect.width) * 2 - 1);
-    my.set(((event.clientY - rect.top) / rect.height) * 2 - 1);
-  };
-
-  return (
-    <div
-      className="scene relative mx-auto aspect-square w-full max-w-[520px]"
-      onPointerMove={onMove}
-      onPointerLeave={() => {
-        mx.set(0);
-        my.set(0);
-      }}
-      aria-hidden="true"
-    >
-      <motion.div className="stage absolute inset-0" style={{ rotateX, rotateY }}>
-        <div className="orbit-plane">
-          <Orbit tools={INNER} radius={130} duration={28} />
-          <Orbit tools={OUTER} radius={215} duration={44} reverse tone="green" />
-        </div>
-
-        <div className="core">
-          <div className="core-glow" />
-          <div className="core-cube">
-            {['front', 'back', 'right', 'left', 'top', 'bottom'].map((face) => (
-              <div key={face} className={`cube-face cube-${face}`}>
-                <svg viewBox="0 0 32 32" className="h-9 w-9">
-                  <path
-                    d="M21.2 11.1c-.5-2.1-2.7-3.3-5.6-3.3-3.5 0-5.8 1.7-5.8 4 0 2.2 1.8 3.3 5.6 4 4.2.8 6.8 2.1 6.8 4.8 0 2.8-2.8 4.6-6.6 4.6-3.5 0-6-1.5-6.4-3.8"
-                    fill="none"
-                    stroke="#F8FAFC"
-                    strokeWidth="2.4"
-                    strokeLinecap="round"
-                  />
-                  <circle cx="23.4" cy="23.6" r="2.3" fill="#34D399" />
-                </svg>
-              </div>
-            ))}
-          </div>
-        </div>
-      </motion.div>
-
-      <motion.div
-        className="float-card left-0 top-[4%]"
-        initial={{ opacity: 0, x: -20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 0.9, duration: 0.7 }}
-      >
-        <span className="status-dot h-2 w-2 rounded-full bg-signal" />
-        <span>
-          <span className="block text-[11px] uppercase tracking-[0.14em] text-white/50">HubSpot</span>
-          New lead captured
-        </span>
-      </motion.div>
-      <motion.div
-        className="float-card float-card-slow right-0 top-[74%]"
-        initial={{ opacity: 0, x: 20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 1.2, duration: 0.7 }}
-      >
-        <span className="grid h-6 w-6 place-items-center rounded-full bg-action/30 text-[11px] text-white">✓</span>
-        <span>
-          <span className="block text-[11px] uppercase tracking-[0.14em] text-white/50">ClickUp</span>
-          Delivery task opened
-        </span>
-      </motion.div>
-      <motion.div
-        className="float-card bottom-[2%] left-0"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.5, duration: 0.7 }}
-      >
-        <span className="grid h-6 w-6 place-items-center rounded-full bg-signal/30 text-[11px] text-white">↻</span>
-        <span>
-          <span className="block text-[11px] uppercase tracking-[0.14em] text-white/50">Report</span>
-          Weekly update drafted
-        </span>
-      </motion.div>
-    </div>
-  );
-};
-
-const STATS = [
-  { value: SERVICES.length, suffix: '', label: 'Core service lines' },
-  { value: TOOL_COUNT, suffix: '+', label: 'Platforms we connect' },
-  { value: PROCESS.length, suffix: '-step', label: 'Delivery process' },
-  { value: 2, suffix: '', label: 'Markets: UK & USA' },
-];
-
-const words = BRAND.tagline.split(' ');
+const fade = (reduce, delay, y = 18) => ({
+  initial: reduce ? false : { opacity: 0, y },
+  animate: { opacity: 1, y: 0 },
+  transition: { delay, duration: 0.8, ease: [0.22, 1, 0.36, 1] },
+});
 
 const Hero = () => {
   const reduce = useReducedMotion();
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
+  const tilt = useTransform(scrollYProgress, [0, 0.6], [22, 0]);
+  const lift = useTransform(scrollYProgress, [0, 0.6], [40, -10]);
+
   return (
-    <section id="top" className="hero relative overflow-hidden text-white">
-      <NodeField className="absolute inset-0 h-full w-full" />
-      <div className="hero-aurora pointer-events-none absolute inset-0" aria-hidden="true" />
+    <section ref={ref} id="top" className="hero-dark relative overflow-hidden text-white">
       <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
 
-      <div className="container-page relative grid items-center gap-10 pb-16 pt-28 md:pt-36 lg:grid-cols-[1.02fr_0.98fr] lg:pb-24">
-        <div>
-          <motion.p
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-white/80 backdrop-blur"
-            initial={reduce ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <span className="status-dot h-2 w-2 rounded-full bg-signal" aria-hidden="true" />
-            {BRAND.role}
-          </motion.p>
+      <motion.div className="glass-card float-y absolute left-6 top-36 hidden w-56 space-y-2 p-3 xl:block" {...fade(reduce, 1)} aria-hidden="true">
+        {[
+          ['Retyping client data', false],
+          ['Automated handoff', true],
+        ].map(([label, on]) => (
+          <div key={label} className={`flex items-center justify-between rounded-xl px-3 py-2.5 text-xs ${on ? 'bg-white/[0.07] text-white' : 'text-white/50'}`}>
+            {label}
+            <span className={`relative h-5 w-9 rounded-full ${on ? 'bg-action' : 'bg-white/15'}`}>
+              <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white ${on ? 'left-[18px]' : 'left-0.5'}`} />
+            </span>
+          </div>
+        ))}
+      </motion.div>
+      <motion.div className="glass-card float-y float-y-slow absolute right-6 top-40 hidden w-52 p-4 text-center xl:block" {...fade(reduce, 1.2)} aria-hidden="true">
+        <p className="text-xs font-medium text-white/80">Workflow monitored</p>
+        <span className="mx-auto mt-3 grid h-11 w-11 place-items-center rounded-full bg-action/20 text-white ring-1 ring-action/50">
+          <Icon d="M5 12l5 5L20 7" className="h-5 w-5" />
+        </span>
+        <p className="mt-2 text-[11px] text-white/50">Alerts before the client notices</p>
+      </motion.div>
 
-          <h1 className="mt-6 max-w-xl text-4xl font-semibold tracking-tight sm:text-6xl sm:leading-[1.04]">
-            {words.map((word, i) => (
-              <motion.span
-                key={`${word}-${i}`}
-                className={`mr-[0.25em] inline-block ${i >= 2 ? 'text-gradient' : ''}`}
-                initial={reduce ? false : { opacity: 0, y: 40, rotateX: -60 }}
-                animate={{ opacity: 1, y: 0, rotateX: 0 }}
-                transition={{ delay: 0.15 + i * 0.09, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              >
-                {word}
-              </motion.span>
-            ))}
-          </h1>
-
-          <motion.p
-            className="mt-6 max-w-xl text-lg leading-relaxed text-white/75"
-            initial={reduce ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.55, duration: 0.7 }}
-          >
-            {BRAND.heroLead}
-          </motion.p>
-
-          <motion.div
-            className="mt-9 flex flex-col gap-3 sm:flex-row"
-            initial={reduce ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.7, duration: 0.7 }}
-          >
-            <a href="#contact" className="btn-primary btn-glow">
-              Book a discovery call
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
-            </a>
-            <a href="#services" className="btn-secondary">
-              Explore services
-            </a>
-          </motion.div>
-
-          <motion.p
-            className="mt-6 text-sm text-white/55"
-            initial={reduce ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.9, duration: 0.7 }}
-          >
-            Founded by {BRAND.founder} · Keep the tools you already use · One workflow at a time
-          </motion.p>
-        </div>
-
-        <motion.div
-          initial={reduce ? false : { opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.3, duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+      <div className="container-page relative pb-10 pt-36 text-center md:pt-44">
+        <motion.a
+          href="#services"
+          className="inline-flex items-center gap-2 rounded-full bg-white/[0.06] py-1 pl-1 pr-3 text-xs text-white/80 ring-1 ring-white/10 transition hover:bg-white/10"
+          {...fade(reduce, 0)}
         >
-          <SystemScene />
+          <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-semibold text-navy">New</span>
+          Integrations, automation &amp; custom software
+          <Icon d="M9 6l6 6-6 6" className="h-3.5 w-3.5" />
+        </motion.a>
+
+        <motion.h1 className="mx-auto mt-7 max-w-4xl text-5xl font-bold tracking-tight sm:text-7xl sm:leading-[1.02]" {...fade(reduce, 0.12, 28)}>
+          Better Systems for
+          <br />
+          <span className="font-serif-accent font-normal italic">Smarter Operations</span>
+          <span className="text-action">.</span>
+        </motion.h1>
+
+        <motion.p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/65 sm:text-lg" {...fade(reduce, 0.25)}>
+          {BRAND.heroLead}
+        </motion.p>
+
+        <motion.div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row" {...fade(reduce, 0.38)}>
+          <a href="#contact" className="btn-white">
+            Book a discovery call
+            <Icon d="M5 12h14M13 6l6 6-6 6" />
+          </a>
+          <span className="inline-flex items-center gap-3 rounded-2xl bg-white/[0.04] py-1.5 pl-1.5 pr-4 text-left ring-1 ring-white/10">
+            <img
+              src="/bd/sohag.webp"
+              alt=""
+              width="36"
+              height="36"
+              className="h-9 w-9 rounded-full object-cover object-top"
+              onError={(e) => {
+                e.currentTarget.style.display = 'none';
+              }}
+            />
+            <span className="text-xs leading-tight">
+              <span className="block font-semibold text-white">Founded by {BRAND.founder}</span>
+              <span className="text-white/55">For UK &amp; USA agencies</span>
+            </span>
+          </span>
         </motion.div>
       </div>
 
-      <div className="relative border-t border-white/10 bg-white/[0.03] backdrop-blur-sm">
-        <dl className="container-page grid grid-cols-2 gap-y-6 py-8 md:grid-cols-4">
-          {STATS.map((stat) => (
-            <div key={stat.label} className="flex flex-col px-2 text-center md:border-l md:border-white/10 md:first:border-l-0">
-              <dt className="order-2 mt-1 text-xs uppercase tracking-[0.14em] text-white/55">{stat.label}</dt>
-              <dd className="order-1 text-3xl font-semibold tracking-tight sm:text-4xl">
-                <CountUp to={stat.value} suffix={stat.suffix} />
-              </dd>
-            </div>
-          ))}
-        </dl>
+      <div className="container-page relative pb-24" style={{ perspective: 1400 }}>
+        <motion.div
+          style={reduce ? undefined : { rotateX: tilt, y: lift, transformOrigin: 'center top' }}
+          initial={reduce ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.5, duration: 1 }}
+        >
+          <FlowStage />
+        </motion.div>
       </div>
     </section>
   );
