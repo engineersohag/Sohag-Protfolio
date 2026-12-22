@@ -463,3 +463,28 @@ export const TESTIMONIALS = [];
  * { name, role, company, youtubeId | src, poster (optional), duration (optional), quote (optional) }
  */
 export const VIDEO_TESTIMONIALS = [];
+
+/**
+ * Example testimonials for the layout preview only (sohagops.com/?preview=testimonials).
+ * Every card is labelled "Example". They are never shown to normal visitors,
+ * and real entries in TESTIMONIALS / VIDEO_TESTIMONIALS always take priority.
+ */
+export const EXAMPLE_TESTIMONIALS = [
+  { name: 'Example client', role: 'Founder', company: 'FinTech platform', product: 'As Above Funding', quote: 'Example: how the KYC, payment and payout integrations changed the day-to-day for the team.', rating: 5 },
+  { name: 'Example client', role: 'Head of Operations', company: 'Trading platform', product: 'As Above Funding', quote: 'Example: what it was like working with SohagOps on a complex, multi-vendor integration.', rating: 5 },
+  { name: 'Example client', role: 'Marketing Lead', company: 'SaaS product', product: 'Floworaa', quote: 'Example: the time saved by scheduling posts across every network from one calendar.', rating: 5 },
+  { name: 'Example client', role: 'Social Media Manager', company: 'Agency team', product: 'Floworaa', quote: 'Example: how automatic publishing removed the late-night posting routine.', rating: 5 },
+  { name: 'Example client', role: 'Founder', company: 'Social commerce', product: 'SRNCON', quote: 'Example: building a social feed and a multi-vendor shop that work as one product.', rating: 5 },
+  { name: 'Example client', role: 'Operations Manager', company: 'Visa services', product: 'Multi Skills Global', quote: 'Example: how visa scoring and file tracking cut down follow-up calls.', rating: 5 },
+  { name: 'Example client', role: 'Director', company: 'EdTech', product: 'Arozen', quote: 'Example: launching live and recorded courses on one platform.', rating: 5 },
+  { name: 'Example client', role: 'Principal', company: 'IT institute', product: 'Hi-Tech IT Institute', quote: 'Example: online admission and certificate checks replacing phone calls.', rating: 5 },
+  { name: 'Example client', role: 'Product Owner', company: 'Sports network', product: 'AthleteRated', quote: 'Example: shipping real-time chat and subscriptions on web and mobile.', rating: 5 },
+  { name: 'Example client', role: 'Store Owner', company: 'E-commerce', product: 'Nibooy', quote: 'Example: running categories, deals and order tracking without extra tools.', rating: 5 },
+  { name: 'Example client', role: 'Brand Owner', company: 'Leather goods brand', product: 'Shan', quote: 'Example: moving the brand onto its own multi-vendor store.', rating: 5 },
+  { name: 'Example client', role: 'Agency Founder', company: 'Marketing agency', product: 'Lead handoff workflow', quote: 'Example: won deals now reach the project tool without anyone retyping them.', rating: 5 },
+];
+
+export const EXAMPLE_VIDEO_TESTIMONIALS = [
+  { name: 'Example video', role: 'Agency Founder', company: 'Featured work', poster: '/products/floworaa-2.webp', quote: 'Example: a client talks through the lead-to-client handoff workflow.' },
+  { name: 'Example video', role: 'Operations Lead', company: 'Featured work', poster: '/products/nibooy-2.webp', quote: 'Example: a client explains how monthly reporting became automatic.' },
+];
