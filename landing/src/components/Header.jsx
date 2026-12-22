@@ -11,6 +11,9 @@ const Arrow = ({ className = 'h-4 w-4' }) => (
 );
 
 /** Floating pill navigation. The current section gets a solid blue pill. */
+const HOME = typeof window === 'undefined' || window.location.pathname === '/';
+const link = (href) => (HOME || !href.startsWith('#') ? href : `/${href}`);
+
 const Header = () => {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -64,7 +67,7 @@ const Header = () => {
         Skip to content
       </a>
       <div className={`nav-shell mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 rounded-full px-4 sm:px-5 ${scrolled || open ? 'nav-shell-solid' : ''}`}>
-        <a href="#top" aria-label={`${BRAND.name}, home`} onClick={close} className="shrink-0">
+        <a href={HOME ? '#top' : '/'} aria-label={`${BRAND.name}, home`} onClick={close} className="shrink-0">
           <Logo light />
         </a>
 
@@ -74,7 +77,7 @@ const Header = () => {
             return (
               <a
                 key={item.href}
-                href={item.href}
+                href={link(item.href)}
                 aria-current={current ? 'true' : undefined}
                 className={`rounded-full px-4 py-2 text-sm font-medium transition ${current ? 'bg-action text-white' : 'text-white/75 hover:text-white'}`}
               >
@@ -88,10 +91,10 @@ const Header = () => {
         </nav>
 
         <div className="hidden items-center gap-1.5 lg:flex">
-          <a href="#contact" className="rounded-full border border-white/25 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white hover:text-navy">
+          <a href={link('#contact')} className="rounded-full border border-white/25 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white hover:text-navy">
             Let&apos;s talk
           </a>
-          <a href="#contact" className="grid h-10 w-10 place-items-center rounded-full bg-action text-white transition hover:rotate-45" aria-label="Book a call">
+          <a href={link('#contact')} className="grid h-10 w-10 place-items-center rounded-full bg-action text-white transition hover:rotate-45" aria-label="Book a call">
             <Arrow />
           </a>
         </div>
@@ -115,7 +118,7 @@ const Header = () => {
           <ul className="flex flex-col">
             {NAV.map((item) => (
               <li key={item.href}>
-                <a href={item.href} onClick={close} className="block rounded-2xl px-4 py-3 text-base font-medium text-white hover:bg-white/5">
+                <a href={link(item.href)} onClick={close} className="block rounded-2xl px-4 py-3 text-base font-medium text-white hover:bg-white/5">
                   {item.label}
                 </a>
               </li>
@@ -126,7 +129,7 @@ const Header = () => {
               </a>
             </li>
             <li className="pt-2">
-              <a href="#contact" onClick={close} className="btn-white w-full">
+              <a href={link('#contact')} onClick={close} className="btn-white w-full">
                 Book a discovery call
               </a>
             </li>
