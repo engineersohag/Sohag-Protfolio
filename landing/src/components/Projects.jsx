@@ -5,6 +5,14 @@ import ProjectScene, { PROJECT_ICONS, sceneKind } from './ProjectScene';
 /** Solid header colours for the project covers, no gradients. */
 const HEADS = ['bg-action', 'bg-navy', 'bg-[#dbe7ff]', 'bg-ink', 'bg-[#1e40af]'];
 
+/** Old /bd links now point to the founder portfolio on its own domain. */
+const portfolioHref = (href) => {
+  const value = String(href || '/#work');
+  if (value === '/bd' || value.startsWith('/bd/')) return `${BRAND.portfolioUrl}${value.replace(/^\/bd\/?/, '')}`;
+  return value;
+};
+const isExternal = (href) => /^https?:/.test(portfolioHref(href));
+
 const KIND_LABEL = {
   handoff: 'Lead handoff',
   reporting: 'Reporting',
@@ -27,7 +35,7 @@ const Projects = ({ projects }) => (
             Production platforms built by {BRAND.founder}: connecting tools, automating operations, and building software around a real workflow.
           </p>
         </div>
-        <a href={BRAND.portfolioPath} className="inline-flex shrink-0 items-center gap-1.5">
+        <a href={`${BRAND.portfolioUrl}projects`} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-1.5">
           <span className="rounded-full border border-action px-5 py-2.5 text-sm font-semibold text-action">All case studies</span>
           <span className="grid h-10 w-10 place-items-center rounded-full bg-action text-white">
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -45,7 +53,7 @@ const Projects = ({ projects }) => (
             const kind = sceneKind(project);
             return (
               <Tilt key={project.slug} className="h-full" max={6}>
-                <a href={project.href} className="group flex h-full flex-col rounded-3xl bg-paper p-3 ring-1 ring-line transition hover:ring-action/40">
+                <a href={portfolioHref(project.href)} target={isExternal(project.href) ? '_blank' : undefined} rel={isExternal(project.href) ? 'noopener noreferrer' : undefined} className="group flex h-full flex-col rounded-3xl bg-paper p-3 ring-1 ring-line transition hover:ring-action/40">
                   <div className={`proj-cover relative h-56 overflow-hidden rounded-2xl ${head}`}>
                     <div className="absolute left-4 right-4 top-3.5 z-[2] flex items-center justify-between">
                       <span className={`flex items-center gap-2 rounded-full py-1 pl-1 pr-3 text-[11px] font-bold ${dark ? 'bg-white/10 text-white ring-1 ring-white/15' : 'bg-white text-navy shadow-sm'}`}>

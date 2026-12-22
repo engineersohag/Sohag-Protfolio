@@ -188,7 +188,7 @@ const Hero = () => {
           </a>
           <span className="inline-flex items-center gap-3 rounded-2xl bg-white/[0.04] py-1.5 pl-1.5 pr-4 text-left ring-1 ring-white/10">
             <img
-              src="/bd/sohag.webp"
+              src="/founder.webp"
               alt=""
               width="36"
               height="36"

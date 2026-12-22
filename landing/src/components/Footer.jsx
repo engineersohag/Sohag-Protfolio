@@ -10,7 +10,7 @@ const COMPANY = [
   { href: '/#process', label: 'How we work' },
   { href: '/#work', label: 'Featured work' },
   { href: '/#about', label: 'About SohagOps' },
-  { href: BRAND.portfolioPath, label: 'Founder portfolio' },
+  { href: BRAND.portfolioUrl, label: 'Founder portfolio', external: true },
   { href: '/#contact', label: 'Contact us' },
 ];
 
@@ -103,7 +103,12 @@ const Footer = () => {
             <ul className="mt-6 space-y-3.5">
               {COMPANY.map((item) => (
                 <li key={item.label}>
-                  <a className="footer-link" href={item.href}>
+                  <a
+                    className="footer-link"
+                    href={item.href}
+                    target={item.external ? '_blank' : undefined}
+                    rel={item.external ? 'noopener noreferrer' : undefined}
+                  >
                     {item.label}
                   </a>
                 </li>

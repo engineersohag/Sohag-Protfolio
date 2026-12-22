@@ -11,7 +11,7 @@ const About = () => {
           <div className="overflow-hidden rounded-3xl bg-navy">
             {photoOk ? (
               <img
-                src="/bd/sohag.webp"
+                src="/founder.webp"
                 alt="Sohag Hosen, founder of SohagOps"
                 width="720"
                 height="720"
@@ -41,7 +41,7 @@ const About = () => {
             <p>Based in Dhaka. Working with marketing agencies in the UK and the USA.</p>
           </div>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href={BRAND.portfolioPath} className="btn-secondary-dark">
+            <a href={BRAND.portfolioUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary-dark">
               Founder portfolio
             </a>
             <a href="#contact" className="btn-primary">
