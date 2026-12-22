@@ -1,6 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Reveal } from './Fx';
+import ServiceScene from './ServiceScene';
+
+const SCENE_INDEX = {
+  'workflow-integration': 0,
+  'business-process-automation': 1,
+  'systems-optimization': 2,
+  'custom-business-solutions': 3,
+};
 
 const ICONS = [
   'M4 7h6v6H4zM14 11h6v6h-6zM10 10h4M7 13v4h7',
@@ -110,17 +118,10 @@ const Services = ({ services }) => {
                 <span className="fan-number">{service.number}</span>
               </span>
 
-              <span className={`mt-6 block rounded-2xl p-4 ${theme.mock}`} aria-hidden="true">
-                {[0.9, 0.65, 0.8].map((w, j) => (
-                  <span key={j} className="mb-2.5 flex items-center gap-2 last:mb-0">
-                    <span className={`h-2.5 w-2.5 rounded-full ${theme.mockLine}`} />
-                    <span className={`h-2 rounded-full opacity-60 ${theme.mockLine}`} style={{ width: `${w * 100}%` }} />
-                  </span>
-                ))}
-              </span>
+              <ServiceScene index={SCENE_INDEX[service.slug] ?? i} light={i % THEMES.length === 2} />
 
-              <span className="mt-auto block pt-6">
-                <span className="block text-2xl font-bold tracking-tight">{service.title}</span>
+              <span className="mt-auto block pt-4">
+                <span className="block text-[22px] font-bold leading-tight tracking-tight">{service.title}</span>
                 <span className="mt-2 flex flex-wrap gap-1.5">
                   {service.items.slice(0, 2).map((item) => (
                     <span key={item.label} className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${theme.chip}`}>

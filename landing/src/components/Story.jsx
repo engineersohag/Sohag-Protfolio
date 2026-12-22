@@ -39,6 +39,20 @@ export const Problems = () => (
   </section>
 );
 
+/* Search, ads, social and performance icons for the agency types. */
+const OFFER_ICONS = [
+  'M10.5 4a6.5 6.5 0 104.1 11.5L20 21M8 10.5l2 2 3.5-3.5',
+  'M12 3a9 9 0 109 9M12 7a5 5 0 105 5M12 11a1 1 0 101 1M13 11l7-7M17 4h3v3',
+  'M4 5h11a2 2 0 012 2v6a2 2 0 01-2 2H9l-4 3v-3H4a1 1 0 01-1-1V6a1 1 0 011-1zM20 9h0a1 1 0 011 1v8l-3-2h-4M7 9h7M7 12h4',
+  'M4 19h16M5 15l4-4 3 3 6-7M15 7h3v3',
+];
+const OFFER_STYLES = [
+  { tile: 'bg-action text-white', icon: 'bg-white text-action', note: 'text-white/75' },
+  { tile: 'bg-navy text-white', icon: 'bg-action text-white', note: 'text-white/65' },
+  { tile: 'bg-white text-navy ring-1 ring-line', icon: 'bg-action/10 text-action', note: 'text-muted' },
+  { tile: 'bg-ink text-white', icon: 'bg-white/10 text-white ring-1 ring-white/15', note: 'text-white/65' },
+];
+
 export const WhoWeHelp = () => (
   <section id="who" className="scroll-mt-24 bg-paper py-16 md:py-24" aria-labelledby="who-title">
     <div className="container-page grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
@@ -61,14 +75,30 @@ export const WhoWeHelp = () => (
         </ul>
       </Reveal>
       <ul className="grid grid-cols-2 gap-4" aria-label="Typical services these agencies offer">
-        {CLIENT_PROFILE.offers.map((offer, i) => (
-          <Reveal as="li" key={offer} delay={i * 0.08}>
-            <div className={`offer-tile ${i % 3 === 0 ? 'bg-action text-white' : i % 3 === 1 ? 'bg-navy text-white' : 'bg-paper text-navy ring-1 ring-line'}`}>
-              <span className="offer-num">{String(i + 1).padStart(2, '0')}</span>
-              {offer}
-            </div>
-          </Reveal>
-        ))}
+        {CLIENT_PROFILE.offers.map((offer, i) => {
+          const style = OFFER_STYLES[i % OFFER_STYLES.length];
+          return (
+            <Reveal as="li" key={offer} delay={i * 0.08}>
+              <div className={`offer-tile ${style.tile}`}>
+                <svg viewBox="0 0 24 24" className="offer-ghost" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d={OFFER_ICONS[i % OFFER_ICONS.length]} />
+                </svg>
+                <span className="flex items-start justify-between">
+                  <span className={`offer-icon ${style.icon}`}>
+                    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d={OFFER_ICONS[i % OFFER_ICONS.length]} />
+                    </svg>
+                  </span>
+                  <span className="offer-num !mb-0">{String(i + 1).padStart(2, '0')}</span>
+                </span>
+                <span className="mt-auto block pt-6 text-lg leading-tight">{offer}</span>
+                {CLIENT_PROFILE.offerNotes?.[i] && (
+                  <span className={`mt-1.5 block text-[13px] font-medium leading-snug ${style.note}`}>{CLIENT_PROFILE.offerNotes[i]}</span>
+                )}
+              </div>
+            </Reveal>
+          );
+        })}
       </ul>
     </div>
   </section>
