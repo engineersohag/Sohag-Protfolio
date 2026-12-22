@@ -779,14 +779,3 @@
 }
 .group:hover .video-play { transform: scale(1.08); box-shadow: 0 0 0 16px rgb(37 99 235 / 0.2); }
 @media (max-width: 640px) { .quote-card { width: 290px; } }
-.example-badge {
-  display: inline-flex;
-  border-radius: 999px;
-  background: #fef3c7;
-  padding: 2px 8px;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #92400e;
-}
