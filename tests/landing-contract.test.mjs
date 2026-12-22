@@ -70,7 +70,9 @@ test('bundled landing content covers the four services and the portfolio link', 
   assert.ok(PROJECTS.length >= 3);
   assert.ok(SKILLS.length >= 4);
   assert.equal(BRAND.email, 'hello@sohagops.com');
-  assert.equal(BRAND.portfolioPath, '/bd/');
+  // The landing site links to the founder portfolio on its own domain, never to /bd.
+  assert.equal(BRAND.portfolioUrl, 'https://sohag.sohagops.com/');
+  assert.ok(PROJECTS.every((project) => !project.href.startsWith('/bd')));
   assert.match(BRAND.positioning, /growing digital marketing agencies/);
   assert.equal(BRAND.tagline, 'Better Systems. Smarter Operations.');
 });
