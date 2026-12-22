@@ -109,6 +109,32 @@ const FlowStage = () => (
   </div>
 );
 
+const BEFORE = ['Leads in spreadsheets', 'Manual client handoff', 'Reports rebuilt monthly'];
+const AFTER = ['Better Systems', 'Smarter Operations', 'CRM and tasks in sync'];
+
+/** A 3D stack of cards: messy "before" on the left, aligned "after" on the right. */
+const BusinessStack = ({ items, title, tone }) => {
+  const after = tone === 'after';
+  return (
+    <div className={`stack3d ${after ? 'stack3d-after' : 'stack3d-before'}`}>
+      <p className="stack3d-label">
+        <span className={`h-1.5 w-1.5 rounded-full ${after ? 'bg-action' : 'bg-white/40'}`} />
+        {title}
+      </p>
+      <div className="stack3d-body">
+        {items.map((item, i) => (
+          <div key={item} className={`stack3d-card ${after ? 'stack3d-card-after' : ''}`} style={{ '--i': i }}>
+            <span className={`grid h-7 w-7 flex-none place-items-center rounded-lg ${after ? 'bg-action text-white' : 'bg-white/10 text-white/50'}`}>
+              <Icon d={after ? 'M5 12l5 5L20 7' : 'M6 6l12 12M18 6L6 18'} className="h-3.5 w-3.5" />
+            </span>
+            <span className={after ? 'font-semibold text-white' : 'text-white/60'}>{item}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
 const fade = (reduce, delay, y = 18) => ({
   initial: reduce ? false : { opacity: 0, y },
   animate: { opacity: 1, y: 0 },
@@ -126,25 +152,11 @@ const Hero = () => {
     <section ref={ref} id="top" className="hero-dark relative overflow-hidden text-white">
       <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
 
-      <motion.div className="glass-card float-y absolute left-6 top-36 hidden w-56 space-y-2 p-3 xl:block" {...fade(reduce, 1)} aria-hidden="true">
-        {[
-          ['Retyping client data', false],
-          ['Automated handoff', true],
-        ].map(([label, on]) => (
-          <div key={label} className={`flex items-center justify-between rounded-xl px-3 py-2.5 text-xs ${on ? 'bg-white/[0.07] text-white' : 'text-white/50'}`}>
-            {label}
-            <span className={`relative h-5 w-9 rounded-full ${on ? 'bg-action' : 'bg-white/15'}`}>
-              <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white ${on ? 'left-[18px]' : 'left-0.5'}`} />
-            </span>
-          </div>
-        ))}
+      <motion.div className="side-stage absolute left-4 top-40 hidden xl:block 2xl:left-10" {...fade(reduce, 0.9)} aria-hidden="true">
+        <BusinessStack items={BEFORE} title="Your business today" tone="before" />
       </motion.div>
-      <motion.div className="glass-card float-y float-y-slow absolute right-6 top-40 hidden w-52 p-4 text-center xl:block" {...fade(reduce, 1.2)} aria-hidden="true">
-        <p className="text-xs font-medium text-white/80">Workflow monitored</p>
-        <span className="mx-auto mt-3 grid h-11 w-11 place-items-center rounded-full bg-action/20 text-white ring-1 ring-action/50">
-          <Icon d="M5 12l5 5L20 7" className="h-5 w-5" />
-        </span>
-        <p className="mt-2 text-[11px] text-white/50">Alerts before the client notices</p>
+      <motion.div className="side-stage absolute right-4 top-40 hidden xl:block 2xl:right-10" {...fade(reduce, 1.1)} aria-hidden="true">
+        <BusinessStack items={AFTER} title="With SohagOps" tone="after" />
       </motion.div>
 
       <div className="container-page relative pb-10 pt-36 text-center md:pt-44">
