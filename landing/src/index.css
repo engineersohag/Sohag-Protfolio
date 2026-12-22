@@ -568,3 +568,85 @@
 @media (prefers-reduced-motion: reduce) {
   .proj-move, .proj-draw, .proj-grow, .proj-tick, .proj-stamp, .proj-spin svg, .proj-bar { animation: none; stroke-dashoffset: 0; }
 }
+
+/* ---------- Contact ---------- */
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  border-radius: 18px;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  background: rgb(255 255 255 / 0.04);
+  padding: 0.85rem 1rem;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+.contact-card:hover { border-color: rgb(96 165 250 / 0.6); background: rgb(37 99 235 / 0.12); transform: translateX(4px); }
+.contact-card-icon {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  width: 44px;
+  flex: none;
+  border-radius: 14px;
+  color: #fff;
+}
+.contact-card-icon svg { height: 20px; width: 20px; }
+.field-wrap {
+  position: relative;
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  border-radius: 14px;
+  border: 1.5px solid var(--color-line);
+  background: #f8fafc;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.field-wrap:hover { border-color: #cbd5e1; }
+.field-wrap:focus-within {
+  border-color: var(--color-action);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgb(37 99 235 / 0.12);
+}
+.field-wrap-error { border-color: #ef4444; background: #fef2f2; }
+.field-wrap-area { align-items: flex-start; }
+.field-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  padding-left: 0.95rem;
+  color: #94a3b8;
+  transition: color 0.2s;
+}
+.field-wrap-area .field-icon { padding-top: 0.9rem; }
+.field-wrap:focus-within .field-icon { color: var(--color-action); }
+.field-input {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  padding: 0.85rem 1rem 0.85rem 0.7rem;
+  font-size: 15px;
+  color: var(--color-navy);
+  outline: none;
+}
+.field-input::placeholder { color: #94a3b8; }
+.field-select { appearance: none; padding-right: 2.5rem; cursor: pointer; }
+.field-select option { color: var(--color-navy); }
+.contact-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 999px;
+  background: var(--color-action);
+  padding: 0.95rem 1.6rem;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  box-shadow: 0 14px 30px -12px rgb(37 99 235 / 0.7);
+  transition: background 0.2s, transform 0.2s;
+}
+.contact-submit:hover:not(:disabled) { background: var(--color-action-dark); transform: translateY(-2px); }
+.contact-submit:hover:not(:disabled) svg { transform: translate(2px, -2px); }
+.contact-submit svg { transition: transform 0.2s; }
+.contact-submit:disabled { opacity: 0.75; cursor: wait; }
+.field-input.field-empty { color: #94a3b8; }
