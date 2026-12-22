@@ -5,7 +5,7 @@ const About = () => {
   const [photoOk, setPhotoOk] = useState(true);
 
   return (
-    <section id="about" className="scroll-mt-20 py-20 md:py-28" aria-labelledby="about-title">
+    <section id="about" className="scroll-mt-24 bg-white py-20 md:py-28" aria-labelledby="about-title">
       <div className="container-page grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr]">
         <div className="mx-auto w-full max-w-sm">
           <div className="overflow-hidden rounded-3xl bg-navy">
