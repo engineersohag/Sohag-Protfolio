@@ -52,6 +52,12 @@ export const CLIENT_PROFILE = {
     'Decisions made by a founder, CEO, COO, or head of operations',
   ],
   offers: ['SEO & Search', 'PPC / Paid Ads', 'Social Media', 'Performance Marketing'],
+  offerNotes: [
+    'Audits, content and ranking reports',
+    'Google & Meta campaigns, budgets and leads',
+    'Content calendars, approvals and posting',
+    'Tracking, attribution and client dashboards',
+  ],
 };
 
 export const SERVICES = [

@@ -185,7 +185,7 @@
 
 /* ---------- Services fan carousel ---------- */
 .fan-stage {
-  height: 460px;
+  height: 500px;
   perspective: 1500px;
   transform-style: preserve-3d;
   touch-action: pan-y;
@@ -212,7 +212,7 @@
   left: 50%;
   top: 10px;
   width: min(330px, 78vw);
-  height: 430px;
+  height: 470px;
   margin-left: calc(min(330px, 78vw) / -2);
   display: flex;
   flex-direction: column;
@@ -389,7 +389,7 @@
 .wa-fab:hover .wa-tip, .wa-fab:focus-visible .wa-tip { opacity: 1; translate: 0 0; }
 
 @media (max-width: 767px) {
-  .fan-stage { height: 440px; }
+  .fan-stage { height: 490px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -493,4 +493,42 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .footer-dots-blue { animation: none; }
+}
+
+/* ---------- Service scenes ---------- */
+.scene-flow {
+  stroke-dasharray: 5 6;
+  animation: scene-flow 1.4s linear infinite;
+}
+@keyframes scene-flow { to { stroke-dashoffset: -22; } }
+.scene-pulse { animation: scene-pulse 1.6s ease-in-out infinite; }
+@keyframes scene-pulse { 50% { opacity: 0.3; } }
+
+/* ---------- Who we help tiles ---------- */
+.offer-tile {
+  position: relative;
+  overflow: hidden;
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+}
+.offer-icon {
+  display: grid;
+  place-items: center;
+  height: 48px;
+  width: 48px;
+  border-radius: 14px;
+}
+.offer-ghost {
+  position: absolute;
+  right: -14px;
+  bottom: -14px;
+  height: 96px;
+  width: 96px;
+  opacity: 0.07;
+  transition: transform 0.4s;
+}
+.offer-tile:hover .offer-ghost { transform: rotate(-8deg) scale(1.08); }
+@media (prefers-reduced-motion: reduce) {
+  .scene-flow, .scene-pulse { animation: none; }
 }
