@@ -3,13 +3,34 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Reveal } from './Fx';
 
 const ICONS = [
-  <path key="a" d="M4 7h6v6H4zM14 11h6v6h-6zM10 10h4M7 13v4h7" />,
-  <path key="b" d="M12 3v3M12 18v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M3 12h3M18 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1M12 8a4 4 0 100 8 4 4 0 000-8z" />,
-  <path key="c" d="M4 19h16M6 16l4-5 3 3 5-7M18 7h-3M18 7v3" />,
-  <path key="d" d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" />,
+  'M4 7h6v6H4zM14 11h6v6h-6zM10 10h4M7 13v4h7',
+  'M12 3v3M12 18v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M3 12h3M18 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1M12 8a4 4 0 100 8 4 4 0 000-8z',
+  'M4 19h16M6 16l4-5 3 3 5-7M18 7h-3M18 7v3',
+  'M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14',
 ];
 
-/** 3D coverflow: the active service faces forward, neighbours turn away. */
+/** Solid card themes, no gradients. */
+const THEMES = [
+  { card: 'bg-action text-white', chip: 'bg-white/15 text-white', mock: 'bg-white/15', mockLine: 'bg-white/40' },
+  { card: 'bg-navy text-white', chip: 'bg-white/10 text-white', mock: 'bg-white/10', mockLine: 'bg-action' },
+  { card: 'bg-white text-navy ring-1 ring-line', chip: 'bg-paper text-navy', mock: 'bg-paper', mockLine: 'bg-action' },
+  { card: 'bg-ink text-white', chip: 'bg-white/10 text-white', mock: 'bg-white/[0.07]', mockLine: 'bg-white/60' },
+];
+
+const Arrow = ({ d = 'M7 17L17 7M9 7h8v8', className = 'h-4 w-4' }) => (
+  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+    <path d={d} />
+  </svg>
+);
+
+const position = (offset) => {
+  const abs = Math.abs(offset);
+  if (abs === 0) return { x: '0%', rotateY: 0, z: 0, scale: 1, opacity: 1 };
+  if (abs === 1) return { x: `${offset * 62}%`, rotateY: offset * -28, z: -140, scale: 0.86, opacity: 1 };
+  return { x: `${Math.sign(offset) * 108}%`, rotateY: offset * -18, z: -280, scale: 0.72, opacity: 0.85 };
+};
+
+/** 3D fanned card carousel with an oversized word behind it. */
 const Services = ({ services }) => {
   const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
@@ -21,92 +42,103 @@ const Services = ({ services }) => {
 
   useEffect(() => {
     if (reduce || paused || count < 2) return undefined;
-    const id = setInterval(() => setActive((a) => (a + 1) % count), 5500);
+    const id = setInterval(() => setActive((a) => (a + 1) % count), 4500);
     return () => clearInterval(id);
   }, [reduce, paused, count]);
 
   const current = services[active] || services[0];
 
   return (
-    <section id="services" className="relative scroll-mt-20 overflow-hidden bg-white py-20 md:py-28" aria-labelledby="services-title">
-      <div className="pointer-events-none absolute -right-40 top-10 h-96 w-96 rounded-full bg-action/10 blur-3xl" aria-hidden="true" />
-      <div className="container-page relative">
-        <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div>
-            <p className="kicker">Services</p>
-            <h2 id="services-title" className="section-title mt-4 max-w-2xl">
-              Four ways to make your business systems work together.
-            </h2>
-          </div>
-          <p className="max-w-sm text-sm leading-relaxed text-muted">
-            Pick the problem that hurts most. Every engagement starts small, keeps your existing tools, and is built to be handed over.
-          </p>
+    <section id="services" className="relative scroll-mt-24 overflow-hidden bg-white py-20 md:py-28" aria-labelledby="services-title">
+      <div className="container-page">
+        <Reveal className="text-center">
+          <p className="kicker-slash">Services</p>
+          <h2 id="services-title" className="display-title mx-auto mt-4 max-w-5xl">
+            We build the <span className="text-action">systems</span> your agency <span className="text-action">runs on</span>
+          </h2>
         </Reveal>
+      </div>
 
-        <div
-          className="coverflow mt-14"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-          onPointerDown={(e) => {
-            startX.current = e.clientX;
-          }}
-          onPointerUp={(e) => {
-            if (startX.current === null) return;
-            const dx = e.clientX - startX.current;
-            if (Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1));
-            startX.current = null;
-          }}
-          role="region"
-          aria-roledescription="carousel"
-          aria-label="Services"
-          onKeyDown={(e) => {
-            if (e.key === 'ArrowRight') go(active + 1);
-            if (e.key === 'ArrowLeft') go(active - 1);
-          }}
-        >
-          {services.map((service, i) => {
-            let offset = i - active;
-            if (offset > count / 2) offset -= count;
-            if (offset < -count / 2) offset += count;
-            const abs = Math.abs(offset);
-            return (
-              <motion.button
-                type="button"
-                key={service.slug}
-                className={`cover-card ${offset === 0 ? 'cover-card-active' : ''}`}
-                onClick={() => go(i)}
-                aria-label={`${service.title}${offset === 0 ? ' (selected)' : ''}`}
-                aria-current={offset === 0}
-                animate={{
-                  x: `${offset * 62}%`,
-                  rotateY: offset * -38,
-                  z: -abs * 160,
-                  scale: offset === 0 ? 1 : 0.86,
-                  opacity: abs > 1.5 ? 0 : 1 - abs * 0.35,
-                }}
-                transition={{ type: 'spring', stiffness: 120, damping: 20 }}
-                style={{ zIndex: 10 - abs }}
-              >
-                <span className="flex items-center justify-between">
-                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/10 ring-1 ring-white/20">
-                    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      {ICONS[i % ICONS.length]}
-                    </svg>
-                  </span>
-                  <span className="text-5xl font-semibold text-white/15">{service.number}</span>
+      <div className="relative mt-14">
+        <p className="fan-word" aria-hidden="true">
+          SOHAGOPS
+        </p>
+      <div
+        className="fan-stage relative z-[1]"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onPointerDown={(e) => {
+          startX.current = e.clientX;
+        }}
+        onPointerUp={(e) => {
+          if (startX.current === null) return;
+          const dx = e.clientX - startX.current;
+          if (Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1));
+          startX.current = null;
+        }}
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Services"
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowRight') go(active + 1);
+          if (e.key === 'ArrowLeft') go(active - 1);
+        }}
+      >
+        {services.map((service, i) => {
+          let offset = i - active;
+          if (offset > count / 2) offset -= count;
+          if (offset < -count / 2) offset += count;
+          const theme = THEMES[i % THEMES.length];
+          return (
+            <motion.button
+              type="button"
+              key={service.slug}
+              className={`fan-card ${theme.card}`}
+              onClick={() => go(i)}
+              aria-label={`${service.title}${offset === 0 ? ' (selected)' : ''}`}
+              aria-current={offset === 0}
+              animate={position(offset)}
+              transition={{ type: 'spring', stiffness: 110, damping: 20 }}
+              style={{ zIndex: 10 - Math.abs(offset) }}
+            >
+              <span className="flex items-start justify-between">
+                <span className={`grid h-11 w-11 place-items-center rounded-xl ${theme.chip}`}>
+                  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d={ICONS[i % ICONS.length]} />
+                  </svg>
                 </span>
-                <span className="mt-8 block text-2xl font-semibold tracking-tight">{service.title}</span>
-                <span className="mt-3 block text-sm leading-relaxed text-white/75">{service.summary}</span>
-              </motion.button>
-            );
-          })}
-        </div>
+                <span className="fan-number">{service.number}</span>
+              </span>
 
-        <div className="mt-6 flex items-center justify-center gap-3">
-          <button type="button" onClick={() => go(active - 1)} className="grid h-11 w-11 place-items-center rounded-full border border-navy/15 bg-white text-navy transition hover:border-navy/40" aria-label="Previous service">
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <path d="M15 6l-6 6 6 6" />
-            </svg>
+              <span className={`mt-6 block rounded-2xl p-4 ${theme.mock}`} aria-hidden="true">
+                {[0.9, 0.65, 0.8].map((w, j) => (
+                  <span key={j} className="mb-2.5 flex items-center gap-2 last:mb-0">
+                    <span className={`h-2.5 w-2.5 rounded-full ${theme.mockLine}`} />
+                    <span className={`h-2 rounded-full opacity-60 ${theme.mockLine}`} style={{ width: `${w * 100}%` }} />
+                  </span>
+                ))}
+              </span>
+
+              <span className="mt-auto block pt-6">
+                <span className="block text-2xl font-bold tracking-tight">{service.title}</span>
+                <span className="mt-2 flex flex-wrap gap-1.5">
+                  {service.items.slice(0, 2).map((item) => (
+                    <span key={item.label} className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${theme.chip}`}>
+                      {item.label}
+                    </span>
+                  ))}
+                </span>
+              </span>
+            </motion.button>
+          );
+        })}
+      </div>
+      </div>
+
+      <div className="container-page">
+        <div className="mt-8 flex items-center justify-center gap-3">
+          <button type="button" onClick={() => go(active - 1)} className="circle-btn" aria-label="Previous service">
+            <Arrow d="M15 6l-6 6 6 6" />
           </button>
           <div className="flex gap-2">
             {services.map((s, i) => (
@@ -119,14 +151,12 @@ const Services = ({ services }) => {
               />
             ))}
           </div>
-          <button type="button" onClick={() => go(active + 1)} className="grid h-11 w-11 place-items-center rounded-full border border-navy/15 bg-white text-navy transition hover:border-navy/40" aria-label="Next service">
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <path d="M9 6l6 6-6 6" />
-            </svg>
+          <button type="button" onClick={() => go(active + 1)} className="circle-btn" aria-label="Next service">
+            <Arrow d="M9 6l6 6-6 6" />
           </button>
         </div>
 
-        <div className="mx-auto mt-10 max-w-3xl" aria-live="polite">
+        <div className="mx-auto mt-12 max-w-4xl" aria-live="polite">
           <AnimatePresence mode="wait">
             {current && (
               <motion.div
@@ -135,28 +165,30 @@ const Services = ({ services }) => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={reduce ? undefined : { opacity: 0, y: -10 }}
                 transition={{ duration: 0.35 }}
-                className="card p-6 md:p-8"
+                className="grid gap-8 rounded-3xl bg-paper p-6 ring-1 ring-line md:grid-cols-[0.9fr_1.1fr] md:p-8"
               >
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">What {current.title} covers</p>
-                <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                <div>
+                  <p className="text-sm font-semibold text-action">{current.number}</p>
+                  <h3 className="mt-2 text-2xl font-bold tracking-tight text-navy">{current.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted">{current.summary}</p>
+                  <a href="#contact" className="mt-6 inline-flex items-center gap-1.5">
+                    <span className="rounded-full border border-action px-4 py-2 text-sm font-semibold text-action">Start with this</span>
+                    <span className="grid h-9 w-9 place-items-center rounded-full bg-action text-white">
+                      <Arrow />
+                    </span>
+                  </a>
+                </div>
+                <ul className="grid content-start gap-2.5">
                   {current.items.map((item) => (
-                    <li key={item.label} className="flex items-start gap-3 rounded-xl bg-paper px-4 py-3 text-sm text-navy ring-1 ring-line">
-                      <svg viewBox="0 0 24 24" className="mt-0.5 h-4 w-4 flex-none text-signal" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
-                        <path d="M5 12l5 5L20 7" />
-                      </svg>
+                    <li key={item.label} className="flex items-center gap-3 rounded-xl bg-white px-4 py-3 text-sm text-navy ring-1 ring-line">
+                      <span className="grid h-6 w-6 flex-none place-items-center rounded-full bg-action text-white">
+                        <Arrow d="M5 12l5 5L20 7" className="h-3.5 w-3.5" />
+                      </span>
                       <span className="flex-1">{item.label}</span>
-                      {item.future && (
-                        <span className="flex-none rounded-full bg-white px-2 py-0.5 text-[11px] font-medium text-muted ring-1 ring-line">Future</span>
-                      )}
+                      {item.future && <span className="rounded-full bg-paper px-2 py-0.5 text-[11px] font-medium text-muted ring-1 ring-line">Future</span>}
                     </li>
                   ))}
                 </ul>
-                <a href="#contact" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-action hover:gap-3 transition-all">
-                  Talk about {current.title.toLowerCase()}
-                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
-                </a>
               </motion.div>
             )}
           </AnimatePresence>
