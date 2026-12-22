@@ -298,10 +298,100 @@
   70%, 100% { box-shadow: 0 0 0 8px rgb(37 99 235 / 0); }
 }
 
+/* ---------- Hero 3D before / after stacks ---------- */
+.side-stage { perspective: 900px; }
+.stack3d {
+  width: 15rem;
+  transform-style: preserve-3d;
+  animation: stack-sway 9s ease-in-out infinite;
+}
+.stack3d-before { transform: rotateY(28deg) rotateX(14deg); }
+.stack3d-after { transform: rotateY(-28deg) rotateX(14deg); animation-delay: -4.5s; }
+@keyframes stack-sway {
+  50% { translate: 0 -10px; }
+}
+.stack3d-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.65);
+}
+.stack3d-body { position: relative; transform-style: preserve-3d; }
+.stack3d-card {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+  border-radius: 0.9rem;
+  padding: 0.7rem 0.8rem;
+  font-size: 0.78rem;
+  background: rgb(255 255 255 / 0.05);
+  border: 1px dashed rgb(255 255 255 / 0.18);
+  box-shadow: 0 18px 30px -18px rgb(0 0 0 / 0.9);
+  transform: translateZ(calc(var(--i) * 22px)) translateX(calc(var(--i) * 10px)) rotate(calc((var(--i) - 1) * -4deg));
+}
+.stack3d-card-after {
+  background: var(--color-navy);
+  border: 1px solid rgb(37 99 235 / 0.55);
+  transform: translateZ(calc(var(--i) * 22px));
+}
+.stack3d-after .stack3d-card-after:first-child { background: var(--color-action); border-color: var(--color-action); }
+
+/* ---------- WhatsApp button ---------- */
+.wa-fab {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 60;
+  display: grid;
+  height: 3.5rem;
+  width: 3.5rem;
+  place-items: center;
+  border-radius: 9999px;
+  color: #fff;
+  background: #25d366;
+  box-shadow: 0 12px 28px -10px rgb(0 0 0 / 0.55);
+  transition: transform 0.2s;
+}
+.wa-fab:hover { transform: scale(1.08); }
+.wa-fab::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  animation: wa-ping 2.6s ease-out infinite;
+}
+@keyframes wa-ping {
+  0% { box-shadow: 0 0 0 0 rgb(37 211 102 / 0.55); }
+  80%, 100% { box-shadow: 0 0 0 14px rgb(37 211 102 / 0); }
+}
+.wa-tip {
+  position: absolute;
+  right: calc(100% + 0.6rem);
+  white-space: nowrap;
+  border-radius: 9999px;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  background: #fff;
+  box-shadow: 0 8px 20px -10px rgb(0 0 0 / 0.5);
+  opacity: 0;
+  translate: 6px 0;
+  transition: opacity 0.2s, translate 0.2s;
+  pointer-events: none;
+}
+.wa-fab:hover .wa-tip, .wa-fab:focus-visible .wa-tip { opacity: 1; translate: 0 0; }
+
 @media (max-width: 767px) {
   .fan-stage { height: 440px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wire-beam, .marquee-track, .float-y { animation: none !important; }
+  .wire-beam, .marquee-track, .float-y, .stack3d, .wa-fab::after { animation: none !important; }
 }
