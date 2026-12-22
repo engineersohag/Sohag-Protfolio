@@ -46,10 +46,6 @@ writeFileSync(
     <loc>https://sohagops.com/sitemap-landing.xml</loc>
     <lastmod>${today}</lastmod>
   </sitemap>
-  <sitemap>
-    <loc>https://sohagops.com/bd/sitemap.xml</loc>
-    <lastmod>${today}</lastmod>
-  </sitemap>
 </sitemapindex>
 `,
 );
