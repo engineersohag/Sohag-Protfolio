@@ -1,5 +1,5 @@
 import { Children, useCallback, useEffect, useRef, useState } from 'react';
-import { motion, useInView, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
+import { motion, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 
 /** Fades and lifts its children into view once. */
 export const Reveal = ({ children, delay = 0, y = 28, className = '', as = 'div' }) => {
@@ -304,4 +304,38 @@ export const NodeField = ({ className = '' }) => {
     };
   }, []);
   return <canvas ref={canvas} className={className} aria-hidden="true" />;
+};
+
+const Word = ({ children, progress, range }) => {
+  const opacity = useTransform(progress, range, [0.18, 1]);
+  return (
+    <motion.span style={{ opacity }} className="mr-[0.25em] inline-block">
+      {children}
+    </motion.span>
+  );
+};
+
+/** Heading whose words fill in from faint to solid as it scrolls through view. */
+export const ScrollText = ({ text, className = '', as = 'h2', id }) => {
+  const ref = useRef(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 85%', 'end 45%'] });
+  const words = text.split(' ');
+  const Tag = as;
+  if (reduce) {
+    return (
+      <Tag id={id} className={className}>
+        {text}
+      </Tag>
+    );
+  }
+  return (
+    <Tag ref={ref} id={id} className={className} aria-label={text}>
+      {words.map((word, i) => (
+        <Word key={`${word}-${i}`} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]}>
+          <span aria-hidden="true">{word}</span>
+        </Word>
+      ))}
+    </Tag>
+  );
 };
