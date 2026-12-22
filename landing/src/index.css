@@ -650,3 +650,81 @@
 .contact-submit svg { transition: transform 0.2s; }
 .contact-submit:disabled { opacity: 0.75; cursor: wait; }
 .field-input.field-empty { color: #94a3b8; }
+
+/* ---------- Products ---------- */
+.product-card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid rgb(255 255 255 / 0.09);
+  background: #0c1529;
+  transition: transform 0.35s, border-color 0.35s, box-shadow 0.35s;
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  border-color: rgb(96 165 250 / 0.55);
+  box-shadow: 0 30px 60px -30px rgb(37 99 235 / 0.55);
+}
+.product-shot { margin: 10px 10px 0; overflow: hidden; border-radius: 16px; background: #fff; }
+.product-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #eef2f7;
+  padding: 8px 12px;
+}
+.product-url {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 5px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  border-radius: 999px;
+  background: #fff;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #55657e;
+}
+.product-img-wrap { position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
+.product-img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.product-card:hover .product-img { transform: scale(1.06); }
+.product-live {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  background: rgb(7 13 26 / 0.82);
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  backdrop-filter: blur(4px);
+}
+.product-live-dot { position: relative; height: 7px; width: 7px; border-radius: 999px; background: #22c55e; }
+.product-live-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #22c55e;
+  animation: live-ping 1.6s ease-out infinite;
+}
+@keyframes live-ping { to { transform: scale(2.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .product-live-dot::after { animation: none; }
+}

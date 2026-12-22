@@ -6,6 +6,7 @@ import Footer from './components/Footer';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import LegalPage from './components/LegalPage';
+import Products from './components/Products';
 import Projects from './components/Projects';
 import Services from './components/Services';
 import { Problems, Process, Tools, WhoWeHelp } from './components/Story';
@@ -27,6 +28,7 @@ function Home() {
         <Process />
         <Tools />
         <Projects projects={projects} />
+        <Products />
         <Expertise skills={skills} />
         <About />
         <Contact services={services} />

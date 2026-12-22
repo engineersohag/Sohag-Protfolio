@@ -23,6 +23,7 @@ export const NAV = [
   { href: '#process', label: 'Process' },
   { href: '#work', label: 'Work' },
   { href: '#about', label: 'About' },
+  { href: '#products', label: 'Products' },
 ];
 
 export const PROBLEMS = [
@@ -218,4 +219,118 @@ export const ROLES = [
   'COO',
   'Head of Operations',
   'Other',
+];
+
+/**
+ * Live products built by SohagOps. Images are real screenshots of each live
+ * site, stored in landing/public/products.
+ */
+export const PRODUCT_FILTERS = [
+  { id: 'all', label: 'All products' },
+  { id: 'commerce', label: 'E-commerce & marketplaces' },
+  { id: 'saas', label: 'SaaS & FinTech' },
+  { id: 'education', label: 'Education' },
+  { id: 'social', label: 'Social & community' },
+];
+
+export const PRODUCTS = [
+  {
+    slug: 'as-above-funding',
+    name: 'As Above Funding',
+    category: 'FinTech · Trading',
+    group: 'saas',
+    icon: 'chart',
+    url: 'https://asabovefunding.com/',
+    image: '/products/as-above-funding.webp',
+    summary: 'Futures trading challenges and funded accounts, with KYC, payments, payouts and an AI trade assistant in one platform.',
+    tags: ['KYC & payments', 'Trading APIs', 'AI assistant'],
+  },
+  {
+    slug: 'floworaa',
+    name: 'Floworaa',
+    category: 'SaaS · Social automation',
+    group: 'saas',
+    icon: 'calendar',
+    url: 'https://floworaa.com/',
+    image: '/products/floworaa.webp',
+    summary: 'Schedule posts for Facebook, Instagram, LinkedIn, TikTok and X, and they publish automatically on the chosen date.',
+    tags: ['Post scheduling', 'Auto-publishing', 'AI captions'],
+  },
+  {
+    slug: 'srncon',
+    name: 'SRNCON',
+    category: 'Social commerce',
+    group: 'social',
+    icon: 'users',
+    url: 'https://srncon.com/',
+    image: '/products/srncon.webp',
+    summary: 'A social network and multi-vendor marketplace where engagement earns reward points that convert to USD.',
+    tags: ['Social feed', 'Multi-vendor shop', 'Rewards & payouts'],
+  },
+  {
+    slug: 'multi-skills-global',
+    name: 'Multi Skills Global',
+    category: 'Marketplace · Visa & travel',
+    group: 'commerce',
+    icon: 'globe',
+    url: 'https://multiskillsglobal.com/',
+    image: '/products/multi-skills-global.webp',
+    summary: 'Multi-vendor marketplace selling visa and travel services, with visa scoring, file tracking and partner dashboards.',
+    tags: ['Multi-vendor', 'Visa scoring', 'File tracking'],
+  },
+  {
+    slug: 'arozen',
+    name: 'Arozen',
+    category: 'EdTech · Course platform',
+    group: 'education',
+    icon: 'play',
+    url: 'https://arozen.app/',
+    image: '/products/arozen.webp',
+    summary: 'Online course platform that sells live and recorded courses, with structured modules, practice and progress tracking.',
+    tags: ['Live classes', 'Recorded courses', 'Progress tracking'],
+  },
+  {
+    slug: 'hi-tech-it-institute',
+    name: 'Hi-Tech IT Institute',
+    category: 'Education · Institute',
+    group: 'education',
+    icon: 'cap',
+    url: 'https://hi-techit.institute/',
+    image: '/products/hi-tech-it-institute.webp',
+    summary: 'Course catalogue, online admission, certificate verification and separate student and staff portals for an IT institute.',
+    tags: ['Admissions', 'Certificate check', 'Student portal'],
+  },
+  {
+    slug: 'athleterated',
+    name: 'AthleteRated',
+    category: 'Sports · Social network',
+    group: 'social',
+    icon: 'trophy',
+    url: 'https://www.athleterated.com/',
+    image: '/products/athleterated.webp',
+    summary: 'Sports network for athletes, coaches and teams, with articles, events, clips, real-time chat and paid subscriptions.',
+    tags: ['Web & Android', 'Real-time chat', 'Subscriptions'],
+  },
+  {
+    slug: 'nibooy',
+    name: 'Nibooy',
+    category: 'E-commerce',
+    group: 'commerce',
+    icon: 'bag',
+    url: 'https://nibooy.com/',
+    image: '/products/nibooy.webp',
+    summary: 'Online store for electronics, fashion, beauty and sports, with categories, hot deals and order tracking.',
+    tags: ['Online store', 'Hot deals', 'Order tracking'],
+  },
+  {
+    slug: 'shan',
+    name: 'Shan',
+    category: 'Multi-vendor e-commerce',
+    group: 'commerce',
+    icon: 'store',
+    url: 'https://shan.com.bd/',
+    image: '/products/shan.webp',
+    summary: 'Multi-vendor e-commerce platform for SHAN, a Bangladeshi leather goods and footwear brand.',
+    tags: ['Multi-vendor', 'Leather & footwear', 'Bangladesh'],
+  },
 ];
