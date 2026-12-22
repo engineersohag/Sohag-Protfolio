@@ -9,6 +9,7 @@ import LegalPage from './components/LegalPage';
 import Products from './components/Products';
 import Projects from './components/Projects';
 import Services from './components/Services';
+import Testimonials from './components/Testimonials';
 import { Problems, Process, Tools, WhoWeHelp } from './components/Story';
 import { PROJECTS, SERVICES, SKILLS } from './content';
 import { normalizeProject, normalizeService, normalizeSkill } from './contract';
@@ -29,6 +30,7 @@ function Home() {
         <Tools />
         <Projects projects={projects} />
         <Products />
+        <Testimonials />
         <Expertise skills={skills} />
         <About />
         <Contact services={services} />

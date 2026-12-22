@@ -334,3 +334,132 @@ export const PRODUCTS = [
     tags: ['Multi-vendor', 'Leather & footwear', 'Bangladesh'],
   },
 ];
+
+/** Extra detail shown in the product popup, keyed by product slug. */
+export const PRODUCT_DETAILS = {
+  'as-above-funding': {
+    gallery: ['/products/as-above-funding.webp', '/products/as-above-funding-2.webp'],
+    overview:
+      'A trading evaluation and funded-account platform. Traders buy a challenge, get an account on a supported trading platform, and their trading data syncs back into one application that handles progression to funded status and payout requests.',
+    features: [
+      'Challenge purchase and automatic trading-account provisioning',
+      'Rithmic, WealthCharts and Volumetrica Trading integrations',
+      'AI-assisted trade review and AIVA, the in-app AI chatbot',
+      'Sumsub identity verification and KYC',
+      'Kingpay with NMI for payments; Rise and Plaid for payouts',
+      'AWS, Docker and S3, deployed automatically with GitHub Actions',
+    ],
+    stack: ['Laravel', 'React.js', 'MySQL', 'AWS', 'Docker', 'GitHub Actions'],
+  },
+  floworaa: {
+    gallery: ['/products/floworaa.webp', '/products/floworaa-2.webp'],
+    overview:
+      'A social media automation platform. Teams connect their accounts, write or generate posts, and schedule them on a calendar; each post publishes automatically on its date across every connected network.',
+    features: [
+      'Multi-platform publishing to Facebook, Instagram, LinkedIn, TikTok and X',
+      'Content calendar for planning and scheduling posts',
+      'AI caption and hashtag generator',
+      'Automation workflows for repetitive tasks',
+      'Media library, approval workflow and team collaboration',
+      'Analytics dashboard for reach, engagement and growth',
+    ],
+    stack: [],
+  },
+  srncon: {
+    gallery: ['/products/srncon.webp', '/products/srncon-2.webp'],
+    overview:
+      'A social network and international multi-vendor marketplace in one. Members post, follow and read articles, earn reward points for genuine engagement, and convert those points to USD, while sellers run their own stores.',
+    features: [
+      'Social feed with profiles, posts, likes, comments and shares',
+      'Reward points for engagement, convertible to USD with a withdrawal workflow',
+      'Long-form articles alongside the social stream',
+      'Multi-vendor stores with cart and checkout',
+      'International selling with multi-currency pricing',
+    ],
+    stack: [],
+  },
+  'multi-skills-global': {
+    gallery: ['/products/multi-skills-global.webp', '/products/multi-skills-global-2.webp'],
+    overview:
+      'A multi-vendor marketplace for visa and travel services. Partners and consultants list services; applicants score their visa readiness, buy services and track their file from one account.',
+    features: [
+      'Partner, consultant and candidate accounts with their own dashboards',
+      'Visa scoring and eligibility check before applying',
+      'Application and file tracking through each stage',
+      'SMS notifications at key milestones',
+      'Admin controls for colours, menus, footer and page content without code changes',
+    ],
+    stack: ['PHP', 'Laravel', 'MySQL', 'JavaScript', 'SMS gateway'],
+  },
+  arozen: {
+    gallery: ['/products/arozen.webp', '/products/arozen-2.webp'],
+    overview:
+      'An online learning platform that sells live and recorded courses in Bangla, built around a structured learning loop so students keep going after they start.',
+    features: [
+      'Course catalogue with beginner and intermediate filters',
+      'Live classes and workshops alongside recorded courses',
+      'Modules, practice tasks and progress tracking',
+      'Student login and enrolment',
+      'Live counters for active learners and completed courses',
+    ],
+    stack: [],
+  },
+  'hi-tech-it-institute': {
+    gallery: ['/products/hi-tech-it-institute.webp', '/products/hi-tech-it-institute-2.webp', '/products/hi-tech-it-institute-3.webp'],
+    overview:
+      'The website and platform for a practical IT training institute in Lakshmipur, replacing phone calls, paper forms and spreadsheets for admissions and certificate requests.',
+    features: [
+      'Course catalogue with duration, class count, fees, filters and search',
+      'Online admission form for a chosen course and batch',
+      'Certificate and result verification',
+      'Upcoming batch schedule with seat counts',
+      'Separate student portal and admin / staff login',
+    ],
+    stack: ['PHP', 'Laravel', 'MySQL', 'Bangla UI'],
+  },
+  athleterated: {
+    gallery: ['/products/athleterated.webp', '/products/athleterated-2.webp'],
+    overview:
+      'A sports network connecting athletes, coaches, teams and organisations on web and Android, with paid subscriptions. Built and maintained with a four-developer team.',
+    features: [
+      'Articles, scouting reports, events, clips and athlete profiles',
+      'Real-time chat and social feed',
+      'Role-based access for athletes, coaches, teams and organisations',
+      'Team rosters, leagues, events and game scoring',
+      'Badges, certifications and Stripe subscriptions',
+    ],
+    stack: ['PHP', 'Laravel', 'MySQL', 'REST APIs', 'Firebase', 'Stripe'],
+  },
+  nibooy: {
+    gallery: ['/products/nibooy.webp', '/products/nibooy-2.webp'],
+    overview:
+      'An online store selling electronics, fashion, beauty and sports products in Bangladesh, with deals, a product search and customer order tracking.',
+    features: [
+      'Category browsing for beauty, electronics, fashion and sports',
+      'Hot deals with discount badges',
+      'Product search',
+      'Customer login, cart and "My Orders" tracking',
+      'Messenger and WhatsApp support buttons',
+    ],
+    stack: [],
+  },
+  shan: {
+    gallery: ['/products/shan.webp'],
+    overview: 'A multi-vendor e-commerce platform for SHAN, a Bangladeshi leather goods and footwear brand.',
+    features: ['Multi-vendor e-commerce', 'Brand storefront for leather goods and footwear', 'Customer contact page'],
+    stack: [],
+  },
+};
+
+/**
+ * Client testimonials. Add only real client words, with their permission.
+ * { name, role, company, quote, rating (1-5), photo (optional URL), product (optional) }
+ * The testimonials section stays hidden while both lists are empty.
+ */
+export const TESTIMONIALS = [];
+
+/**
+ * Video feedback from clients. Use a YouTube video ID, or an mp4 URL in `src`.
+ * { name, role, company, youtubeId | src, poster (optional), duration (optional), quote (optional) }
+ */
+export const VIDEO_TESTIMONIALS = [];
