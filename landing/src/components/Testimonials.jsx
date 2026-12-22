@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { TESTIMONIALS, VIDEO_TESTIMONIALS } from '../content';
+import { EXAMPLE_TESTIMONIALS, EXAMPLE_VIDEO_TESTIMONIALS, TESTIMONIALS, VIDEO_TESTIMONIALS } from '../content';
 import { Carousel, Marquee, Reveal } from './Fx';
 
 /*
@@ -37,7 +37,10 @@ const Avatar = ({ name, photo }) =>
 const QuoteCard = ({ item }) => (
   <figure className="quote-card">
     <div className="flex items-center justify-between">
-      <Stars value={item.rating ?? 5} />
+      <span className="flex items-center gap-2">
+        <Stars value={item.rating ?? 5} />
+        {item.example && <ExampleBadge />}
+      </span>
       <svg viewBox="0 0 24 24" className="h-7 w-7 text-action/20" fill="currentColor" aria-hidden="true">
         <path d="M9.5 6C6.5 7 4.5 9.6 4.5 13v5h6v-6h-3c0-2 1.1-3.6 3-4.3L9.5 6zm9 0c-3 1-5 3.6-5 7v5h6v-6h-3c0-2 1.1-3.6 3-4.3L18.5 6z" />
       </svg>
@@ -63,7 +66,20 @@ const VideoCard = ({ item }) => {
   return (
     <figure className="video-card">
       <div className="relative aspect-video overflow-hidden rounded-2xl bg-navy">
-        {playing ? (
+        {item.example ? (
+          <div className="absolute inset-0">
+            {poster && <img src={poster} alt="" className="h-full w-full object-cover opacity-70" loading="lazy" />}
+            <span className="absolute inset-0 bg-ink/40" />
+            <span className="video-play opacity-60">
+              <svg viewBox="0 0 24 24" className="ml-1 h-7 w-7" fill="currentColor" aria-hidden="true">
+                <path d="M8 5.5v13l11-6.5-11-6.5z" />
+              </svg>
+            </span>
+            <span className="absolute left-3 top-3">
+              <ExampleBadge />
+            </span>
+          </div>
+        ) : playing ? (
           item.youtubeId ? (
             <iframe
               className="absolute inset-0 h-full w-full"
@@ -100,12 +116,21 @@ const VideoCard = ({ item }) => {
   );
 };
 
-const Testimonials = () => {
-  if (!TESTIMONIALS.length && !VIDEO_TESTIMONIALS.length) return null;
+/** Example content shows only on ?preview=testimonials and only while real lists are empty. */
+const previewMode = () => typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('preview') === 'testimonials';
 
-  const half = Math.ceil(TESTIMONIALS.length / 2);
-  const rowA = TESTIMONIALS.length > 3 ? TESTIMONIALS.slice(0, half) : TESTIMONIALS;
-  const rowB = TESTIMONIALS.length > 3 ? TESTIMONIALS.slice(half) : TESTIMONIALS;
+const ExampleBadge = () => <span className="example-badge">Example</span>;
+
+const Testimonials = () => {
+  const preview = previewMode();
+  const quotes = TESTIMONIALS.length ? TESTIMONIALS : preview ? EXAMPLE_TESTIMONIALS.map((t) => ({ ...t, example: true })) : [];
+  const videos = VIDEO_TESTIMONIALS.length ? VIDEO_TESTIMONIALS : preview ? EXAMPLE_VIDEO_TESTIMONIALS.map((v) => ({ ...v, example: true })) : [];
+  if (!quotes.length && !videos.length) return null;
+
+  const half = Math.ceil(quotes.length / 2);
+  const rowA = quotes.length > 3 ? quotes.slice(0, half) : quotes;
+  const rowB = quotes.length > 3 ? quotes.slice(half) : quotes;
+  const showingExamples = quotes.some((q) => q.example) || videos.some((v) => v.example);
 
   return (
     <section id="testimonials" className="scroll-mt-24 overflow-hidden bg-paper py-20 md:py-28" aria-labelledby="testimonials-title">
@@ -116,25 +141,30 @@ const Testimonials = () => {
             What our clients <span className="text-action">say</span>
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-muted">In their own words, from teams we have built and run systems for.</p>
+          {showingExamples && (
+            <p className="mx-auto mt-5 inline-flex items-center gap-2 rounded-full bg-[#fef3c7] px-4 py-2 text-xs font-bold text-[#92400e]">
+              Layout preview: these cards show example content, not client quotes.
+            </p>
+          )}
         </Reveal>
       </div>
 
-      {TESTIMONIALS.length > 0 && (
+      {quotes.length > 0 && (
         <div className="quote-rows mt-12 space-y-5">
           <Marquee reverse className="quote-marquee">
             {rowA.map((item) => (
-              <QuoteCard key={`a-${item.name}-${item.quote.slice(0, 12)}`} item={item} />
+              <QuoteCard key={`a-${item.product || item.name}-${item.quote.slice(0, 24)}`} item={item} />
             ))}
           </Marquee>
           <Marquee className="quote-marquee">
             {rowB.map((item) => (
-              <QuoteCard key={`b-${item.name}-${item.quote.slice(0, 12)}`} item={item} />
+              <QuoteCard key={`b-${item.product || item.name}-${item.quote.slice(0, 24)}`} item={item} />
             ))}
           </Marquee>
         </div>
       )}
 
-      {VIDEO_TESTIMONIALS.length > 0 && (
+      {videos.length > 0 && (
         <div className="container-page mt-16">
           <div className="rounded-[32px] bg-ink p-6 text-white sm:p-10">
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
@@ -146,8 +176,8 @@ const Testimonials = () => {
             </div>
             <div className="mt-8">
               <Carousel label="Video testimonials" dark itemClass="w-[88%] sm:w-[48%] lg:w-[32%]">
-                {VIDEO_TESTIMONIALS.map((item) => (
-                  <VideoCard key={item.youtubeId || item.src} item={item} />
+                {videos.map((item, i) => (
+                  <VideoCard key={item.youtubeId || item.src || `example-${i}`} item={item} />
                 ))}
               </Carousel>
             </div>
