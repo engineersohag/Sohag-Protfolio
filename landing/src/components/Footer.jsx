@@ -9,6 +9,7 @@ const COMPANY = [
   { href: '/#services', label: 'Services' },
   { href: '/#process', label: 'How we work' },
   { href: '/#work', label: 'Featured work' },
+  { href: '/#products', label: 'Products' },
   { href: '/#about', label: 'About SohagOps' },
   { href: BRAND.portfolioUrl, label: 'Founder portfolio', external: true },
   { href: '/#contact', label: 'Contact us' },

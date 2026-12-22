@@ -85,9 +85,7 @@ const Header = () => {
               </a>
             );
           })}
-          <a href={BRAND.portfolioUrl} target="_blank" rel="noopener noreferrer" className="rounded-full px-4 py-2 text-sm font-medium text-white/75 transition hover:text-white">
-            Portfolio
-          </a>
+
         </nav>
 
         <div className="hidden items-center gap-1.5 lg:flex">
@@ -123,11 +121,7 @@ const Header = () => {
                 </a>
               </li>
             ))}
-            <li>
-              <a href={BRAND.portfolioUrl} target="_blank" rel="noopener noreferrer" onClick={close} className="block rounded-2xl px-4 py-3 text-base font-medium text-white hover:bg-white/5">
-                Founder portfolio
-              </a>
-            </li>
+
             <li className="pt-2">
               <a href={link('#contact')} onClick={close} className="btn-white w-full">
                 Book a discovery call
