@@ -1,7 +1,7 @@
 import { Reveal, Tilt } from './Fx';
 
 const Expertise = ({ skills }) => (
-  <section id="expertise" className="scroll-mt-20 bg-white py-20 md:py-28" aria-labelledby="expertise-title">
+  <section id="expertise" className="scroll-mt-24 bg-paper py-20 md:py-28" aria-labelledby="expertise-title">
     <div className="container-page">
       <Reveal>
         <p className="kicker">Expertise</p>
@@ -13,8 +13,8 @@ const Expertise = ({ skills }) => (
         {skills.map((skill, i) => (
           <Reveal as="li" key={skill.slug} delay={(i % 3) * 0.08}>
             <Tilt className="h-full" max={8}>
-              <div className="card card-glow h-full p-6">
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-action to-signal text-sm font-semibold text-white shadow-lg shadow-action/20">
+              <div className="card card-glow h-full rounded-3xl p-6">
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-action text-sm font-semibold text-white">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <h3 className="mt-5 text-base font-semibold">{skill.name}</h3>
