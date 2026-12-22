@@ -74,6 +74,8 @@ export const normalizeProject = (raw, index) => {
     tags,
     href: String(raw.href || raw.portfolio_path || '/bd/projects'),
     externalUrl: String(raw.external_url || raw.externalUrl || ''),
+    image: /^(https?:\/\/|\/)/.test(String(raw.image || '')) ? String(raw.image) : '',
+    imageAlt: String(raw.image_alt || raw.imageAlt || ''),
   };
 };
 

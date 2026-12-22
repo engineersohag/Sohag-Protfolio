@@ -532,3 +532,39 @@
 @media (prefers-reduced-motion: reduce) {
   .scene-flow, .scene-pulse { animation: none; }
 }
+
+/* ---------- Project covers ---------- */
+.proj-cover { isolation: isolate; }
+.proj-frame { transition: transform 0.5s; }
+.proj-move { animation: proj-move 4.5s ease-in-out infinite; }
+@keyframes proj-move {
+  0%, 20% { transform: translateX(0); }
+  45%, 80% { transform: translateX(calc(100% + 12px)); }
+  100% { transform: translateX(0); }
+}
+.proj-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: proj-draw 4s ease-out infinite; }
+@keyframes proj-draw {
+  0% { stroke-dashoffset: 1; }
+  45%, 100% { stroke-dashoffset: 0; }
+}
+.proj-grow { transform-origin: left; animation: proj-grow 3.5s ease-out infinite; }
+@keyframes proj-grow { 0% { transform: scaleX(0); } 40%, 100% { transform: scaleX(1); } }
+.proj-tick { animation: proj-tick 3s ease-out infinite both; }
+@keyframes proj-tick {
+  0% { transform: scale(0); }
+  15%, 85% { transform: scale(1); }
+  100% { transform: scale(1); }
+}
+.proj-stamp { animation: proj-stamp 3.2s ease-out infinite; }
+@keyframes proj-stamp {
+  0%, 35% { opacity: 0; transform: scale(1.6) rotate(-8deg); }
+  48%, 90% { opacity: 1; transform: scale(1) rotate(-4deg); }
+  100% { opacity: 0; }
+}
+.proj-spin svg { animation: proj-spin 3s linear infinite; }
+@keyframes proj-spin { to { transform: rotate(360deg); } }
+.proj-bar { transform-origin: bottom; animation: proj-bar 3s ease-out infinite; }
+@keyframes proj-bar { 0% { transform: scaleY(0.2); } 35%, 100% { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .proj-move, .proj-draw, .proj-grow, .proj-tick, .proj-stamp, .proj-spin svg, .proj-bar { animation: none; stroke-dashoffset: 0; }
+}
