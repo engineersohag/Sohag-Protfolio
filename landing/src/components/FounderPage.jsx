@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { BRAND, PRODUCTS } from '../content';
+import { BRAND, PRODUCTS, bookingLink } from '../content';
 import { CountUp, Reveal, Tilt } from './Fx';
 
 /*
@@ -180,11 +180,11 @@ const FounderPage = () => {
               transition={{ delay: 0.3, duration: 0.6 }}
               className="mt-8 flex flex-wrap items-center gap-3"
             >
-              <a href="/#contact" className="btn-white">
+              <a {...bookingLink(true)} className="btn-white">
                 Book a call
                 <Icon d="M5 12h14M13 6l6 6-6 6" className="h-4 w-4" strokeWidth={2.2} />
               </a>
-              <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#25d366] px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5">
+              <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#15803d] px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5">
                 WhatsApp
               </a>
               <a href="/files/sohag-hosen-cv.pdf" className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white hover:text-navy">
@@ -372,10 +372,10 @@ const FounderPage = () => {
               <h2 className="relative text-3xl font-extrabold uppercase tracking-tight sm:text-4xl">Have a workflow that keeps breaking?</h2>
               <p className="relative mx-auto mt-4 max-w-xl text-white/65">Tell me what your team is retyping, chasing or rebuilding every week. I will tell you how to fix it.</p>
               <div className="relative mt-8 flex flex-wrap justify-center gap-3">
-                <a href="/#contact" className="btn-white">
+                <a {...bookingLink(true)} className="btn-white">
                   Book a discovery call
                 </a>
-                <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#25d366] px-5 py-3 text-sm font-bold text-white">
+                <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#15803d] px-5 py-3 text-sm font-bold text-white">
                   Chat on WhatsApp
                 </a>
               </div>

@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { BRAND } from '../content';
+import { BRAND, LEAD_OFFER, bookingLink } from '../content';
 
 const STACK = ['HubSpot', 'ClickUp', 'Zapier', 'Make', 'n8n', 'Sheets'];
 const OUTCOMES = [
@@ -141,6 +141,13 @@ const fade = (reduce, delay, y = 18) => ({
   transition: { delay, duration: 0.8, ease: [0.22, 1, 0.36, 1] },
 });
 
+/** Slide only. The headline and lead stay visible from the first paint so they count as LCP. */
+const rise = (reduce, delay, y = 18) => ({
+  initial: reduce ? false : { y },
+  animate: { y: 0 },
+  transition: { delay, duration: 0.8, ease: [0.22, 1, 0.36, 1] },
+});
+
 const Hero = () => {
   const reduce = useReducedMotion();
   const ref = useRef(null);
@@ -161,28 +168,28 @@ const Hero = () => {
 
       <div className="container-page relative pb-10 pt-36 text-center md:pt-44">
         <motion.a
-          href="#services"
-          className="inline-flex items-center gap-2 rounded-full bg-white/[0.06] py-1 pl-1 pr-3 text-xs text-white/80 ring-1 ring-white/10 transition hover:bg-white/10"
-          {...fade(reduce, 0)}
+          href="#first-offer"
+          className="inline-flex max-w-full items-center gap-2 rounded-full bg-white/[0.06] py-1 pl-1 pr-3 text-left text-xs text-white/85 ring-1 ring-white/10 transition hover:bg-white/10"
+          {...rise(reduce, 0)}
         >
-          <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-semibold text-navy">New</span>
-          Integrations, automation &amp; custom software
-          <Icon d="M9 6l6 6-6 6" className="h-3.5 w-3.5" />
+          <span className="flex-none rounded-full bg-white px-2 py-0.5 text-[11px] font-semibold text-navy">Start here</span>
+          <span>{LEAD_OFFER.title}</span>
+          <Icon d="M9 6l6 6-6 6" className="h-3.5 w-3.5 flex-none" />
         </motion.a>
 
-        <motion.h1 className="mx-auto mt-7 max-w-4xl text-5xl font-bold tracking-tight sm:text-7xl sm:leading-[1.02]" {...fade(reduce, 0.12, 28)}>
+        <motion.h1 className="mx-auto mt-7 max-w-4xl text-5xl font-bold tracking-tight sm:text-7xl sm:leading-[1.02]" {...rise(reduce, 0.12, 28)}>
           Better Systems for
           <br />
           <span className="font-serif-accent font-normal italic">Smarter Operations</span>
           <span className="text-action">.</span>
         </motion.h1>
 
-        <motion.p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/65 sm:text-lg" {...fade(reduce, 0.25)}>
+        <motion.p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg" {...rise(reduce, 0.25)}>
           {BRAND.heroLead}
         </motion.p>
 
         <motion.div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row" {...fade(reduce, 0.38)}>
-          <a href="#contact" className="btn-white">
+          <a {...bookingLink()} className="btn-white">
             Book a discovery call
             <Icon d="M5 12h14M13 6l6 6-6 6" />
           </a>

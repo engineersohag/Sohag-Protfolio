@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BRAND, NAV } from '../content';
+import { BRAND, NAV, bookingLink } from '../content';
 import Logo from './Logo';
 
 const WHATSAPP = `https://wa.me/8801750965595?text=${encodeURIComponent("Hi SohagOps, I'd like to talk about my agency's workflows.")}`;
@@ -92,7 +92,7 @@ const Header = () => {
           <a href={link('#contact')} className="rounded-full border border-white/25 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white hover:text-navy">
             Let&apos;s talk
           </a>
-          <a href={link('#contact')} className="grid h-10 w-10 place-items-center rounded-full bg-action text-white transition hover:rotate-45" aria-label="Book a call">
+          <a {...bookingLink(!HOME)} className="grid h-10 w-10 place-items-center rounded-full bg-action text-white transition hover:rotate-45" aria-label="Book a call">
             <Arrow />
           </a>
         </div>
@@ -123,7 +123,7 @@ const Header = () => {
             ))}
 
             <li className="pt-2">
-              <a href={link('#contact')} onClick={close} className="btn-white w-full">
+              <a {...bookingLink(!HOME)} onClick={close} className="btn-white w-full">
                 Book a discovery call
               </a>
             </li>

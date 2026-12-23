@@ -24,7 +24,7 @@ const Icon = ({ d, className = 'h-4 w-4', strokeWidth = 1.9 }) => (
 const host = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
 const ProductCard = ({ product, onOpen }) => (
-  <button type="button" onClick={() => onOpen(product.slug)} className="product-card group w-full text-left" aria-haspopup="dialog" aria-label={`${product.name}, view details`}>
+  <button type="button" onClick={() => onOpen(product.slug)} className="product-card group w-full text-left" aria-haspopup="dialog">
     <div className="product-shot">
       <div className="product-bar" aria-hidden="true">
         <span className="flex gap-1.5">
@@ -52,7 +52,7 @@ const ProductCard = ({ product, onOpen }) => (
         </span>
         <div className="min-w-0">
           <h3 className="truncate text-lg font-extrabold tracking-tight text-white">{product.name}</h3>
-          <p className="truncate text-xs font-semibold uppercase tracking-wider text-white/45">{product.category}</p>
+          <p className="truncate text-xs font-semibold uppercase tracking-wider text-white/70">{product.category}</p>
         </div>
       </div>
       <p className="mt-4 flex-1 text-sm leading-relaxed text-white/65">{product.summary}</p>
@@ -296,7 +296,7 @@ const Products = () => {
             ].map(([value, label]) => (
               <div key={label}>
                 <p className="text-4xl font-extrabold text-white">{value}</p>
-                <p className="text-xs font-semibold uppercase tracking-wider text-white/45">{label}</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-white/70">{label}</p>
               </div>
             ))}
           </div>

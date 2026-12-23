@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Reveal } from './Fx';
 import ServiceScene from './ServiceScene';
+import { LEAD_OFFER, bookingLink } from '../content';
 
 const SCENE_INDEX = {
   'workflow-integration': 0,
@@ -19,7 +20,7 @@ const ICONS = [
 
 /** Solid card themes, no gradients. */
 const THEMES = [
-  { card: 'bg-action text-white', chip: 'bg-white/15 text-white', mock: 'bg-white/15', mockLine: 'bg-white/40' },
+  { card: 'bg-action text-white', chip: 'bg-navy/30 text-white', mock: 'bg-white/15', mockLine: 'bg-white/40' },
   { card: 'bg-navy text-white', chip: 'bg-white/10 text-white', mock: 'bg-white/10', mockLine: 'bg-action' },
   { card: 'bg-white text-navy ring-1 ring-line', chip: 'bg-paper text-navy', mock: 'bg-paper', mockLine: 'bg-action' },
   { card: 'bg-ink text-white', chip: 'bg-white/10 text-white', mock: 'bg-white/[0.07]', mockLine: 'bg-white/60' },
@@ -65,9 +66,38 @@ const Services = ({ services }) => {
             We build the <span className="text-action">systems</span> your agency <span className="text-action">runs on</span>
           </h2>
         </Reveal>
+
+        <Reveal>
+          <div id="first-offer" className="mx-auto mt-12 grid max-w-5xl scroll-mt-28 gap-8 rounded-[28px] bg-navy p-6 text-white sm:p-10 md:grid-cols-[1.1fr_0.9fr]">
+            <div>
+              <p className="inline-flex items-center gap-2 rounded-full bg-action px-3 py-1 text-xs font-bold uppercase tracking-wider">Our first offer</p>
+              <h3 className="mt-4 text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">
+                {LEAD_OFFER.title}
+                <span className="mt-1 block text-lg font-semibold text-[#93c5fd] sm:text-xl">{LEAD_OFFER.audience}</span>
+              </h3>
+              <p className="mt-4 text-[15px] leading-relaxed text-white/75">{LEAD_OFFER.summary}</p>
+              <a {...bookingLink()} className="btn-white mt-7">
+                Book a discovery call
+                <Arrow />
+              </a>
+            </div>
+            <ul className="grid content-center gap-3">
+              {LEAD_OFFER.points.map((point) => (
+                <li key={point} className="flex items-start gap-3 rounded-2xl bg-white/[0.07] px-4 py-3.5 text-sm leading-snug ring-1 ring-white/10">
+                  <span className="mt-0.5 grid h-6 w-6 flex-none place-items-center rounded-full bg-action text-white">
+                    <Arrow d="M5 12l5 5L20 7" className="h-3.5 w-3.5" />
+                  </span>
+                  {point}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
+
+        <p className="mt-16 text-center text-sm font-semibold uppercase tracking-[0.14em] text-muted">Everything else we can take on as you grow</p>
       </div>
 
-      <div className="relative mt-14">
+      <div className="relative mt-10">
         <p className="fan-word" aria-hidden="true">
           SOHAGOPS
         </p>
@@ -103,7 +133,6 @@ const Services = ({ services }) => {
               key={service.slug}
               className={`fan-card ${theme.card}`}
               onClick={() => go(i)}
-              aria-label={`${service.title}${offset === 0 ? ' (selected)' : ''}`}
               aria-current={offset === 0}
               animate={position(offset)}
               transition={{ type: 'spring', stiffness: 110, damping: 20 }}
@@ -118,7 +147,9 @@ const Services = ({ services }) => {
                 <span className="fan-number">{service.number}</span>
               </span>
 
-              <ServiceScene index={SCENE_INDEX[service.slug] ?? i} light={i % THEMES.length === 2} />
+              <span aria-hidden="true" className="contents">
+                <ServiceScene index={SCENE_INDEX[service.slug] ?? i} light={i % THEMES.length === 2} />
+              </span>
 
               <span className="mt-auto block pt-4">
                 <span className="block text-[22px] font-bold leading-tight tracking-tight">{service.title}</span>
@@ -141,15 +172,17 @@ const Services = ({ services }) => {
           <button type="button" onClick={() => go(active - 1)} className="circle-btn" aria-label="Previous service">
             <Arrow d="M15 6l-6 6 6 6" />
           </button>
-          <div className="flex gap-2">
+          <div className="flex gap-1">
             {services.map((s, i) => (
               <button
                 key={s.slug}
                 type="button"
                 onClick={() => go(i)}
                 aria-label={`Show ${s.title}`}
-                className={`h-2 rounded-full transition-all duration-300 ${i === active ? 'w-8 bg-action' : 'w-2 bg-navy/20 hover:bg-navy/40'}`}
-              />
+                className="group grid h-6 min-w-6 place-items-center"
+              >
+                <span className={`block h-2 rounded-full transition-all duration-300 ${i === active ? 'w-8 bg-action' : 'w-2 bg-navy/20 group-hover:bg-navy/40'}`} />
+              </button>
             ))}
           </div>
           <button type="button" onClick={() => go(active + 1)} className="circle-btn" aria-label="Next service">

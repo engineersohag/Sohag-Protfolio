@@ -156,7 +156,7 @@ export const Carousel = ({ children, label, autoplay = 0, itemClass = 'w-[85%] s
         if (event.key === 'ArrowLeft') goTo(active - 1);
       }}
     >
-      <ul ref={track} className="carousel-track -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-6 pt-2 sm:-mx-8 sm:px-8">
+      <ul ref={track} className="carousel-track -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 pb-6 pt-2 sm:-mx-8 sm:scroll-px-8 sm:px-8">
         {items.map((child, i) => (
           <li
             key={i}
@@ -307,7 +307,7 @@ export const NodeField = ({ className = '' }) => {
 };
 
 const Word = ({ children, progress, range }) => {
-  const opacity = useTransform(progress, range, [0.18, 1]);
+  const opacity = useTransform(progress, range, [0.5, 1]);
   return (
     <motion.span style={{ opacity }} className="mr-[0.25em] inline-block">
       {children}

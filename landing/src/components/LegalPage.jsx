@@ -90,7 +90,7 @@ const LegalPage = ({ slug, page }) => {
             <div className="rounded-[24px] bg-navy p-6 text-white">
               <p className="text-lg font-extrabold">Still have a question?</p>
               <p className="mt-2 text-sm leading-relaxed text-white/65">Message us and a real person will reply.</p>
-              <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="mt-5 flex items-center justify-center gap-2 rounded-full bg-[#25d366] px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5">
+              <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="mt-5 flex items-center justify-center gap-2 rounded-full bg-[#15803d] px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5">
                 Chat on WhatsApp
               </a>
               <a href={`mailto:${BRAND.email}`} className="mt-3 flex items-center justify-center rounded-full border border-white/25 px-5 py-3 text-sm font-semibold transition hover:bg-white hover:text-navy">

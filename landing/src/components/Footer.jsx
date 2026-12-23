@@ -1,5 +1,7 @@
 import { BRAND, TOOL_GROUPS } from '../content';
 import { LEGAL_LINKS } from '../legal';
+import { GA_MEASUREMENT_ID } from '../analytics';
+import { OPEN_COOKIE_SETTINGS } from './CookieConsent';
 import Logo from './Logo';
 
 const WHATSAPP_NUMBER = '+880 1750-965595';
@@ -141,7 +143,7 @@ const Footer = () => {
                   <Icon d={SOCIALS[3].d} viewBox="0 0 32 32" label="WhatsApp" />
                 </span>
                 <span>
-                  <span className="block text-xs font-semibold uppercase tracking-wider text-white/45">WhatsApp</span>
+                  <span className="block text-xs font-semibold uppercase tracking-wider text-white/65">WhatsApp</span>
                   <span className="block font-bold text-white">{WHATSAPP_NUMBER}</span>
                 </span>
               </a>
@@ -150,7 +152,7 @@ const Footer = () => {
                   <Icon d={SOCIALS[4].d} label="Email" />
                 </span>
                 <span>
-                  <span className="block text-xs font-semibold uppercase tracking-wider text-white/45">Email</span>
+                  <span className="block text-xs font-semibold uppercase tracking-wider text-white/65">Email</span>
                   <span className="block font-bold text-white">{BRAND.email}</span>
                 </span>
               </a>
@@ -168,7 +170,7 @@ const Footer = () => {
 
         <div className="mx-6 flex flex-col gap-4 border-t border-white/10 py-7 text-sm sm:mx-10 md:flex-row md:items-center md:justify-between lg:mx-14">
           <p className="font-semibold text-white/80">Based in Dhaka · Working with agencies in the UK &amp; USA</p>
-          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-white/50">
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-white/65">
             {LEGAL_LINKS.slice(1, 4).map((item) => (
               <li key={item.href}>
                 <a className="transition hover:text-white" href={item.href}>
@@ -176,6 +178,13 @@ const Footer = () => {
                 </a>
               </li>
             ))}
+            {GA_MEASUREMENT_ID && (
+              <li>
+                <button type="button" className="transition hover:text-white" onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS))}>
+                  Cookie settings
+                </button>
+              </li>
+            )}
           </ul>
           <p className="text-white/60">
             © {year} {BRAND.name} · by <span className="font-bold text-white">{BRAND.founder}</span>

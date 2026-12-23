@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { submitContact } from '../api';
+import { track } from '../analytics';
 import { BRAND, ROLES } from '../content';
 import { firstFieldError } from '../contract';
 
@@ -151,6 +152,7 @@ const Contact = ({ services }) => {
       setErrors({});
       setServerMessage(result.message);
       setStatus('success');
+      track('generate_lead', { form: 'contact' });
       queueMicrotask(() => successRef.current?.focus());
       return;
     }
@@ -244,7 +246,7 @@ const Contact = ({ services }) => {
             <p className="mt-6 text-sm font-semibold text-action">Message received</p>
             <h3 className="mt-2 text-2xl font-extrabold">Thanks. We’ll be in touch.</h3>
             <p className="mt-3 text-sm leading-relaxed text-muted">{serverMessage || 'Your note is with SohagOps.'}</p>
-            <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#25d366] px-5 py-3 text-sm font-bold text-white">
+            <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#15803d] px-5 py-3 text-sm font-bold text-white">
               <Icon d={WA_ICON} viewBox="0 0 32 32" fill className="h-4 w-4" /> Need it faster? Chat on WhatsApp
             </a>
           </div>

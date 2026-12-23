@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BRAND } from '../content';
+import { BRAND, bookingLink } from '../content';
 
 const About = () => {
   const [photoOk, setPhotoOk] = useState(true);
@@ -44,7 +44,7 @@ const About = () => {
             <a href={BRAND.portfolioUrl} className="btn-secondary-dark">
               Founder portfolio
             </a>
-            <a href="#contact" className="btn-primary">
+            <a {...bookingLink()} className="btn-primary">
               Book a call
             </a>
           </div>

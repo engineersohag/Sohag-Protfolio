@@ -22,7 +22,7 @@ const WindowBar = ({ light, label }) => (
     {[0, 1, 2].map((i) => (
       <span key={i} className={`h-1.5 w-1.5 rounded-full ${light ? 'bg-navy/20' : 'bg-white/35'}`} />
     ))}
-    <span className={`ml-2 text-[10px] font-semibold uppercase tracking-wider ${light ? 'text-muted' : 'text-white/60'}`}>{label}</span>
+    <span className={`ml-2 text-[10px] font-semibold uppercase tracking-wider ${light ? 'text-muted' : 'text-white'}`}>{label}</span>
   </span>
 );
 
@@ -59,7 +59,7 @@ const IntegrationScene = ({ light }) => {
             <span className="grid h-5 w-5 place-items-center rounded-md bg-white text-[9px] font-extrabold text-action">C</span>
             ClickUp
           </span>
-          <span className="mt-2 flex items-center gap-1 rounded-md bg-[#22c55e] px-1.5 py-1 text-[9px] font-bold text-white">
+          <span className="mt-2 flex items-center gap-1 rounded-md bg-[#15803d] px-1.5 py-1 text-[9px] font-bold text-white">
             <Check className="h-2.5 w-2.5" /> Project created
           </span>
         </span>
@@ -97,7 +97,7 @@ const AutomationScene = ({ light }) => {
               <span className={`block text-[9px] font-medium ${t.sub}`}>{step.meta}</span>
             </span>
             {i === steps.length - 1 && (
-              <span className="flex items-center gap-1 text-[9px] font-bold text-[#22c55e]">
+              <span className={`flex items-center gap-1 text-[9px] font-bold ${light ? 'text-[#15803d]' : 'text-[#4ade80]'}`}>
                 <span className="scene-pulse h-1.5 w-1.5 rounded-full bg-[#22c55e]" /> Live
               </span>
             )}
@@ -118,7 +118,7 @@ const MaintenanceScene = ({ light }) => {
       <span className="block p-3">
         <span className="flex items-center justify-between">
           <span className={`text-[11px] font-bold ${t.strong}`}>Runs · last 14 days</span>
-          <span className="flex items-center gap-1 rounded-full bg-[#22c55e]/15 px-2 py-0.5 text-[9px] font-bold text-[#16a34a]">
+          <span className="flex items-center gap-1 rounded-full bg-[#22c55e]/15 px-2 py-0.5 text-[9px] font-bold text-[#166534]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#22c55e]" /> All healthy
           </span>
         </span>
@@ -133,7 +133,7 @@ const MaintenanceScene = ({ light }) => {
             Lead sync failed
             <span className={`block text-[9px] font-medium ${t.sub}`}>Alert sent · retried</span>
           </span>
-          <span className="flex items-center gap-1 text-[#16a34a]">
+          <span className="flex items-center gap-1 text-[#15803d]">
             <Check className="h-2.5 w-2.5" /> Fixed
           </span>
         </span>
