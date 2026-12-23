@@ -24,7 +24,7 @@ writeFileSync(
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
-${['support', 'terms', 'privacy', 'refund-policy']
+${['founder', 'support', 'terms', 'privacy', 'refund-policy']
   .map(
     (slug) => `  <url>
     <loc>https://sohagops.com/${slug}</loc>
