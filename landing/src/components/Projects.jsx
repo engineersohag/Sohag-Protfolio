@@ -5,10 +5,10 @@ import ProjectScene, { PROJECT_ICONS, sceneKind } from './ProjectScene';
 /** Solid header colours for the project covers, no gradients. */
 const HEADS = ['bg-action', 'bg-navy', 'bg-[#dbe7ff]', 'bg-ink', 'bg-[#1e40af]'];
 
-/** Old /bd links now point to the founder portfolio on its own domain. */
+/** Old portfolio links (/bd, sohag.sohagops.com) now point to the founder page. */
 const portfolioHref = (href) => {
   const value = String(href || '/#work');
-  if (value === '/bd' || value.startsWith('/bd/')) return `${BRAND.portfolioUrl}${value.replace(/^\/bd\/?/, '')}`;
+  if (value === '/bd' || value.startsWith('/bd/') || value.includes('sohag.sohagops.com')) return BRAND.portfolioUrl;
   return value;
 };
 const isExternal = (href) => /^https?:/.test(portfolioHref(href));
@@ -35,7 +35,7 @@ const Projects = ({ projects }) => (
             Production platforms built by {BRAND.founder}: connecting tools, automating operations, and building software around a real workflow.
           </p>
         </div>
-        <a href={`${BRAND.portfolioUrl}projects`} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-1.5">
+        <a href="#products" className="inline-flex shrink-0 items-center gap-1.5">
           <span className="rounded-full border border-action px-5 py-2.5 text-sm font-semibold text-action">All case studies</span>
           <span className="grid h-10 w-10 place-items-center rounded-full bg-action text-white">
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">

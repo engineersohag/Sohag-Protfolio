@@ -11,7 +11,7 @@ const COMPANY = [
   { href: '/#work', label: 'Featured work' },
   { href: '/#products', label: 'Products' },
   { href: '/#about', label: 'About SohagOps' },
-  { href: BRAND.portfolioUrl, label: 'Founder portfolio', external: true },
+  { href: BRAND.portfolioUrl, label: 'Founder portfolio' },
   { href: '/#contact', label: 'Contact us' },
 ];
 

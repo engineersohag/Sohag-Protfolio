@@ -61,7 +61,7 @@ const ICONS = {
 const CONTACT_CARDS = [
   { label: 'WhatsApp', value: '+880 1750-965595', href: WHATSAPP, external: true, icon: WA_ICON, viewBox: '0 0 32 32', fill: true, iconClass: 'bg-[#25d366]' },
   { label: 'Email', value: BRAND.email, href: `mailto:${BRAND.email}`, icon: ICONS.mail, iconClass: 'bg-action' },
-  { label: 'Founder portfolio', value: 'sohag.sohagops.com', href: BRAND.portfolioUrl, external: true, icon: ICONS.globe, iconClass: 'bg-white/15' },
+  { label: 'Founder portfolio', value: 'sohagops.com/founder', href: BRAND.portfolioUrl, icon: ICONS.globe, iconClass: 'bg-white/15' },
 ];
 
 const Icon = ({ d, className = 'h-5 w-5', viewBox = '0 0 24 24', fill = false, strokeWidth = 1.9 }) => (
