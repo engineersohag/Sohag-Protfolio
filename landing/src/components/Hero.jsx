@@ -169,10 +169,10 @@ const Hero = () => {
       <div className="container-page relative pb-10 pt-36 text-center md:pt-44">
         <motion.a
           href="#first-offer"
-          className="inline-flex max-w-full items-center gap-2 rounded-full bg-white/[0.06] py-1 pl-1 pr-3 text-left text-xs text-white/85 ring-1 ring-white/10 transition hover:bg-white/10"
+          className="inline-flex max-w-full items-center gap-2 rounded-full bg-white/[0.06] py-1 pl-3 pr-3 text-left sm:pl-1 text-xs text-white/85 ring-1 ring-white/10 transition hover:bg-white/10"
           {...rise(reduce, 0)}
         >
-          <span className="flex-none rounded-full bg-white px-2 py-0.5 text-[11px] font-semibold text-navy">Start here</span>
+          <span className="hidden flex-none sm:inline-block rounded-full bg-white px-2 py-0.5 text-[11px] font-semibold text-navy">Start here</span>
           <span>{LEAD_OFFER.title}</span>
           <Icon d="M9 6l6 6-6 6" className="h-3.5 w-3.5 flex-none" />
         </motion.a>
