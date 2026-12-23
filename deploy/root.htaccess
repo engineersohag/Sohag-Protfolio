@@ -17,7 +17,7 @@ RewriteRule ^project/.+$ /founder [R=301,L]
 
 # Landing pages with their own title, description and canonical URL
 # (written by scripts/finalize-dist.mjs from landing/src/seo.js).
-RewriteRule ^(founder|support|terms|privacy|refund-policy)/?$ $1.html [L]
+RewriteRule ^(book|founder|support|terms|privacy|refund-policy)/?$ $1.html [L]
 
 # Real files and directories (landing assets, /bd/assets, images, JSON).
 RewriteCond %{REQUEST_FILENAME} -f [OR]
