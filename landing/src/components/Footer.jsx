@@ -1,4 +1,4 @@
-import { BRAND, TOOL_GROUPS } from '../content';
+import { BRAND, TOOL_GROUPS, bookingLink } from '../content';
 import { LEGAL_LINKS } from '../legal';
 import { GA_MEASUREMENT_ID } from '../analytics';
 import { OPEN_COOKIE_SETTINGS } from './CookieConsent';
@@ -77,7 +77,7 @@ const Footer = () => {
             <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-white/60">
               Integrations, automation and custom software for growing marketing agencies in the UK and USA.
             </p>
-            <a href="/#contact" className="footer-btn mt-6">
+            <a {...bookingLink(true)} className="footer-btn mt-6">
               Book a discovery call
               <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                 <path d="M5 12h14M13 6l6 6-6 6" />

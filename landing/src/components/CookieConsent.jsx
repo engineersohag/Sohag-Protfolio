@@ -11,7 +11,8 @@ const CookieConsent = () => {
     if (!GA_MEASUREMENT_ID) return undefined;
     const choice = readConsent();
     if (choice === 'granted') loadAnalytics();
-    else if (choice !== 'denied') setOpen(true);
+    else if (choice === 'denied') clearAnalyticsCookies();
+    else setOpen(true);
     const reopen = () => setOpen(true);
     window.addEventListener(OPEN_COOKIE_SETTINGS, reopen);
     return () => window.removeEventListener(OPEN_COOKIE_SETTINGS, reopen);
