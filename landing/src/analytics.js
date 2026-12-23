@@ -2,7 +2,7 @@
  * Google Analytics 4, loaded only after the visitor accepts analytics cookies.
  * Empty GA_MEASUREMENT_ID: no banner, no Google script, nothing stored.
  */
-export const GA_MEASUREMENT_ID = '';
+export const GA_MEASUREMENT_ID = 'G-PCQMFRSKKJ';
 
 const KEY = 'sohagops-analytics-consent';
 
