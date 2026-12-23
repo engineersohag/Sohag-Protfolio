@@ -1,8 +1,17 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { SiClickup, SiGooglesheets, SiHubspot, SiMake, SiN8N, SiZapier } from 'react-icons/si';
 import { BRAND, LEAD_OFFER, bookingLink } from '../content';
 
-const STACK = ['HubSpot', 'ClickUp', 'Zapier', 'Make', 'n8n', 'Sheets'];
+/** The tools an agency already runs, with their own marks. */
+const STACK = [
+  { name: 'HubSpot', logo: SiHubspot, color: '#ff7a59' },
+  { name: 'ClickUp', logo: SiClickup, color: '#7b68ee' },
+  { name: 'Zapier', logo: SiZapier, color: '#ff4f00' },
+  { name: 'Make', logo: SiMake, color: '#a78bfa' },
+  { name: 'n8n', logo: SiN8N, color: '#ea4b71' },
+  { name: 'Sheets', logo: SiGooglesheets, color: '#34a853' },
+];
 const OUTCOMES = [
   { label: 'Lead handoff', icon: 'M5 12h14M13 6l6 6-6 6' },
   { label: 'Reporting', icon: 'M4 19h16M7 16V9M12 16V5M17 16v-4' },
@@ -33,6 +42,13 @@ const Icon = ({ d, className = 'h-4 w-4' }) => (
   </svg>
 );
 
+/** A short vertical rail with a beam running down it. Mobile stand-in for the wires. */
+const Wire = ({ delay = 0, className = '' }) => (
+  <span className={`flow-wire-v ${className}`} aria-hidden="true">
+    <i className="flow-beam-v" style={{ animationDelay: `${delay}s` }} />
+  </span>
+);
+
 const FlowStage = () => (
   <div className="flow-stage relative mx-auto w-full max-w-5xl" aria-label="How SohagOps connects an agency's tools" role="img">
     <svg viewBox="0 0 1000 280" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 hidden h-full w-full md:block" aria-hidden="true">
@@ -48,9 +64,13 @@ const FlowStage = () => (
       <div className="glass-card w-full max-w-[300px] p-4 md:absolute md:left-0 md:top-1/2 md:w-[26%] md:-translate-y-1/2">
         <p className="text-sm font-semibold text-white">Your current stack</p>
         <ul className="mt-3 grid grid-cols-3 gap-2">
-          {STACK.map((tool) => (
-            <li key={tool} className="grid h-14 place-items-center rounded-xl bg-white/[0.06] px-1 text-center text-[11px] font-medium text-white/80 ring-1 ring-white/10">
-              {tool}
+          {STACK.map(({ name, logo: Mark, color }) => (
+            <li
+              key={name}
+              className="flex h-14 flex-col items-center justify-center gap-1 rounded-xl bg-white/[0.06] px-1 text-center text-[11px] font-medium text-white/80 ring-1 ring-white/10"
+            >
+              <Mark className="h-4 w-4 flex-none" style={{ color }} aria-hidden="true" />
+              {name}
             </li>
           ))}
         </ul>
@@ -62,14 +82,28 @@ const FlowStage = () => (
         </span>
       ))}
 
+      <div className="flex flex-col items-center gap-3 md:hidden" aria-hidden="true">
+        <Wire delay={0} />
+        <div className="flex items-center gap-3">
+          {NODES.map((node) => (
+            <span key={node.y} className="flow-chip">
+              <Icon d={node.icon} />
+            </span>
+          ))}
+        </div>
+        <Wire delay={0.5} />
+      </div>
+
       <div className="flow-core md:absolute md:left-[53%] md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2">
-        <span className="grid h-6 w-6 place-items-center rounded-md bg-action text-[11px] font-extrabold italic text-white">S</span>
+        <img src="/logo-badge.png" alt="" width="28" height="28" className="h-7 w-7 flex-none rounded-full" />
         SohagOps
       </div>
 
       {[64.5, 68].map((left) => (
         <span key={left} className="flow-dot hidden md:block" style={{ left: `${left}%`, top: '50%' }} />
       ))}
+
+      <Wire delay={0.9} className="md:hidden" />
 
       <div className="glass-card w-full max-w-[320px] p-4 md:absolute md:right-0 md:top-1/2 md:w-[30%] md:-translate-y-1/2">
         <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
@@ -177,7 +211,7 @@ const Hero = () => {
           <Icon d="M9 6l6 6-6 6" className="h-3.5 w-3.5 flex-none" />
         </motion.a>
 
-        <motion.h1 className="mx-auto mt-7 max-w-4xl text-5xl font-bold tracking-tight sm:text-7xl sm:leading-[1.02]" {...rise(reduce, 0.12, 28)}>
+        <motion.h1 className="mx-auto mt-7 max-w-4xl text-[clamp(1.75rem,calc(11.1vw_-_4.4px),2.4rem)] font-bold leading-[1.07] tracking-tight sm:text-7xl sm:leading-[1.02]" {...rise(reduce, 0.12, 28)}>
           Better Systems for
           <br />
           <span className="font-serif-accent font-normal italic">Smarter Operations</span>
