@@ -1,0 +1,20 @@
+# SohagOps
+
+> SohagOps helps growing digital marketing agencies connect and fix the workflows they already run: integrations between CRM, project management, forms and reporting tools, business process automation, repair and monitoring of existing automations, and custom business software. Founded by Sohag Hosen. Works with agencies in the UK and USA.
+
+## First offer
+
+- Existing Workflow Integration & Optimization for Growing Digital Marketing Agencies: map current tools and handoffs, connect the systems, repair broken automations, document every workflow.
+
+## Pages
+
+- [Home](https://sohagops.com/): services, process, products and contact form
+- [Founder: Sohag Hosen](https://sohagops.com/founder): background, experience and products built
+- [Support](https://sohagops.com/support): how to reach us and report an issue
+- [Privacy Policy](https://sohagops.com/privacy)
+- [Terms & Conditions](https://sohagops.com/terms)
+
+## Contact
+
+- Email: hello@sohagops.com
+- WhatsApp: +880 1750-965595
