@@ -11,7 +11,7 @@ export const BRAND = {
   role: 'Business Systems & Automation Partner',
   email: 'hello@sohagops.com',
   website: 'https://sohagops.com',
-  portfolioUrl: 'https://sohag.sohagops.com/',
+  portfolioUrl: '/founder',
   heroLead:
     'Helping growing marketing agencies streamline operations through integrations, automation and custom software.',
   positioning:
@@ -152,7 +152,7 @@ export const PROJECTS = [
     summary:
       'Admissions, certificate verification, and separate student and staff portals for a training institute, replacing phone calls and spreadsheets.',
     tags: ['Custom software', 'Operations'],
-    href: 'https://sohag.sohagops.com/projects/hi-tech-it-institute',
+    href: '/founder',
   },
   {
     slug: 'sg-online-tutor',
@@ -160,7 +160,7 @@ export const PROJECTS = [
     summary:
       'Tuition operations that create sessions, Zoom meetings, and student notifications from one workflow, with WhatsApp-based admin controls.',
     tags: ['Automation', 'Integrations'],
-    href: 'https://sohag.sohagops.com/projects/sg-online-tutor',
+    href: '/founder',
   },
   {
     slug: 'as-above-funding',
@@ -168,7 +168,7 @@ export const PROJECTS = [
     summary:
       'A trading platform connecting identity checks, payments, payouts, and multiple trading systems inside one application.',
     tags: ['Systems integration', 'Payments'],
-    href: 'https://sohag.sohagops.com/projects/as-above-funding',
+    href: '/founder',
   },
   {
     slug: 'write-and-raise',
@@ -176,7 +176,7 @@ export const PROJECTS = [
     summary:
       'School fundraising operations with role-based dashboards, Stripe donations, and FedEx fulfillment in the same system.',
     tags: ['Internal tools', 'APIs'],
-    href: 'https://sohag.sohagops.com/projects/write-and-raise',
+    href: '/founder',
   },
 ];
 
