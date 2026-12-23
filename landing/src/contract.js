@@ -104,3 +104,31 @@ export const firstFieldError = (errors, field) => {
   if (typeof value === 'string') return value;
   return '';
 };
+
+const absoluteUrl = (value) => (/^(https?:\/\/|\/)/.test(String(value || '')) ? String(value) : '');
+
+/** A published testimonial from GET /api/testimonials (managed in the admin panel). */
+export const normalizeTestimonial = (raw) => {
+  if (!raw || typeof raw !== 'object') return null;
+  const name = String(raw.name || '').trim();
+  if (!name) return null;
+  const youtubeId = /^[A-Za-z0-9_-]{11}$/.test(String(raw.youtube_id || '')) ? String(raw.youtube_id) : '';
+  const src = absoluteUrl(raw.video_src);
+  const isVideo = raw.type === 'video' && Boolean(youtubeId || src);
+  const quote = String(raw.quote || '').trim();
+  if (!isVideo && !quote) return null;
+  const rating = Math.min(5, Math.max(1, Number.parseInt(raw.rating, 10) || 5));
+  return {
+    type: isVideo ? 'video' : 'text',
+    name,
+    role: String(raw.role || ''),
+    company: String(raw.company || ''),
+    product: String(raw.product || ''),
+    quote,
+    rating,
+    photo: absoluteUrl(raw.photo_url),
+    youtubeId,
+    src,
+    poster: absoluteUrl(raw.poster_url),
+  };
+};
