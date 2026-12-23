@@ -12,11 +12,33 @@ export const BRAND = {
   email: 'hello@sohagops.com',
   website: 'https://sohagops.com',
   portfolioUrl: '/founder',
+  /** Google Calendar appointment-schedule link. Empty: booking CTAs open the contact form. */
+  bookingUrl: '',
   heroLead:
-    'Helping growing marketing agencies streamline operations through integrations, automation and custom software.',
+    'We help growing digital marketing agencies connect and fix the workflows they already run, so leads, client work and reports move without retyping.',
   positioning:
     'SohagOps helps growing digital marketing agencies fix disconnected workflows, streamline client operations, and make their existing business systems work together through reliable integrations, automation, and custom software.',
 };
+
+/** The first offer, promoted ahead of the other services. */
+export const LEAD_OFFER = {
+  title: 'Existing Workflow Integration & Optimization',
+  audience: 'for Growing Digital Marketing Agencies',
+  summary:
+    'We start with the tools your agency already pays for. We map how leads, client work and reports move today, connect the systems that should talk to each other, and fix the automations that keep breaking, before anything new is built.',
+  points: [
+    'Map your current tools, handoffs and manual steps',
+    'Connect CRM, project management, forms and reporting',
+    'Repair broken automations and add error alerts',
+    'Document every workflow so your team can run it',
+  ],
+};
+
+/** Props for a "book a call" link: the booking page when set, otherwise the contact form. */
+export const bookingLink = (fromOtherPage = false) =>
+  BRAND.bookingUrl
+    ? { href: BRAND.bookingUrl, target: '_blank', rel: 'noopener noreferrer' }
+    : { href: fromOtherPage ? '/#contact' : '#contact' };
 
 export const NAV = [
   { href: '#services', label: 'Services' },

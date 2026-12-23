@@ -4,7 +4,7 @@
 
 /* Flat brand palette: navy, blue and white. No gradients. */
 @theme {
-  --font-sans: "Manrope", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Manrope Variable", "Manrope", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-accent: "Instrument Serif", Georgia, "Times New Roman", serif;
   --color-navy: #0b1a36;
   --color-ink: #070d1a;
@@ -628,7 +628,7 @@
   color: var(--color-navy);
   outline: none;
 }
-.field-input::placeholder { color: #94a3b8; }
+.field-input::placeholder { color: #64748b; }
 .field-select { appearance: none; padding-right: 2.5rem; cursor: pointer; }
 .field-select option { color: var(--color-navy); }
 .contact-submit {
@@ -649,7 +649,7 @@
 .contact-submit:hover:not(:disabled) svg { transform: translate(2px, -2px); }
 .contact-submit svg { transition: transform 0.2s; }
 .contact-submit:disabled { opacity: 0.75; cursor: wait; }
-.field-input.field-empty { color: #94a3b8; }
+.field-input.field-empty { color: #64748b; }
 
 /* ---------- Products ---------- */
 .product-card {

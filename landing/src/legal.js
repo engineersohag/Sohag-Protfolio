@@ -141,6 +141,7 @@ export const LEGAL_PAGES = {
           'Details you send us through the contact form, email or WhatsApp, such as your name, email address, company and message.',
           'Information about your business and systems that you share during a project.',
           'Basic technical data such as browser type and pages visited, collected by our hosting provider for security and performance.',
+          'If you accept analytics cookies: usage data from Google Analytics 4, such as pages viewed, approximate location (country or city), device and how you reached the site.',
         ],
       },
       {
@@ -150,6 +151,7 @@ export const LEGAL_PAGES = {
           'To plan, deliver and support the work you ask us to do.',
           'To send invoices and keep business records.',
           'To keep the website secure and working properly.',
+          'With your consent, to measure how many people visit the site and which pages help them, so we can improve it.',
         ],
       },
       {
@@ -158,11 +160,11 @@ export const LEGAL_PAGES = {
       },
       {
         heading: 'Sharing',
-        text: 'We do not sell personal information. We share it only with service providers we rely on to run our business (such as email and hosting), when the law requires it, or with your permission.',
+        text: 'We do not sell personal information. We share it only with service providers we rely on to run our business (such as email, hosting and, if you accept analytics cookies, Google Analytics), when the law requires it, or with your permission.',
       },
       {
         heading: 'Cookies',
-        text: 'sohagops.com does not use advertising or tracking cookies. Your browser may store small preferences needed for the site to work.',
+        text: 'sohagops.com does not use advertising cookies. With your consent, we use Google Analytics 4 to measure visits; its cookies (such as _ga) are set only after you choose “Accept” in the cookie banner, and Google Analytics is not loaded at all if you choose “Decline”. Your choice is stored in your browser. You can change it at any time with “Cookie settings” at the bottom of every page. Your browser may also store small preferences needed for the site to work.',
       },
       {
         heading: 'How long we keep it',
