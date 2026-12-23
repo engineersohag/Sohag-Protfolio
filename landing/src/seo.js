@@ -8,9 +8,9 @@ export const SITE_URL = 'https://sohagops.com';
 
 export const ROUTE_META = {
   book: {
-    title: 'Book a Discovery Call · SohagOps',
+    title: 'Book a Call · SohagOps',
     description:
-      'Book a free 30-minute discovery call with SohagOps about connecting and fixing the workflows your marketing agency already runs. Pick any time in your own time zone.',
+      'Book a free 15-minute discovery call or 30-minute consultation with SohagOps about the workflows your marketing agency already runs. Pick any time in your own time zone.',
   },
   founder: {
     title: 'Sohag Hosen — Founder of SohagOps · Business Systems & Automation Partner',

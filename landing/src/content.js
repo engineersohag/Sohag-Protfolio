@@ -20,9 +20,21 @@ export const BRAND = {
     'SohagOps helps growing digital marketing agencies fix disconnected workflows, streamline client operations, and make their existing business systems work together through reliable integrations, automation, and custom software.',
 };
 
-/** Google Calendar appointment schedule, embedded on /book. */
-export const CALENDAR_BOOKING_URL =
-  'https://calendar.google.com/calendar/appointments/schedules/AcZssZ2U3KXA75rhwS6AxSdiLaTsAfVrB-bAnxhjci6bp7uPjBFY1AHhQlqIYS5m5igom1JNdezQIKl4?gv=true';
+/** Google Calendar appointment schedules, embedded on /book (first is the default). */
+export const BOOKING_OPTIONS = [
+  {
+    id: 'discovery',
+    label: '15-min Discovery Call',
+    blurb: 'Quick intro: tell us what keeps breaking.',
+    url: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3VvG8W5Sq2s0c3wyT5Fl3KH42Z95QX0L5970QptjgzGsArsm8VZGhHqonsmT_2hgRAViouu0FO?gv=true',
+  },
+  {
+    id: 'consultation',
+    label: '30-min Consultation',
+    blurb: 'Go through your tools in detail and map the fix.',
+    url: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ2U3KXA75rhwS6AxSdiLaTsAfVrB-bAnxhjci6bp7uPjBFY1AHhQlqIYS5m5igom1JNdezQIKl4?gv=true',
+  },
+];
 
 /** The first offer, promoted ahead of the other services. */
 export const LEAD_OFFER = {
