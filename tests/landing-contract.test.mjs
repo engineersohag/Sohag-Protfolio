@@ -70,8 +70,8 @@ test('bundled landing content covers the four services and the portfolio link', 
   assert.ok(PROJECTS.length >= 3);
   assert.ok(SKILLS.length >= 4);
   assert.equal(BRAND.email, 'hello@sohagops.com');
-  // The landing site links to the founder portfolio on its own domain, never to /bd.
-  assert.equal(BRAND.portfolioUrl, 'https://sohag.sohagops.com/');
+  // The landing site links to its own founder page, never to /bd or sohag.sohagops.com.
+  assert.equal(BRAND.portfolioUrl, '/founder');
   assert.ok(PROJECTS.every((project) => !project.href.startsWith('/bd')));
   assert.match(BRAND.positioning, /growing digital marketing agencies/);
   assert.equal(BRAND.tagline, 'Better Systems. Smarter Operations.');
@@ -89,7 +89,8 @@ test('Apache rules keep /bd on the portfolio app and move old portfolio URLs', (
   const htaccess = readFileSync(new URL('../deploy/root.htaccess', import.meta.url), 'utf8');
   assert.match(htaccess, /RewriteRule \^bd\/ bd\/index\.html \[L\]/);
   assert.match(htaccess, /RewriteRule \^\(projects\|concepts\)/);
-  assert.match(htaccess, /\[R=301,L,QSA\]/);
+  assert.match(htaccess, /RewriteRule \^\(projects\|concepts\)\(\/\.\*\)\?\$ \/founder \[R=301,L\]/);
+  assert.doesNotMatch(htaccess, /sohag\.sohagops\.com/);
   assert.match(htaccess, /RewriteRule \^ index\.html \[L\]/);
 });
 
