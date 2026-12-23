@@ -1,7 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { SiWhatsapp } from 'react-icons/si';
 import { PRODUCT_DETAILS, PRODUCT_FILTERS, PRODUCTS } from '../content';
 import { Reveal } from './Fx';
+
+/** WhatsApp chat pre-filled with the product the visitor was looking at. */
+const buildSimilarLink = (product) => {
+  const what = product.category ? `${product.name} (${product.category})` : product.name;
+  const lines = [`Hi SohagOps, I saw ${what} on sohagops.com and I'd like something similar built for me.`];
+  if (product.url) lines.push('', `Reference: ${product.url}`);
+  return `https://wa.me/8801750965595?text=${encodeURIComponent(lines.join('\n'))}`;
+};
 
 const ICONS = {
   chart: 'M4 19h16M6 16l4-5 3 3 5-7M15 7h3v3',
@@ -236,7 +245,14 @@ const ProductModal = ({ slug, onClose, onStep }) => {
                 Visit live site
                 <Icon d="M7 17L17 7M9 7h8v8" className="h-4 w-4" strokeWidth={2.2} />
               </a>
-              <a href="#contact" onClick={onClose} className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 border-navy px-5 py-3 text-[15px] font-bold text-navy transition hover:bg-navy hover:text-white">
+              <a
+                href={buildSimilarLink(product)}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={onClose}
+                className="group inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 border-navy px-5 py-3 text-[15px] font-bold text-navy transition hover:bg-navy hover:text-white"
+              >
+                <SiWhatsapp className="h-4 w-4 flex-none text-[#25d366]" aria-hidden="true" />
                 Build something similar
               </a>
             </div>

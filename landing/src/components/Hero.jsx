@@ -118,9 +118,13 @@ const FlowStage = () => (
             ))}
           </ul>
           <div className="flex flex-col items-center gap-2 text-center">
-            <span className="grid h-14 w-14 place-items-center rounded-2xl bg-action text-white ring-4 ring-action/25">
-              <Icon d="M5 12l5 5L20 7" className="h-6 w-6" />
-            </span>
+            <img
+              src="/logo-badge.png"
+              alt=""
+              width="56"
+              height="56"
+              className="h-14 w-14 flex-none rounded-full ring-4 ring-action/25"
+            />
             <span className="text-xs font-semibold leading-tight text-white">
               Ops
               <br />
