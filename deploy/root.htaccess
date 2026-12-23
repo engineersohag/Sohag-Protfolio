@@ -1,7 +1,7 @@
 # sohagops.com
 # /            SohagOps landing (SPA)
 # /bd/         Founder portfolio (SPA), including deep links
-# Legacy portfolio URLs that used to live at the domain root 301 to sohag.sohagops.com.
+# Legacy portfolio URLs that used to live at the domain root 301 to the founder page.
 
 DirectoryIndex index.html
 
@@ -9,10 +9,11 @@ DirectoryIndex index.html
 RewriteEngine On
 RewriteBase /
 
-# The founder portfolio lives on its own domain. Old portfolio URLs that used
-# to be at the site root go there, never to /bd.
-RewriteRule ^(projects|concepts)(/.*)?$ https://sohag.sohagops.com/$1$2 [R=301,L,QSA]
-RewriteRule ^(resume\.pdf|project/.+)$ https://sohag.sohagops.com/ [R=301,L]
+# Old portfolio URLs that used to be at the site root go to the founder page
+# (/founder), never to /bd. /bd is only reachable by typing its URL.
+RewriteRule ^(projects|concepts)(/.*)?$ /founder [R=301,L]
+RewriteRule ^resume\.pdf$ /files/sohag-hosen-cv.pdf [R=301,L]
+RewriteRule ^project/.+$ /founder [R=301,L]
 
 # Real files and directories (landing assets, /bd/assets, images, JSON).
 RewriteCond %{REQUEST_FILENAME} -f [OR]
