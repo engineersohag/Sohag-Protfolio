@@ -64,10 +64,22 @@ const TOOLKIT = [
 ];
 
 const AWARDS = [
-  { title: 'NSDA Government Certified, Level 3', detail: 'National Skills Development Authority, Bangladesh' },
-  { title: 'DUET TechFest Project Award', detail: 'Project award at the DUET technology festival' },
-  { title: 'Best Speaker Award', detail: 'Recognised for presentation and public speaking' },
+  { title: 'NSDA Government Certified, Level 3', detail: 'Web Design & Development · National Skills Development Authority, Bangladesh' },
+  { title: 'First Runner-Up, Best Project Showcase', detail: 'DUET Techfest (DUET Robotics Club), for the “Life Line” project' },
+  { title: 'Best Speaker Award (2023)', detail: 'Inter-Department Debate Competition' },
 ];
+
+/*
+ * Sohag's own contribution, worded from the résumé and portfolio records.
+ * Products without a confirmed record show no contribution line.
+ */
+const CONTRIBUTION = {
+  'as-above-funding': 'Production development: trading-platform integrations, AI trade review, KYC and payment / payout workflows (Laravel, React, AWS).',
+  srncon: 'Built the social network, multi-vendor marketplace and points-to-USD reward system.',
+  'multi-skills-global': 'Built the multi-vendor visa marketplace, visa scoring, application tracking and dynamic admin controls.',
+  'hi-tech-it-institute': "As Web Developer & Instructor, built the institute's internal Laravel software for student profiles and portal management.",
+  athleterated: 'Backend developer in a four-person team: Django-to-Laravel migration, role-based access, live scoring, chat and Stripe / PayPal payments.',
+};
 
 const Icon = ({ d, className = 'h-5 w-5', strokeWidth = 1.9 }) => (
   <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -127,13 +139,31 @@ const FounderPage = () => {
             >
               Sohag <span className="font-serif-accent font-normal italic text-[#60a5fa]">Hosen</span>
             </motion.h1>
+            <motion.a
+              href="/"
+              initial={reduce ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.12, duration: 0.6 }}
+              className="mt-5 inline-flex max-w-full items-center gap-2 rounded-2xl border border-white/15 bg-white/[0.06] py-1.5 pl-1.5 pr-4 text-sm font-semibold text-white/85 transition hover:border-[#60a5fa]/60 hover:text-white"
+            >
+              <span className="rounded-full bg-action px-2.5 py-0.5 text-xs font-bold text-white">Founder</span>
+              <span className="min-w-0">Founder of SohagOps — Business Systems &amp; Automation for Growing Agencies.</span>
+            </motion.a>
             <motion.p
               initial={reduce ? false : { opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.16, duration: 0.6 }}
               className="mt-5 text-lg font-semibold text-white/85 sm:text-xl"
             >
-              Full-stack engineer and business systems partner
+              Business Systems &amp; Automation Partner
+            </motion.p>
+            <motion.p
+              initial={reduce ? false : { opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.19, duration: 0.6 }}
+              className="mt-2 text-base font-medium text-[#93c5fd]"
+            >
+              Full-Stack Engineer specializing in integrations, automation, and custom business software.
             </motion.p>
             <motion.p
               initial={reduce ? false : { opacity: 0, y: 20 }}
@@ -274,6 +304,9 @@ const FounderPage = () => {
               <h2 id="founder-products" className="display-title mt-4">
                 Products I <span className="text-action">built</span>
               </h2>
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">
+                Live platforms I have built or worked on across my career. They are not all SohagOps client projects.
+              </p>
             </div>
             <a href="/#products" className="inline-flex items-center gap-2 font-bold text-action">
               See all product details
@@ -296,6 +329,13 @@ const FounderPage = () => {
                       <Icon d="M7 17L17 7M9 7h8v8" className="h-4 w-4" strokeWidth={2.2} />
                     </span>
                   </span>
+                  <span className="mt-3 block text-sm leading-relaxed text-muted">{product.summary}</span>
+                  {CONTRIBUTION[product.slug] && (
+                    <span className="mt-3 block rounded-xl bg-paper px-3 py-2 text-xs leading-relaxed text-navy">
+                      <span className="font-bold">My role: </span>
+                      {CONTRIBUTION[product.slug]}
+                    </span>
+                  )}
                 </a>
               </Reveal>
             ))}
@@ -339,6 +379,12 @@ const FounderPage = () => {
                   Chat on WhatsApp
                 </a>
               </div>
+              <p className="relative mt-5 text-sm text-white/60">
+                Or email{' '}
+                <a href={`mailto:${BRAND.email}`} className="font-semibold text-white underline-offset-4 hover:underline">
+                  {BRAND.email}
+                </a>
+              </p>
             </div>
           </Reveal>
         </div>
