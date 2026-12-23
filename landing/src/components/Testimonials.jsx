@@ -1,11 +1,15 @@
 import { useState } from 'react';
+import { useCollection } from '../api';
 import { TESTIMONIALS, VIDEO_TESTIMONIALS } from '../content';
+import { normalizeTestimonial } from '../contract';
 import { Carousel, Marquee, Reveal } from './Fx';
+
+const NONE = [];
 
 /*
  * Client testimonials: two text rows that scroll in opposite directions and a
- * carousel of video feedback. Only real client words go in TESTIMONIALS and
- * VIDEO_TESTIMONIALS (content.js). The section hides itself while both are empty.
+ * carousel of video feedback. Entries come from the admin panel
+ * (GET /api/testimonials); the section hides itself while there are none.
  */
 
 const initials = (name) =>
@@ -101,8 +105,9 @@ const VideoCard = ({ item }) => {
 };
 
 const Testimonials = () => {
-  const quotes = TESTIMONIALS;
-  const videos = VIDEO_TESTIMONIALS;
+  const fromAdmin = useCollection('/api/testimonials?site=main', NONE, normalizeTestimonial);
+  const quotes = [...TESTIMONIALS, ...fromAdmin.filter((item) => item.type === 'text')];
+  const videos = [...VIDEO_TESTIMONIALS, ...fromAdmin.filter((item) => item.type === 'video')];
   if (!quotes.length && !videos.length) return null;
 
   const half = Math.ceil(quotes.length / 2);
