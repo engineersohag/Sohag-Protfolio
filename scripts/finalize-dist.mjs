@@ -1,6 +1,6 @@
 // Copies Apache rewrites into dist/ and writes the root sitemap index.
 // Runs at the end of `npm run build`, after the landing and /bd builds.
-import { copyFileSync, existsSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -12,6 +12,34 @@ if (!existsSync(`${dist}/index.html`) || !existsSync(`${dist}/bd/index.html`)) {
 }
 
 copyFileSync(`${root}/deploy/root.htaccess`, `${dist}/.htaccess`);
+
+// One HTML file per landing route, so crawlers get the route's own title,
+// description and canonical URL without running JavaScript.
+const { ROUTE_META, routeUrl } = await import(`${root}/landing/src/seo.js`);
+const html = readFileSync(`${dist}/index.html`, 'utf8');
+const escape = (text) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const replaceTag = (source, pattern, replacement, slug) => {
+  if (!pattern.test(source)) {
+    console.error(`finalize-dist: ${pattern} not found while writing ${slug}.html`);
+    process.exit(1);
+  }
+  return source.replace(pattern, replacement);
+};
+for (const [slug, meta] of Object.entries(ROUTE_META)) {
+  const url = routeUrl(slug);
+  const title = escape(meta.title);
+  const description = escape(meta.description);
+  let page = html;
+  page = replaceTag(page, /<title>[^<]*<\/title>/, `<title>${title}</title>`, slug);
+  page = replaceTag(page, /(<meta\s+name="description"\s+content=")[^"]*(")/, `$1${description}$2`, slug);
+  page = replaceTag(page, /(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`, slug);
+  page = replaceTag(page, /(<meta property="og:url" content=")[^"]*(")/, `$1${url}$2`, slug);
+  page = replaceTag(page, /(<meta property="og:title" content=")[^"]*(")/, `$1${title}$2`, slug);
+  page = replaceTag(page, /(<meta\s+property="og:description"\s+content=")[^"]*(")/, `$1${description}$2`, slug);
+  page = replaceTag(page, /(<meta name="twitter:title" content=")[^"]*(")/, `$1${title}$2`, slug);
+  page = replaceTag(page, /(<meta\s+name="twitter:description"\s+content=")[^"]*(")/, `$1${description}$2`, slug);
+  writeFileSync(`${dist}/${slug}.html`, page);
+}
 
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(
