@@ -13,7 +13,7 @@ export const BRAND = {
   website: 'https://sohagops.com',
   portfolioUrl: '/founder',
   /** Google Calendar appointment-schedule link. Empty: booking CTAs open the contact form. */
-  bookingUrl: '',
+  bookingUrl: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ2U3KXA75rhwS6AxSdiLaTsAfVrB-bAnxhjci6bp7uPjBFY1AHhQlqIYS5m5igom1JNdezQIKl4?gv=true',
   heroLead:
     'We help growing digital marketing agencies connect and fix the workflows they already run, so leads, client work and reports move without retyping.',
   positioning:
