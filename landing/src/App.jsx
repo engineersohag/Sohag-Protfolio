@@ -8,6 +8,7 @@ import Footer from './components/Footer';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import FounderPage from './components/FounderPage';
+import BookPage from './components/BookPage';
 import LegalPage from './components/LegalPage';
 import Products from './components/Products';
 import Projects from './components/Projects';
@@ -74,7 +75,7 @@ export default function App() {
   return (
     <>
       <Header />
-      <main id="main">{slug === 'founder' ? <FounderPage /> : page ? <LegalPage slug={slug} page={page} /> : <Home />}</main>
+      <main id="main">{slug === 'founder' ? <FounderPage /> : slug === 'book' ? <BookPage /> : page ? <LegalPage slug={slug} page={page} /> : <Home />}</main>
       <Footer />
       <CookieConsent />
     </>

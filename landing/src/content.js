@@ -13,12 +13,16 @@ export const BRAND = {
   website: 'https://sohagops.com',
   portfolioUrl: '/founder',
   /** Google Calendar appointment-schedule link. Empty: booking CTAs open the contact form. */
-  bookingUrl: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ2U3KXA75rhwS6AxSdiLaTsAfVrB-bAnxhjci6bp7uPjBFY1AHhQlqIYS5m5igom1JNdezQIKl4?gv=true',
+  bookingUrl: '/book',
   heroLead:
     'We help growing digital marketing agencies connect and fix the workflows they already run, so leads, client work and reports move without retyping.',
   positioning:
     'SohagOps helps growing digital marketing agencies fix disconnected workflows, streamline client operations, and make their existing business systems work together through reliable integrations, automation, and custom software.',
 };
+
+/** Google Calendar appointment schedule, embedded on /book. */
+export const CALENDAR_BOOKING_URL =
+  'https://calendar.google.com/calendar/appointments/schedules/AcZssZ2U3KXA75rhwS6AxSdiLaTsAfVrB-bAnxhjci6bp7uPjBFY1AHhQlqIYS5m5igom1JNdezQIKl4?gv=true';
 
 /** The first offer, promoted ahead of the other services. */
 export const LEAD_OFFER = {
@@ -35,10 +39,11 @@ export const LEAD_OFFER = {
 };
 
 /** Props for a "book a call" link: the booking page when set, otherwise the contact form. */
-export const bookingLink = (fromOtherPage = false) =>
-  BRAND.bookingUrl
-    ? { href: BRAND.bookingUrl, target: '_blank', rel: 'noopener noreferrer' }
-    : { href: fromOtherPage ? '/#contact' : '#contact' };
+export const bookingLink = (fromOtherPage = false) => {
+  if (!BRAND.bookingUrl) return { href: fromOtherPage ? '/#contact' : '#contact' };
+  if (BRAND.bookingUrl.startsWith('/')) return { href: BRAND.bookingUrl };
+  return { href: BRAND.bookingUrl, target: '_blank', rel: 'noopener noreferrer' };
+};
 
 export const NAV = [
   { href: '#services', label: 'Services' },
