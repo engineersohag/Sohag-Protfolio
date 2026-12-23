@@ -111,3 +111,18 @@ test('Netlify redirects send /bd deep links to the portfolio app, not the landin
   assert.match(toml, /to = "\/bd\/index\.html"/);
   assert.match(toml, /from = "\/projects\/\*"/);
 });
+
+test('testimonials from the admin api are normalised into review and video cards', async () => {
+  const { normalizeTestimonial } = await import('../landing/src/contract.js');
+  const review = normalizeTestimonial({ type: 'text', name: 'Jane', quote: 'Great work.', rating: 9, photo_url: 'https://api.sohagops.com/storage/a.jpg' });
+  assert.equal(review.type, 'text');
+  assert.equal(review.rating, 5);
+  assert.equal(review.photo, 'https://api.sohagops.com/storage/a.jpg');
+
+  const video = normalizeTestimonial({ type: 'video', name: 'Sam', youtube_id: 'dQw4w9WgXcQ' });
+  assert.equal(video.type, 'video');
+  assert.equal(video.youtubeId, 'dQw4w9WgXcQ');
+
+  assert.equal(normalizeTestimonial({ type: 'text', name: 'No words' }), null);
+  assert.equal(normalizeTestimonial({ type: 'video', name: 'Bad', youtube_id: 'x' }), null);
+});
