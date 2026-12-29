@@ -27,7 +27,8 @@ export const ROUTE_META = {
   },
   privacy: {
     title: 'Privacy Policy · SohagOps',
-    description: 'How SohagOps collects, uses and protects personal data from the website, contact form, analytics and client projects.',
+    description:
+      'How SohagOps collects, uses, shares and retains personal information from sohagops.com: the contact form, optional Google Analytics cookies, data security, your privacy rights and how to contact us.',
   },
   'refund-policy': {
     title: 'Refund & Cancellation Policy · SohagOps',

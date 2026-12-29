@@ -11,6 +11,11 @@ export const BRAND = {
   role: 'Business Systems & Automation Partner',
   email: 'hello@sohagops.com',
   website: 'https://sohagops.com',
+  /** Registered business address, shown in the contact section and footer. */
+  address: {
+    lines: ['House 44, Road 04, Block B', 'Mirpur 13, Dhaka - 1216', 'Bangladesh'],
+    oneLine: 'House 44, Road 04, Block B, Mirpur 13, Dhaka - 1216, Bangladesh',
+  },
   portfolioUrl: '/founder',
   /** Google Calendar appointment-schedule link. Empty: booking CTAs open the contact form. */
   bookingUrl: '/book',

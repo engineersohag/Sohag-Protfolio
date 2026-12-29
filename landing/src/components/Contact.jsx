@@ -57,6 +57,7 @@ const ICONS = {
   send: 'M21 3L10 14M21 3l-7 18-4-7-7-4 18-7z',
   lock: 'M6 11h12v9H6zM8 11V8a4 4 0 118 0v3',
   globe: 'M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z',
+  pin: 'M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11zM12 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z',
 };
 
 const CONTACT_CARDS = [
@@ -225,6 +226,17 @@ const Contact = ({ services }) => {
               </li>
             ))}
           </ul>
+
+          <address className="mt-3 flex items-start gap-[0.9rem] rounded-[18px] border border-white/10 bg-white/[0.04] px-4 py-[0.85rem] not-italic">
+            <span className="contact-card-icon bg-white/15">
+              <Icon d={ICONS.pin} />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-xs font-semibold uppercase tracking-wider text-white/50">Office</span>
+              <span className="block font-bold text-white">{BRAND.name}</span>
+              <span className="block text-sm leading-relaxed text-white/65">{BRAND.address.oneLine}</span>
+            </span>
+          </address>
 
           <ul className="mt-8 space-y-2.5 text-sm text-white/65">
             {['A short discovery call, no obligation', 'Scope and price agreed in writing first', 'You keep ownership of everything built'].map((point) => (

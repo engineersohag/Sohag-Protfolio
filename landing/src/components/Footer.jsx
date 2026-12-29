@@ -157,6 +157,11 @@ const Footer = () => {
                 </span>
               </a>
             </div>
+            <address className="mt-5 not-italic">
+              <span className="block text-xs font-semibold uppercase tracking-wider text-white/65">Office</span>
+              <span className="mt-1.5 block text-[15px] font-bold leading-relaxed text-white">{BRAND.name}</span>
+              <span className="block text-[15px] leading-relaxed text-white/60">{BRAND.address.oneLine}</span>
+            </address>
             <p className="mt-7 text-[13px] font-extrabold uppercase tracking-[0.14em] text-white">Tools we work with</p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {tools.map((tool) => (

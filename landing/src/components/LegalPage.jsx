@@ -27,7 +27,7 @@ const LegalPage = ({ slug, page }) => {
           <p className="kicker-slash kicker-slash-dark mt-8">{page.kicker}</p>
           <h1 className="mt-4 max-w-3xl text-4xl font-extrabold uppercase leading-[1.02] tracking-tight sm:text-6xl">{page.title}</h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/65">{page.intro}</p>
-          {!isSupport && <p className="mt-6 text-sm font-semibold text-white/45">Last updated: {LEGAL_UPDATED}</p>}
+          {!isSupport && <p className="mt-6 text-sm font-semibold text-white/45">Last updated: {page.updated || LEGAL_UPDATED}</p>}
         </div>
       </section>
 
