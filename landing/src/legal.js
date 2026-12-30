@@ -9,7 +9,7 @@
 export const LEGAL_UPDATED = '23 December 2026';
 
 /** Pages that changed on their own date override LEGAL_UPDATED via `updated`. */
-export const PRIVACY_UPDATED = '29 December 2026';
+export const PRIVACY_UPDATED = '30 December 2026';
 
 export const LEGAL_LINKS = [
   { href: '/support', label: 'Help & Support' },
@@ -152,7 +152,8 @@ export const LEGAL_PAGES = {
           'Information about your business and systems that you share during a project.',
           'Basic technical data such as IP address, browser type and pages requested. This is recorded by Netlify, our hosting provider, in its own server logs for security and performance; the logs belong to the provider and we see only summary information.',
           'If you accept analytics cookies: usage data from Google Analytics 4, such as pages viewed, approximate location (country or city), device and how you reached the site.',
-          'Your cookie choice itself, stored in your own browser (see section 5).',
+          'Business contact details of people at marketing agencies, collected from public sources (see section 4).',
+          'Your cookie choice itself, stored in your own browser (see section 6).',
         ],
       },
       {
@@ -167,7 +168,11 @@ export const LEGAL_PAGES = {
         ],
       },
       {
-        heading: '4. How we use it',
+        heading: '4. Business contacts we approach',
+        text: 'We may collect the name, role, company and business contact details of people at marketing agencies from company websites, LinkedIn, Apollo and public registers. We use them to contact those people about our services, relying on our legitimate interests. You can ask us where we found your details, or to delete them and stop contacting you, at any time: hello@sohagops.com.',
+      },
+      {
+        heading: '5. How we use it',
         list: [
           'To reply to your enquiry and arrange calls.',
           'To plan, deliver and support the work you ask us to do.',
@@ -177,7 +182,7 @@ export const LEGAL_PAGES = {
         ],
       },
       {
-        heading: '5. Cookies and analytics',
+        heading: '6. Cookies and analytics',
         text: 'sohagops.com does not use advertising cookies, social media pixels, chat widgets or error-tracking services. We load fonts from our own server, not from a font network. The only optional, non-essential technology on the site is Google Analytics 4, and it is off until you turn it on.',
         list: [
           'Google Analytics 4 is loaded only after you choose \u201cAccept\u201d in the cookie banner. Its cookies, such as _ga and _ga_*, are set at that point and not before.',
@@ -189,11 +194,11 @@ export const LEGAL_PAGES = {
         ],
       },
       {
-        heading: '6. Booking and embedded content',
+        heading: '7. Booking and embedded content',
         text: 'The booking page embeds Google Calendar\u2019s appointment scheduling so you can pick a time. Opening that page, or choosing a time, involves Google and is covered by Google\u2019s privacy policy. On the home page, client video feedback uses YouTube\u2019s privacy-enhanced player, which loads only after you press play; the still preview images are served from Google\u2019s image host when the page loads. We do not embed maps, social feeds or advertising frames anywhere on the site.',
       },
       {
-        heading: '7. Data sharing and the services we rely on',
+        heading: '8. Data sharing and the services we rely on',
         text: 'We do not sell personal information and we do not share it for advertising. We share it only with the providers we need to run the business, when the law requires it, or with your permission. The providers behind this site and our enquiry handling are:',
         list: [
           'Netlify \u2014 website hosting and the serverless function behind the contact form.',
@@ -203,15 +208,15 @@ export const LEGAL_PAGES = {
         ],
       },
       {
-        heading: '8. Client data inside your systems',
+        heading: '9. Client data inside your systems',
         text: 'When we work inside your CRM, automation platform or other tools, we only access the data needed for the task, we do not copy it for our own use, and we do not sell or share it. You remain the owner and controller of that data.',
       },
       {
-        heading: '9. How long we keep it',
+        heading: '10. How long we keep it',
         text: 'We keep enquiry and project records only as long as needed for the purposes above and for our legal and accounting obligations, then delete them. In practice, enquiries that do not become projects are removed once they are clearly no longer active; project and billing records are kept for as long as accounting rules require. The spam and duplicate checks described in section 3 hold their short-lived records for about ten minutes. Google Analytics data is retained on Google\u2019s systems under the retention period set in our Analytics property. We are happy to confirm the current period for your own records on request.',
       },
       {
-        heading: '10. How we protect information',
+        heading: '11. How we protect information',
         list: [
           'The site is served over HTTPS and sends security headers that block content sniffing, framing by other sites and access to your camera, microphone and location.',
           'Credentials for sending enquiry email are held as server-side environment variables and are never included in the code sent to your browser.',
@@ -220,27 +225,27 @@ export const LEGAL_PAGES = {
         ],
       },
       {
-        heading: '11. Your privacy rights and how to ask',
+        heading: '12. Your privacy rights and how to ask',
         text: 'You can ask us to show you, correct or delete the personal information we hold about you, to give you a copy of what you sent us, or to stop contacting you. Email hello@sohagops.com with enough detail for us to find your records and we will respond as soon as we can, normally within 30 days. We may ask you to confirm your identity before we act, so that we do not disclose someone else\u2019s information. There is no charge for a reasonable request. We have not appointed a Data Protection Officer; Sohag Hosen handles these requests directly. If you are in the UK or EU you may also complain to your local data protection authority.',
       },
       {
-        heading: '12. Where your information is handled',
-        text: 'SohagOps works from Dhaka, Bangladesh, so information you send us is handled there. The providers listed in section 7 run servers in other countries, including the United States and in Europe, so your information may be processed outside the country you are in. We keep the information we transfer to the minimum the work needs, and we rely on the terms and safeguards each provider publishes for international transfers.',
+        heading: '13. Where your information is handled',
+        text: 'SohagOps works from Dhaka, Bangladesh, so information you send us is handled there. The providers listed in section 8 run servers in other countries, including the United States and in Europe, so your information may be processed outside the country you are in. We keep the information we transfer to the minimum the work needs, and we rely on the terms and safeguards each provider publishes for international transfers.',
       },
       {
-        heading: '13. Children\u2019s privacy',
+        heading: '14. Children\u2019s privacy',
         text: 'Our services are sold to businesses and this site is not directed at children. We do not knowingly collect personal information from anyone under 16. If you believe a child has sent us personal information, email hello@sohagops.com and we will delete it.',
       },
       {
-        heading: '14. The legal background',
+        heading: '15. The legal background',
         text: 'Privacy of correspondence and other means of communication is protected under Article 43 of the Constitution of Bangladesh. Bangladesh does not at present have a single comprehensive data protection statute of the kind some other countries have, so the standards set out in this policy are the ones we hold ourselves to. Where you are in the UK or the EU, we handle requests about your personal information in line with UK GDPR and the GDPR so far as they apply to us. Nothing in this policy is a claim of certification or of formal compliance with any particular regime.',
       },
       {
-        heading: '15. Changes to this policy',
+        heading: '16. Changes to this policy',
         text: 'We may update this policy as our services and the tools behind this site change. The date at the top of this page shows when it last changed. If a change materially affects how we use information you have already sent us, we will say so on this page.',
       },
       {
-        heading: '16. Contact us',
+        heading: '17. Contact us',
         text: 'For anything about this policy or your personal information, reach us at:',
         list: [
           'SohagOps, House 44, Road 04, Block B, Mirpur 13, Dhaka - 1216, Bangladesh',
